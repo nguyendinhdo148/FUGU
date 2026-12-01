@@ -433,41 +433,7 @@ export default function Blog() {
 
             </div>
 
-            {/* CTA */}
-            <section className="bg-[#25231f] text-white mt-16 md:mt-20">
-
-              <div className="max-w-5xl mx-auto px-5 py-12 md:py-16 text-center">
-
-                <span className="text-[9px] tracking-[0.28em] uppercase text-[#c5a47e]">
-                  Discover Maxim Saigon
-                </span>
-
-                <h2 className="font-serif text-3xl md:text-5xl mt-4 leading-tight">
-                  Your Next Memorable
-                  <br />
-                  <span className="italic text-[#c5a47e]">
-                    Gathering Begins Here.
-                  </span>
-                </h2>
-
-                <p className="text-white/60 text-xs md:text-sm leading-6 mt-4 max-w-xl mx-auto">
-                  Discover the dining atmosphere and experiences
-                  waiting for you at Maxim Saigon.
-                </p>
-
-                <a
-                  href="https://zalo.me/84855873979"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Book a table at Maxim Saigon via Zalo"
-                  className="inline-flex items-center gap-3 border border-white/40 px-6 py-3 mt-6 text-[9px] tracking-[0.2em] uppercase hover:bg-white hover:text-black transition-all"
-                >
-                  Booking Now
-                  <ArrowUpRight size={14} />
-                </a>
-
-              </div>
-            </section>
+            
 
           </div>
         </article>
