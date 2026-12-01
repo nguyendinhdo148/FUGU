@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export const Banner = ({ bannerImages }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -33,17 +34,16 @@ export const Banner = ({ bannerImages }) => {
   }, [bannerImages.length]);
 
   return (
-    <div className="mb-16 relative group">
-      <div className="relative h-80 md:h-96 lg:h-[500px] rounded-3xl overflow-hidden shadow-2xl">
-        {/* Slides Container */}
-        <div className="relative w-full h-full">
+    <div className="reveal relative group">
+      <div className="lux-card p-2 md:p-3">
+        <div className="relative h-72 md:h-[26rem] lg:h-[520px] rounded-xl md:rounded-[14px] overflow-hidden bg-onyx">
           {bannerImages.map((image, index) => (
             <div
               key={index}
-              className={`absolute inset-0 transition-all duration-700 ease-in-out ${
-                index === currentSlide 
-                  ? 'opacity-100 scale-100' 
-                  : 'opacity-0 scale-105 pointer-events-none'
+              className={`absolute inset-0 transition-all duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                index === currentSlide
+                  ? "opacity-100 scale-100"
+                  : "opacity-0 scale-105 pointer-events-none"
               }`}
             >
               <img
@@ -54,43 +54,39 @@ export const Banner = ({ bannerImages }) => {
               />
             </div>
           ))}
-        </div>
 
-        {/* Navigation Buttons */}
-        <button
-          onClick={prevSlide}
-          className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/30 backdrop-blur-md text-white p-4 rounded-full transition-all duration-300 transform hover:scale-110 shadow-lg"
-          aria-label="Previous slide"
-        >
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-          </svg>
-        </button>
-        
-        <button
-          onClick={nextSlide}
-          className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/30 backdrop-blur-md text-white p-4 rounded-full transition-all duration-300 transform hover:scale-110 shadow-lg"
-          aria-label="Next slide"
-        >
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-          </svg>
-        </button>
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/10" />
+          <div className="pointer-events-none absolute inset-3 md:inset-4 rounded-lg border border-gold-200/20" />
 
-        {/* Slide Indicators */}
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-3">
-          {bannerImages.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => goToSlide(index)}
-              className={`w-3 h-3 rounded-full transition-all duration-500 ${
-                index === currentSlide 
-                  ? 'bg-white scale-125' 
-                  : 'bg-white/50 hover:bg-white/70'
-              }`}
-              aria-label={`Go to slide ${index + 1}`}
-            />
-          ))}
+          {/* Navigation */}
+          <button
+            onClick={prevSlide}
+            className="absolute left-4 md:left-6 top-1/2 -translate-y-1/2 w-11 h-11 md:w-12 md:h-12 rounded-full border border-white/40 text-white backdrop-blur-sm flex items-center justify-center transition-all duration-500 md:opacity-0 md:-translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 hover:bg-white hover:text-onyx"
+            aria-label="Previous slide"
+          >
+            <ChevronLeft className="w-5 h-5" strokeWidth={1.5} />
+          </button>
+          <button
+            onClick={nextSlide}
+            className="absolute right-4 md:right-6 top-1/2 -translate-y-1/2 w-11 h-11 md:w-12 md:h-12 rounded-full border border-white/40 text-white backdrop-blur-sm flex items-center justify-center transition-all duration-500 md:opacity-0 md:translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 hover:bg-white hover:text-onyx"
+            aria-label="Next slide"
+          >
+            <ChevronRight className="w-5 h-5" strokeWidth={1.5} />
+          </button>
+
+          {/* Indicators */}
+          <div className="absolute bottom-6 md:bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-2">
+            {bannerImages.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => goToSlide(index)}
+                className={`h-[2px] rounded-full transition-all duration-700 ${
+                  index === currentSlide ? "w-10 bg-gold-200" : "w-4 bg-white/50 hover:bg-white/80"
+                }`}
+                aria-label={`Go to slide ${index + 1}`}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </div>

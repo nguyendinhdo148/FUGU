@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Menu, X, Maximize2, Minimize2 } from "lucide-react";
+import { Menu, X, Maximize2, Minimize2, CalendarCheck, Phone } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
 
@@ -12,6 +12,8 @@ const navItems = [
   // { name: "Entertainment", href: "#entertainment-show" },
   { name: "Our Story", href: "/our-story" },
 ];
+
+const BOOKING_URL = "https://zalo.me/84855873979";
 
 export const Navbar = ({ toggleFullscreen, isFullscreen }) => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -45,9 +47,10 @@ export const Navbar = ({ toggleFullscreen, isFullscreen }) => {
       setIsMobileView(window.innerWidth <= 1024);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", checkViewport);
     checkViewport();
+    handleScroll();
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
@@ -84,169 +87,184 @@ export const Navbar = ({ toggleFullscreen, isFullscreen }) => {
     });
   };
 
+  const isActive = (href) => !href.startsWith("#") && location.pathname === href;
+
   return (
     <nav
       className={cn(
-        "fixed top-0 w-full z-50 transition-all duration-300 bg-transparent",
-        isScrolled ? "py-3" : "py-5"
+        "fixed inset-x-0 top-0 z-50 px-3 md:px-6 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
+        isScrolled ? "pt-2 md:pt-3" : "pt-3 md:pt-5"
       )}
     >
-      <div className="w-full px-4 relative">
-        <div className="flex items-center justify-between">
-          
-          {/* ==================== LOGO + BRAND ==================== */}
-          {/* Nav: Giữ nguyên đổi màu theo nền như Desktop */}
-          <a href="/" className="relative z-50 flex items-center gap-2">
+      <div
+        className={cn(
+          "mx-auto flex max-w-7xl items-center justify-between rounded-full border transition-all duration-700",
+          "pl-2 pr-2 md:pl-3 md:pr-3",
+          isScrolled
+            ? "py-1.5 bg-background/80 backdrop-blur-xl border-primary/20 shadow-[0_18px_40px_-24px_rgba(20,14,6,0.55)]"
+            : "py-2 bg-background/55 backdrop-blur-lg border-primary/10 shadow-[0_10px_30px_-24px_rgba(20,14,6,0.4)]"
+        )}
+      >
+        {/* ==================== LOGO + BRAND ==================== */}
+        <a href="/" className="group relative z-50 flex items-center gap-3" aria-label="Maxim Saigon – Home">
+          <span className="relative flex h-10 w-10 md:h-11 md:w-11 items-center justify-center rounded-full p-[1.5px] bg-gradient-to-br from-gold-200 via-gold-500 to-gold-700 shadow-md">
             <img
               src="/logotab2.jpg"
               alt="Maxim Saigon logo"
-              className="w-8 h-8 rounded-full object-cover"
+              className="h-full w-full rounded-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
-            <span
-              className={cn(
-                "px-3 py-1 rounded-lg text-xl font-bold text-glow transition-all",
-                isScrolled
-                  ? "bg-white/10 backdrop-blur-sm"
-                  : "bg-black/10 backdrop-blur-sm"
-              )}
-            >
-              Maxim Saigon
+          </span>
+          <span className="flex flex-col items-start leading-none text-left">
+            <span className="font-serif text-[1.35rem] md:text-[1.6rem] font-semibold tracking-[0.04em] text-foreground">
+              Maxim <span className="italic font-medium text-primary">Saigon</span>
             </span>
-          </a>
+            <span className="hidden sm:block mt-1 text-[8.5px] md:text-[9px] font-semibold uppercase tracking-[0.42em] text-muted-foreground">
+              Restaurant &amp; Lounge
+            </span>
+          </span>
+        </a>
 
-          {/* ==================== DESKTOP NAVBAR ==================== */}
-          {!isMobileView && (
-            <div className="flex items-center space-x-4 absolute right-5 top-1/2 -translate-y-1/2">
-              <div className="flex items-center space-x-2">
-                {navItems.map((item) => (
+        {/* ==================== DESKTOP NAVBAR ==================== */}
+        {!isMobileView && (
+          <div className="flex items-center gap-1">
+            <ul className="flex items-center">
+              {navItems.map((item) => (
+                <li key={item.name}>
                   <a
-                    key={item.name}
                     href={item.href}
                     onClick={(e) => handleNavClick(e, item.href)}
                     className={cn(
-                      "px-4 py-2 rounded-lg transition-all duration-300",
-                      "text-foreground/80 hover:text-primary hover:scale-105",
-                      isScrolled
-                        ? "bg-white/10 backdrop-blur-sm"
-                        : "bg-black/10 backdrop-blur-sm"
+                      "group relative block px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.24em] transition-colors duration-300",
+                      isActive(item.href) ? "text-primary" : "text-foreground/75 hover:text-foreground"
                     )}
                   >
                     {item.name}
+                    <span
+                      className={cn(
+                        "absolute left-4 right-4 -bottom-0.5 h-px origin-center bg-gradient-to-r from-transparent via-primary to-transparent transition-transform duration-500",
+                        isActive(item.href) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                      )}
+                    />
                   </a>
-                ))}
-              </div>
+                </li>
+              ))}
+            </ul>
 
-              <div className="h-6 w-px bg-foreground/20 mx-2" />
+            <span className="mx-3 h-5 w-px bg-primary/25" aria-hidden="true" />
 
-              <button
-                onClick={handleFullscreenClick}
-                className={cn(
-                  "px-4 py-2 rounded-lg transition-all duration-300",
-                  "flex items-center gap-2 hover:scale-105",
-                  "bg-gradient-to-r from-primary/20 to-primary/10",
-                  "hover:from-primary/30 hover:to-primary/20",
-                  "backdrop-blur-md border border-white/10",
-                  "shadow-lg hover:shadow-primary/20"
-                )}
-                title={isFullscreen ? "Exit Fullscreen" : "Fullscreen"}
-                aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
-              >
-                {isFullscreen ? (
-                  <>
-                    <Minimize2 size={18} className="text-primary" />
-                    <span className="text-primary font-medium">Exit FS</span>
-                  </>
-                ) : (
-                  <>
-                    <Maximize2 size={18} className="text-primary" />
-                    <span className="text-primary font-medium">Full Screen</span>
-                  </>
-                )}
-              </button>
-            </div>
-          )}
+            <button
+              onClick={handleFullscreenClick}
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-primary/25 text-primary transition-all duration-300 hover:bg-primary/10 hover:border-primary/50"
+              title={isFullscreen ? "Exit Fullscreen" : "Fullscreen"}
+              aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
+            >
+              {isFullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
+            </button>
 
-          {/* ==================== MOBILE CONTROLS ==================== */}
-          {isMobileView && (
-            <div className="flex items-center gap-2">
-              {/* Nút Fullscreen: Icon tự đổi màu theo nền */}
-              <button
-                onClick={handleFullscreenClick}
-                className="p-2 rounded-lg bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-all hover:scale-105"
-                title={isFullscreen ? "Exit Fullscreen" : "Fullscreen"}
-                aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
-              >
-                {isFullscreen ? (
-                  <Minimize2 size={20} className="text-foreground" />
-                ) : (
-                  <Maximize2 size={20} className="text-foreground" />
-                )}
-              </button>
+            <a
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-lux ml-2 !py-2.5"
+              aria-label="Reserve a table at Maxim Saigon via Zalo"
+            >
+              <CalendarCheck size={15} />
+              Reserve
+            </a>
+          </div>
+        )}
 
-              {/* Nút 3 gạch (Menu): Icon tự đổi màu theo nền */}
-              <button
-                className="p-2 rounded-lg bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-all hover:scale-105 text-foreground"
-                onClick={() => setIsMenuOpen((prev) => !prev)}
-                aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-              >
-                {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
-              </button>
-            </div>
-          )}
-        </div>
+        {/* ==================== MOBILE CONTROLS ==================== */}
+        {isMobileView && (
+          <div className="flex items-center gap-1.5">
+            <button
+              onClick={handleFullscreenClick}
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-primary/25 text-primary transition-all hover:bg-primary/10"
+              title={isFullscreen ? "Exit Fullscreen" : "Fullscreen"}
+              aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
+            >
+              {isFullscreen ? <Minimize2 size={17} /> : <Maximize2 size={17} />}
+            </button>
+
+            <button
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-gold-200 via-gold-400 to-gold-600 text-[#17120a] shadow-md transition-transform hover:scale-105"
+              onClick={() => setIsMenuOpen((prev) => !prev)}
+              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isMenuOpen}
+            >
+              {isMenuOpen ? <X size={18} /> : <Menu size={18} />}
+            </button>
+          </div>
+        )}
       </div>
 
       {/* ==================== MOBILE MENU ==================== */}
       {isMenuOpen && isMobileView && (
-        <>
+        <div className="fixed inset-0 z-50 flex flex-col bg-onyx/95 text-white backdrop-blur-2xl animate-fadeIn">
+          {/* Gold glow */}
           <div
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40"
-            onClick={() => setIsMenuOpen(false)}
+            className="pointer-events-none absolute -top-32 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-gold-500/20 blur-[100px]"
+            aria-hidden="true"
           />
 
-          <div className="fixed inset-0 z-50 flex flex-col items-center justify-center">
-            <div className="absolute top-6 right-6">
-              {/* Nav: Nút X tự đổi màu theo nền */}
-              <button
-                className="p-3 rounded-full bg-white/10 backdrop-blur-md hover:bg-white/20 transition-all hover:scale-110 text-foreground"
-                onClick={() => setIsMenuOpen(false)}
-                aria-label="Close menu"
-              >
-                <X size={24} />
-              </button>
-            </div>
-
-            <div className="flex flex-col space-y-4 w-full max-w-xs px-4">
-              {/* Phần khoanh đỏ: Ép buộc LUÔN LUÔN text-white */}
-              {navItems.map((item) => (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  onClick={(e) => handleNavClick(e, item.href)}
-                  className="w-full text-center px-6 py-4 rounded-xl bg-white/10 backdrop-blur-md text-lg font-semibold text-white hover:text-white transition-all hover:scale-105 shadow-lg drop-shadow-md"
-                >
-                  {item.name}
-                </a>
-              ))}
-            </div>
-
-            {/* Nút Fullscreen dưới cùng: Tự đổi màu theo nền */}
+          <div className="relative flex items-center justify-between px-6 pt-6">
+            <span className="font-serif text-2xl font-semibold tracking-wide">
+              Maxim <span className="italic text-gold-300">Saigon</span>
+            </span>
             <button
-              onClick={() => {
-                handleFullscreenClick();
-                setIsMenuOpen(false);
-              }}
-              className="mt-8 p-4 rounded-full bg-gradient-to-r from-primary/30 to-primary/20 backdrop-blur-md text-primary flex items-center justify-center hover:scale-105 transition-all shadow-lg"
-              aria-label={isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-gold-300/40 text-gold-200 transition-transform hover:rotate-90 duration-500"
+              onClick={() => setIsMenuOpen(false)}
+              aria-label="Close menu"
             >
-              {isFullscreen ? (
-                <Minimize2 size={28} className="text-primary" />
-              ) : (
-                <Maximize2 size={28} className="text-primary" />
-              )}
+              <X size={20} />
             </button>
           </div>
-        </>
+
+          <ul className="relative flex flex-1 flex-col items-center justify-center gap-2 px-6">
+            {navItems.map((item, index) => (
+              <li
+                key={item.name}
+                className="w-full max-w-xs animate-rise"
+                style={{ animationDelay: `${80 + index * 70}ms` }}
+              >
+                <a
+                  href={item.href}
+                  onClick={(e) => handleNavClick(e, item.href)}
+                  className="group flex items-baseline justify-center gap-4 py-3 border-b border-white/10"
+                >
+                  <span className="font-sans text-[10px] tracking-[0.3em] text-gold-300/70">
+                    0{index + 1}
+                  </span>
+                  <span className="font-serif text-4xl font-medium text-white/90 transition-colors group-hover:text-gold-200">
+                    {item.name}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <div
+            className="relative flex flex-col items-center gap-4 px-6 pb-10 animate-rise"
+            style={{ animationDelay: "420ms" }}
+          >
+            <a
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-lux w-full max-w-xs"
+              onClick={() => setIsMenuOpen(false)}
+            >
+              <CalendarCheck size={16} />
+              Reserve a Table
+            </a>
+            <a
+              href="tel:+84855873979"
+              className="flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-white/60 hover:text-gold-200"
+            >
+              <Phone size={14} /> 085 587 3979
+            </a>
+          </div>
+        </div>
       )}
     </nav>
   );

@@ -11,6 +11,7 @@ import { EntertainmentShow } from "../component/EntertainmentShow";
 import { Footer } from "@/component/Footter";
 import { useFullscreen } from "@/component/hooks/useFullscreen";
 import { Event } from "@/component/Event";
+import { useReveal } from "@/component/hooks/useReveal";
 
 const HOME_SEO = {
   title: "Maxim Saigon | Restaurant & Lounge in Ho Chi Minh City",
@@ -22,6 +23,7 @@ const HOME_SEO = {
 
 export const Home = () => {
   const { isFullscreen, toggleFullscreen } = useFullscreen();
+  useReveal();
 
   useEffect(() => {
     const setMeta = (selector, content, isProperty = false) => {
@@ -72,7 +74,7 @@ export const Home = () => {
 
       {/* ✅ main nổi lên trên StarBackground + SEO semantic */}
       <main
-        className="relative z-10 flex flex-col w-full pt-24 md:pt-28"
+        className="relative z-10 flex flex-col w-full pt-[5.25rem] md:pt-28 gap-4 md:gap-8"
         itemScope
         itemType="https://schema.org/WebPage"
         aria-label="Maxim Saigon - Restaurant & Lounge tại Sài Gòn"

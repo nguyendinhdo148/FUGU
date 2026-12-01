@@ -201,7 +201,7 @@ export const Introduce = () => {
   return (
     <section
       id="introduce"
-      className="w-full relative overflow-hidden"
+      className="w-full relative scroll-mt-24"
       itemScope
       itemType="https://schema.org/Restaurant"
     >
@@ -210,7 +210,6 @@ export const Introduce = () => {
       <meta itemProp="servesCuisine" content="Asian, European, Fusion" />
       <meta itemProp="priceRange" content={SEO_CONFIG.priceRange} />
 
-      {/* ==================== BANNER ==================== */}
       <style>{`
         @keyframes shimmer {
           0% { transform: translateX(-30%) rotate(18deg); opacity: 0; }
@@ -219,283 +218,287 @@ export const Introduce = () => {
           100% { transform: translateX(330%) rotate(18deg); opacity: 0; }
         }
       `}</style>
-      <div className="relative w-full h-[42vh] md:h-[52vh] bg-neutral-950">
-        {/* Cinematic loading animation: decorative placeholder, not an extra image request */}
-        <div
-          aria-hidden="true"
-          className={`absolute inset-0 z-[5] overflow-hidden bg-[#111318] transition-opacity duration-1000 ${
-            loadedImages[0] ? "opacity-0 pointer-events-none" : "opacity-100"
-          }`}
-        >
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_42%,rgba(190,160,115,0.22)_0%,rgba(40,39,43,0.35)_38%,rgba(8,10,14,0.98)_100%)]" />
 
-          <div className="absolute -left-20 top-[-25%] h-[65%] w-[55%] rounded-full bg-amber-200/10 blur-[90px] animate-pulse" />
-          <div className="absolute -right-20 bottom-[-30%] h-[70%] w-[55%] rounded-full bg-violet-300/10 blur-[100px] animate-pulse [animation-delay:700ms]" />
-
-          {/* Soft moving light streak */}
-          <div className="absolute inset-y-0 -left-1/2 w-1/2 rotate-[18deg] bg-gradient-to-r from-transparent via-white/[0.07] to-transparent animate-[shimmer_2.8s_ease-in-out_infinite]" />
-
-          {/* Subtle centered loading emblem */}
-          <div className="absolute left-1/2 top-[42%] -translate-x-1/2 -translate-y-1/2">
-            <div className="relative flex h-16 w-16 items-center justify-center rounded-full bg-white/5 shadow-[0_0_35px_rgba(226,196,145,0.16)]">
-              <div className="absolute inset-0 rounded-full border border-white/10" />
-              <div className="absolute inset-0 rounded-full border-t border-r border-amber-100/80 animate-spin" />
-              <div className="absolute inset-2 rounded-full border border-white/10 animate-pulse" />
-              <img
-                src="/logotab2.jpg"
-                alt="Maxim Saigon"
-                className="relative z-10 h-9 w-9 rounded-full object-contain drop-shadow-[0_0_12px_rgba(255,255,255,0.35)]"
-                loading="eager"
-                decoding="async"
-              />
+      {/* ==================== HERO ==================== */}
+      <div className="px-3 md:px-6">
+        <div className="relative mx-auto max-w-[1600px] h-[68vh] min-h-[460px] max-h-[760px] md:h-[78vh] md:min-h-[560px] md:max-h-[880px] overflow-hidden rounded-[22px] md:rounded-[32px] bg-onyx shadow-[0_40px_80px_-40px_rgba(20,14,6,0.65)] ring-1 ring-gold-300/20">
+          {/* Loading placeholder */}
+          <div
+            aria-hidden="true"
+            className={`absolute inset-0 z-[5] overflow-hidden bg-[#0f0d0a] transition-opacity duration-1000 ${
+              loadedImages[0] ? "opacity-0 pointer-events-none" : "opacity-100"
+            }`}
+          >
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_42%,rgba(207,164,79,0.22)_0%,rgba(40,34,26,0.35)_38%,rgba(8,7,6,0.98)_100%)]" />
+            <div className="absolute inset-y-0 -left-1/2 w-1/2 rotate-[18deg] bg-gradient-to-r from-transparent via-white/[0.06] to-transparent animate-[shimmer_2.8s_ease-in-out_infinite]" />
+            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+              <div className="relative flex h-20 w-20 items-center justify-center rounded-full">
+                <div className="absolute inset-0 rounded-full border border-gold-300/15" />
+                <div className="absolute inset-0 rounded-full border-t border-gold-200/80 animate-spin [animation-duration:1.6s]" />
+                <img
+                  src="/logotab2.jpg"
+                  alt="Maxim Saigon"
+                  className="relative z-10 h-11 w-11 rounded-full object-contain"
+                  loading="eager"
+                  decoding="async"
+                />
+              </div>
             </div>
           </div>
 
-          <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/45 to-transparent" />
-        </div>
-
-        {bannerImages.map((image, index) => loadedImages[index] && !failedImages.includes(index) && (
-          <div
-            key={index}
-            className={`absolute inset-0 transition-all duration-1000 ease-in-out ${
-              index === currentSlide
-                ? "opacity-100 z-10"
-                : "opacity-0 z-0"
-            }`}
-            aria-hidden={index !== currentSlide}
-          >
-            <img
-              src={image}
-              alt={`${SEO_CONFIG.brandName} - Premium Asian-European restaurant in District 1, Saigon - Image ${index + 1}`}
-              className="absolute inset-0 w-full h-full object-cover"
-              loading="eager"
-              fetchPriority={index === 0 ? "high" : "low"}
-              width="1920"
-              height="1080"
-              decoding="async"
-            />
-
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
-          </div>
-        ))}
-
-        {/* Overlay Content */}
-        <div className="absolute inset-0 z-20 flex flex-col items-center justify-end pb-12 md:pb-14">
-          <div className="text-center px-4">
-            <h1
-              className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-2 font-serif tracking-tight drop-shadow-lg"
-              itemProp="name"
+          {bannerImages.map((image, index) => loadedImages[index] && !failedImages.includes(index) && (
+            <div
+              key={index}
+              className={`absolute inset-0 overflow-hidden transition-opacity duration-[1600ms] ease-in-out ${
+                index === currentSlide ? "opacity-100 z-10" : "opacity-0 z-0"
+              }`}
+              aria-hidden={index !== currentSlide}
             >
-              {SEO_CONFIG.brandName}
+              <img
+                key={index === currentSlide ? `active-${currentSlide}` : `idle-${index}`}
+                src={image}
+                alt={`${SEO_CONFIG.brandName} - Premium Asian-European restaurant in District 1, Saigon - Image ${index + 1}`}
+                className={`absolute inset-0 w-full h-full object-cover ${
+                  index === currentSlide ? "animate-kenburns" : ""
+                }`}
+                loading="eager"
+                fetchPriority={index === 0 ? "high" : "low"}
+                width="1920"
+                height="1080"
+                decoding="async"
+              />
+            </div>
+          ))}
 
-              <span className="block text-white font-medium tracking-[0.2em] md:tracking-[0.3em] uppercase text-lg md:text-2xl lg:text-3xl mt-3 font-serif drop-shadow-md">
-                {SEO_CONFIG.tagline}
+          {/* Cinematic grading */}
+          <div className="pointer-events-none absolute inset-0 z-[15] bg-gradient-to-t from-black/85 via-black/25 to-black/30" />
+          <div className="pointer-events-none absolute inset-0 z-[15] bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(0,0,0,0.45)_100%)]" />
+
+          {/* Thin gold inner frame */}
+          <div className="pointer-events-none absolute inset-3 md:inset-5 z-[16] rounded-[16px] md:rounded-[24px] border border-gold-200/20" />
+
+          {/* Overlay Content */}
+          <div className="absolute inset-0 z-20 flex flex-col items-center justify-end px-5 pb-20 md:pb-24">
+            <div className="max-w-4xl text-center">
+              <p
+                className="mb-5 md:mb-6 flex items-center justify-center gap-3 text-[10px] md:text-xs font-semibold uppercase tracking-[0.45em] text-gold-200 animate-rise"
+                style={{ animationDelay: "150ms" }}
+              >
+                <span className="h-px w-8 md:w-12 bg-gold-200/60" />
+                District 1 · Saigon
+                <span className="h-px w-8 md:w-12 bg-gold-200/60" />
+              </p>
+
+              <h1
+                className="font-serif text-white font-medium leading-[0.92] tracking-tight text-[3.4rem] sm:text-7xl md:text-8xl lg:text-[8.5rem] drop-shadow-[0_6px_30px_rgba(0,0,0,0.45)] animate-rise"
+                style={{ animationDelay: "300ms" }}
+                itemProp="name"
+              >
+                Maxim <span className="italic font-normal text-gold">Saigon</span>
+                <span className="mt-4 md:mt-5 block font-sans text-[11px] sm:text-sm md:text-base font-medium uppercase tracking-[0.55em] text-white/85">
+                  {SEO_CONFIG.tagline}
+                </span>
+              </h1>
+
+              <div
+                className="mt-8 md:mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 animate-rise"
+                style={{ animationDelay: "500ms" }}
+              >
+                <a
+                  href="https://zalo.me/84855873979"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-lux min-w-[210px]"
+                  aria-label={`Book a table at ${SEO_CONFIG.brandName} via Zalo`}
+                >
+                  <Calendar className="w-4 h-4" />
+                  Reserve a Table
+                </a>
+                <a
+                  href="#menu"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document.getElementById("menu")?.scrollIntoView({ behavior: "smooth" });
+                  }}
+                  className="btn-ghost-lux min-w-[210px] text-white hover:bg-white hover:text-onyx"
+                >
+                  Discover the Menu
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Slide Navigation */}
+          <div className="absolute bottom-5 md:bottom-8 inset-x-0 z-30 flex items-center justify-between px-6 md:px-10">
+            <span className="font-serif text-white/80 text-sm md:text-base tabular-nums tracking-widest">
+              <span className="text-gold-200 text-lg md:text-xl">
+                {String((loadedImages[currentSlide] ? currentSlide : 0) + 1).padStart(2, "0")}
               </span>
-            </h1>
-          </div>
-        </div>
+              <span className="mx-2 text-white/40">/</span>
+              {String(bannerImages.length).padStart(2, "0")}
+            </span>
 
-        {/* Slide Navigation */}
-        <div className="absolute bottom-3 left-1/2 transform -translate-x-1/2 z-30">
-          <div className="flex items-center gap-1.5 bg-black/40 backdrop-blur-sm px-3 py-1.5 rounded-full">
-            <button
-              onClick={prevSlide}
-              className="w-7 h-7 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition-all"
-              aria-label="Previous slide"
-            >
-              <ChevronLeft className="w-3.5 h-3.5" />
-            </button>
-
-            <div className="flex gap-1.5 mx-2">
+            <div className="flex items-center gap-1.5">
               {bannerImages.map((_, index) => (
                 <button
                   key={index}
                   onClick={() => goToSlide(index)}
                   disabled={!loadedImages[index] || failedImages.includes(index)}
-                  className={`h-1.5 rounded-full transition-all disabled:opacity-25 disabled:cursor-not-allowed ${
+                  className={`h-[2px] rounded-full transition-all duration-700 disabled:opacity-25 disabled:cursor-not-allowed ${
                     index === currentSlide
-                      ? "bg-white w-5"
-                      : "bg-white/50 hover:bg-white/70 w-1.5"
+                      ? "bg-gold-200 w-8 md:w-12"
+                      : "bg-white/40 hover:bg-white/70 w-3 md:w-5"
                   }`}
                   aria-label={`Go to slide ${index + 1}`}
                 />
               ))}
             </div>
 
-            <button
-              onClick={nextSlide}
-              className="w-7 h-7 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition-all"
-              aria-label="Next slide"
-            >
-              <ChevronRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        </div>
-
-        <div className="absolute top-3 right-3 z-30">
-          <div className="bg-black/40 backdrop-blur-sm text-white px-2.5 py-0.5 rounded-full text-xs">
-            {loadedImages[currentSlide] ? currentSlide + 1 : 1} / {bannerImages.length}
+            <div className="flex items-center gap-2">
+              <button
+                onClick={prevSlide}
+                className="w-9 h-9 md:w-11 md:h-11 rounded-full border border-white/30 text-white flex items-center justify-center backdrop-blur-sm transition-all duration-300 hover:bg-white hover:text-onyx"
+                aria-label="Previous slide"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                onClick={nextSlide}
+                className="w-9 h-9 md:w-11 md:h-11 rounded-full border border-white/30 text-white flex items-center justify-center backdrop-blur-sm transition-all duration-300 hover:bg-white hover:text-onyx"
+                aria-label="Next slide"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
       {/* ==================== CONTENT SECTION ==================== */}
-
-      {/* Old gradient background - commented out
-          Previous class:
-          bg-gradient-to-b from-black/5 to-background dark:from-black/20
-      */}
-
-      <div className="w-full">
-        <div className="container mx-auto px-4 md:px-6 lg:px-8 -mt-6 md:-mt-8 relative z-10">
-
-          {/* Stats Cards */}
-          <div className="grid grid-cols-4 gap-2 md:gap-3 mb-5 md:mb-7">
-            {stats.map((stat, index) => {
-              const Icon = stat.icon;
-
-              return (
-                <div
-                  key={index}
-                  className="bg-card/90 backdrop-blur-md border border-border rounded-lg p-2 md:p-3 shadow-sm hover:shadow-md transition-all"
-                >
-                  <div className="flex flex-col items-center text-center">
-                    <Icon className="w-4 h-4 md:w-5 md:h-5 text-primary mb-1" />
-
-                    <div className="text-base md:text-xl font-bold text-foreground leading-none">
-                      {stat.value}
-                    </div>
-
-                    <div className="text-[10px] md:text-xs text-muted-foreground mt-1 leading-none">
-                      {stat.label}
-                    </div>
-                  </div>
+      <div className="container mx-auto px-4 md:px-6 lg:px-8 relative z-30 mt-4 md:-mt-14">
+        {/* Stats strip */}
+        <div className="reveal lux-card mx-auto max-w-4xl grid grid-cols-4 divide-x divide-primary/15 py-4 md:py-6 mb-10 md:mb-14">
+          {stats.map((stat, index) => {
+            const Icon = stat.icon;
+            return (
+              <div key={index} className="flex flex-col items-center text-center px-1">
+                <Icon className="w-3.5 h-3.5 md:w-4 md:h-4 text-primary/80 mb-1.5 md:mb-2" strokeWidth={1.5} />
+                <div className="font-serif text-2xl md:text-4xl font-semibold leading-none text-primary">
+                  {stat.value}
                 </div>
-              );
-            })}
-          </div>
-
-          {/* Main Content */}
-          <div className="grid lg:grid-cols-2 gap-4 md:gap-6 pb-8">
-
-            <article className="bg-card rounded-xl p-5 md:p-6 border border-border shadow-sm flex flex-col justify-center">
-              <div className="mb-3">
-                <h2 className="text-lg md:text-xl font-bold text-foreground leading-tight">
-                  Welcome to {SEO_CONFIG.brandName}
-                </h2>
-
-                <p className="text-xs md:text-sm text-muted-foreground mt-1">
-                  Modern Asian-European fusion.
-                </p>
+                <div className="mt-1.5 md:mt-2 text-[8.5px] md:text-[10px] font-semibold uppercase tracking-[0.28em] text-muted-foreground">
+                  {stat.label}
+                </div>
               </div>
+            );
+          })}
+        </div>
 
-              <p className="text-foreground/80 text-sm leading-relaxed text-justify">
-                <strong>{SEO_CONFIG.brandName}</strong> - Restaurant & Lounge
-                offers a contemporary fusion dining experience in a
-                sophisticatedly designed space. With internationally
-                experienced chefs and vibrant atmosphere, we create memorable
-                moments in the heart of Saigon.
-              </p>
-            </article>
-
+        {/* Main Content */}
+        <div className="grid lg:grid-cols-5 gap-5 md:gap-6 pb-10 md:pb-16 text-left">
+          <article className="reveal lux-card lg:col-span-3 p-7 md:p-10 flex flex-col justify-center overflow-hidden">
             <div
-              className="bg-card rounded-xl p-4 md:p-6 border border-border shadow-sm flex flex-col"
-              itemProp="address"
-              itemScope
-              itemType="https://schema.org/PostalAddress"
-            >
-              <h3 className="text-base md:text-lg font-bold text-foreground mb-3 flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-red-500" />
-                Contact & Booking
-              </h3>
+              className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-primary/10 blur-3xl"
+              aria-hidden="true"
+            />
+            <p className="lux-eyebrow mb-4">Welcome</p>
+            <h2 className="font-serif text-4xl md:text-5xl font-medium leading-[1.02] tracking-tight text-foreground">
+              An evening at <span className="italic text-primary">{SEO_CONFIG.brandName}</span>
+            </h2>
+            <p className="mt-2 font-serif italic text-lg md:text-xl text-muted-foreground">
+              Modern Asian-European fusion.
+            </p>
+            <div className="my-6 h-px w-16 bg-gradient-to-r from-primary to-transparent" />
+            <p className="text-foreground/75 text-[15px] md:text-base leading-[1.9] font-light first-letter:float-left first-letter:mr-2 first-letter:font-serif first-letter:text-6xl first-letter:leading-[0.8] first-letter:text-primary">
+              <strong className="font-semibold text-foreground">{SEO_CONFIG.brandName}</strong> – Restaurant & Lounge
+              offers a contemporary fusion dining experience in a
+              sophisticatedly designed space. With internationally
+              experienced chefs and vibrant atmosphere, we create memorable
+              moments in the heart of Saigon.
+            </p>
+          </article>
 
-              <div className="space-y-2 text-sm mb-4">
-                <p
-                  className="text-muted-foreground leading-snug"
-                  itemProp="streetAddress"
-                >
+          <div
+            className="reveal lux-card lg:col-span-2 p-7 md:p-8 flex flex-col"
+            itemProp="address"
+            itemScope
+            itemType="https://schema.org/PostalAddress"
+          >
+            <p className="lux-eyebrow mb-4">Contact &amp; Booking</p>
+
+            <ul className="space-y-4 text-sm mb-6">
+              <li className="flex items-start gap-3">
+                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-primary/25 text-primary">
+                  <MapPin className="w-3.5 h-3.5" strokeWidth={1.75} />
+                </span>
+                <p className="text-foreground/80 leading-relaxed" itemProp="streetAddress">
                   {SEO_CONFIG.address.street},{" "}
                   {SEO_CONFIG.address.locality},{" "}
                   <span itemProp="addressCountry">Vietnam</span>
                 </p>
-
-                <div className="flex items-start gap-1.5 text-muted-foreground">
-                  <Clock className="w-3.5 h-3.5 text-green-500 mt-0.5 flex-shrink-0" />
-
-                  <div className="text-xs md:text-sm leading-relaxed">
-                    <span className="block">Mon – Fri: 11:00 – 24:00</span>
-                    <span className="block">Sat – Sun: 15:30 – 24:00</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-primary/25 text-primary">
+                  <Clock className="w-3.5 h-3.5" strokeWidth={1.75} />
+                </span>
+                <div className="flex-1 text-foreground/80 leading-relaxed">
+                  <div className="flex justify-between gap-3">
+                    <span>Mon – Fri</span>
+                    <span className="tabular-nums">11:00 – 24:00</span>
                   </div>
-
-                  <span className="flex items-center gap-1 text-green-500 text-xs ml-2 mt-0.5">
-                    <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse" />
-                    Open
-                  </span>
+                  <div className="flex justify-between gap-3">
+                    <span>Sat – Sun</span>
+                    <span className="tabular-nums">15:30 – 24:00</span>
+                  </div>
                 </div>
-              </div>
-
-              <div className="mb-3">
+              </li>
+              <li className="flex items-center gap-3">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-primary/25 text-primary">
+                  <Phone className="w-3.5 h-3.5" strokeWidth={1.75} />
+                </span>
                 <a
                   href={`tel:${SEO_CONFIG.phone}`}
-                  className="flex items-center justify-center gap-2 px-3 py-2 bg-white text-black border border-black rounded-full hover:bg-black hover:text-white transition-all text-xs font-medium w-full"
+                  className="font-serif text-xl md:text-2xl font-semibold tracking-wide text-foreground hover:text-primary transition-colors"
                   aria-label={`Call ${SEO_CONFIG.brandName} hotline ${SEO_CONFIG.phoneDisplay}`}
                 >
-                  <Phone className="w-3.5 h-3.5" />
-                  Hotline: {SEO_CONFIG.phoneDisplay}
+                  {SEO_CONFIG.phoneDisplay}
                 </a>
-              </div>
+              </li>
+            </ul>
 
-              <div className="mt-auto">
-                <a
-                  href="https://zalo.me/84855873979"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group w-full px-4 py-2.5 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-all flex items-center justify-center gap-2 font-bold text-sm shadow-md hover:shadow-lg"
-                  aria-label={`Book a table at ${SEO_CONFIG.brandName} via Zalo`}
-                >
-                  <Calendar className="w-4 h-4" />
-                  Book a Table Now
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </a>
-              </div>
+            <a
+              href="https://zalo.me/84855873979"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group btn-lux mt-auto w-full"
+              aria-label={`Book a table at ${SEO_CONFIG.brandName} via Zalo`}
+            >
+              <Calendar className="w-4 h-4" />
+              Book a Table Now
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </a>
 
-              <div className="flex justify-center gap-2 mt-3 pt-3 border-t border-border">
-                {[
-                  {
-                    icon: Instagram,
-                    href: SEO_CONFIG.socials.instagram,
-                    color: "bg-pink-500",
-                    label: `${SEO_CONFIG.brandName} Instagram`,
-                  },
-                  {
-                    icon: Facebook,
-                    href: SEO_CONFIG.socials.facebook,
-                    color: "bg-blue-600",
-                    label: `${SEO_CONFIG.brandName} Facebook`,
-                  },
-                  {
-                    icon: MessageCircle,
-                    href: SEO_CONFIG.socials.whatsapp,
-                    color: "bg-green-500",
-                    label: `${SEO_CONFIG.brandName} WhatsApp`,
-                  },
-                ].map((social, index) => {
-                  const Icon = social.icon;
-
-                  return (
-                    <a
-                      key={index}
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`w-8 h-8 ${social.color} text-white rounded-full flex items-center justify-center hover:opacity-90 transition-all hover:scale-105 shadow-sm`}
-                      aria-label={social.label}
-                    >
-                      <Icon className="w-3.5 h-3.5" />
-                    </a>
-                  );
-                })}
-              </div>
+            <div className="flex items-center justify-center gap-3 mt-6 pt-5 border-t border-primary/15">
+              {[
+                { icon: Instagram, href: SEO_CONFIG.socials.instagram, label: `${SEO_CONFIG.brandName} Instagram` },
+                { icon: Facebook, href: SEO_CONFIG.socials.facebook, label: `${SEO_CONFIG.brandName} Facebook` },
+                { icon: MessageCircle, href: SEO_CONFIG.socials.whatsapp, label: `${SEO_CONFIG.brandName} WhatsApp` },
+              ].map((social, index) => {
+                const Icon = social.icon;
+                return (
+                  <a
+                    key={index}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-10 h-10 rounded-full border border-primary/25 text-primary flex items-center justify-center transition-all duration-300 hover:bg-primary hover:text-primary-foreground hover:-translate-y-0.5"
+                    aria-label={social.label}
+                  >
+                    <Icon className="w-4 h-4" strokeWidth={1.75} />
+                  </a>
+                );
+              })}
             </div>
           </div>
         </div>

@@ -7,6 +7,25 @@
   isolation: isolate;
 }
 
+/* Soft ivory / onyx veil so content reads cleanly over the scene */
+.christmas-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 120% 80% at 50% 0%, transparent 0%, rgb(250 247 240 / 0.35) 70%),
+    linear-gradient(180deg, rgb(250 247 240 / 0.18) 0%, rgb(250 247 240 / 0.5) 100%);
+  transition: background 1.2s ease;
+}
+
+.dark .christmas-background::after {
+  background:
+    radial-gradient(ellipse 120% 80% at 50% 0%, transparent 0%, rgb(13 12 11 / 0.45) 70%),
+    linear-gradient(180deg, rgb(13 12 11 / 0.2) 0%, rgb(13 12 11 / 0.65) 100%);
+}
+
 .christmas-background__day,
 .christmas-background__night {
   position: absolute;

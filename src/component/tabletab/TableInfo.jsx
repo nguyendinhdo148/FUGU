@@ -22,7 +22,7 @@ export const TableInfo = ({
 
   return (
     <article
-      className="bg-card border border-border rounded-xl p-4 md:p-6 shadow-lg mb-6 md:mb-8"
+      className="lux-card p-4 md:p-7 mb-6 md:mb-8 text-left animate-rise"
       itemScope
       itemType="https://schema.org/SeatingCapacity"
       aria-label={`Thông tin ${selectedTable.name} tại Maxim Sài Gòn`}
@@ -36,7 +36,7 @@ export const TableInfo = ({
         {/* ==================== Image Section ==================== */}
         <div className="lg:w-2/5">
           <figure
-            className="relative rounded-lg overflow-hidden shadow-md cursor-pointer group border border-border/50"
+            className="relative rounded-xl overflow-hidden shadow-md cursor-zoom-in group ring-1 ring-primary/15"
             onClick={() => handleImageClick(selectedTable)}
             itemProp="image"
             itemScope
@@ -93,17 +93,17 @@ export const TableInfo = ({
               </div>
               <div>
                 <h4
-                  className="text-lg md:text-2xl font-bold text-foreground"
+                  className="font-serif text-2xl md:text-3xl font-semibold text-foreground"
                   itemProp="name"
                 >
                   {selectedTable.type === "private-room" ? "Private Room" : "Table"}{" "}
                   {selectedTable.name}
                 </h4>
                 <div className="flex flex-wrap gap-1 mt-1">
-                  <span className="px-2 py-0.5 bg-secondary text-secondary-foreground rounded text-xs">
+                  <span className="px-2.5 py-0.5 rounded-full bg-secondary text-secondary-foreground text-[11px] uppercase tracking-[0.15em]">
                     {getTableTypeLabel(selectedTable.type)}
                   </span>
-                  <span className="px-2 py-0.5 bg-secondary text-secondary-foreground rounded text-xs">
+                  <span className="px-2.5 py-0.5 rounded-full bg-secondary text-secondary-foreground text-[11px] uppercase tracking-[0.15em]">
                     {selectedTable.capacity}
                   </span>
                 </div>
@@ -145,10 +145,10 @@ export const TableInfo = ({
 
           {/* Important Note */}
           <aside
-            className="p-3 bg-amber-500/10 border border-amber-500/20 rounded-lg"
+            className="p-3 md:p-4 bg-primary/[0.06] border-l-2 border-primary/60 rounded-r-lg"
             aria-label="Lưu ý quan trọng"
           >
-            <p className="text-xs md:text-sm text-amber-700 dark:text-amber-300">
+            <p className="text-xs md:text-sm text-foreground/75">
               <span className="font-medium">Note:</span>{" "}
               {selectedTable.note ||
                 "Floral decorations shown are for demonstration only. Actual decorations require purchasing a decor package."}
@@ -157,50 +157,50 @@ export const TableInfo = ({
 
           {/* Features */}
           <section aria-label="Tiện ích của bàn">
-            <h5 className="text-sm font-semibold text-foreground mb-2">Features:</h5>
+            <h5 className="lux-eyebrow mb-3">Features</h5>
             <ul className="flex flex-wrap gap-2 list-none p-0 m-0">
               {selectedTable.type === "private-room" ? (
                 <>
-                  <li className="px-2 py-1 bg-secondary/50 rounded text-xs">
+                  <li className="px-3 py-1.5 rounded-full border border-primary/25 text-xs text-foreground/80">
                     Private Space
                   </li>
-                  <li className="px-2 py-1 bg-secondary/50 rounded text-xs">
+                  <li className="px-3 py-1.5 rounded-full border border-primary/25 text-xs text-foreground/80">
                     Sound System
                   </li>
-                  <li className="px-2 py-1 bg-secondary/50 rounded text-xs">
+                  <li className="px-3 py-1.5 rounded-full border border-primary/25 text-xs text-foreground/80">
                     VIP Service
                   </li>
-                  <li className="px-2 py-1 bg-secondary/50 rounded text-xs">
+                  <li className="px-3 py-1.5 rounded-full border border-primary/25 text-xs text-foreground/80">
                     Exclusive
                   </li>
                 </>
               ) : selectedTable.type === "vip" ? (
                 <>
-                  <li className="px-2 py-1 bg-secondary/50 rounded text-xs">
+                  <li className="px-3 py-1.5 rounded-full border border-primary/25 text-xs text-foreground/80">
                     Premium
                   </li>
-                  <li className="px-2 py-1 bg-secondary/50 rounded text-xs">
+                  <li className="px-3 py-1.5 rounded-full border border-primary/25 text-xs text-foreground/80">
                     Best View
                   </li>
-                  <li className="px-2 py-1 bg-secondary/50 rounded text-xs">
+                  <li className="px-3 py-1.5 rounded-full border border-primary/25 text-xs text-foreground/80">
                     Priority
                   </li>
-                  <li className="px-2 py-1 bg-secondary/50 rounded text-xs">
+                  <li className="px-3 py-1.5 rounded-full border border-primary/25 text-xs text-foreground/80">
                     Center Spot
                   </li>
                 </>
               ) : (
                 <>
-                  <li className="px-2 py-1 bg-secondary/50 rounded text-xs">
+                  <li className="px-3 py-1.5 rounded-full border border-primary/25 text-xs text-foreground/80">
                     Comfortable
                   </li>
-                  <li className="px-2 py-1 bg-secondary/50 rounded text-xs">
+                  <li className="px-3 py-1.5 rounded-full border border-primary/25 text-xs text-foreground/80">
                     Good Lighting
                   </li>
-                  <li className="px-2 py-1 bg-secondary/50 rounded text-xs">
+                  <li className="px-3 py-1.5 rounded-full border border-primary/25 text-xs text-foreground/80">
                     Good Acoustics
                   </li>
-                  <li className="px-2 py-1 bg-secondary/50 rounded text-xs">
+                  <li className="px-3 py-1.5 rounded-full border border-primary/25 text-xs text-foreground/80">
                     Easy Access
                   </li>
                 </>

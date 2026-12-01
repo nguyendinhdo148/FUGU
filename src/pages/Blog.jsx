@@ -173,8 +173,8 @@ export default function Blog() {
         <section>
           <div className="max-w-7xl mx-auto px-5 md:px-10 pt-14 md:pt-20 pb-12">
 
-            <div className="flex items-center gap-3 text-[10px] tracking-[0.3em] uppercase text-[#a57c50] mb-7">
-              <span className="w-8 h-px bg-[#a57c50]" />
+            <div className="flex items-center gap-3 text-[10px] tracking-[0.3em] uppercase text-primary mb-7">
+              <span className="w-8 h-px bg-primary" />
               Maxim Journal
             </div>
 
@@ -182,7 +182,7 @@ export default function Blog() {
 
               <h1 className="font-serif text-5xl md:text-7xl leading-[1.05] font-normal">
                 Space & <br />
-                <span className="italic text-[#a57c50]">
+                <span className="italic text-primary">
                   Celebrations.
                 </span>
               </h1>
@@ -199,7 +199,7 @@ export default function Blog() {
           {/* HERO */}
           <div className="max-w-7xl mx-auto px-5 md:px-10 pb-14">
 
-            <div className="relative overflow-hidden h-[400px] md:h-[620px]">
+            <div className="relative overflow-hidden h-[400px] md:h-[620px] rounded-[22px] md:rounded-[32px] ring-1 ring-primary/20 shadow-[0_40px_80px_-40px_rgba(20,14,6,0.6)]">
 
               <img
                 src={images[0].src}
@@ -276,7 +276,7 @@ export default function Blog() {
 
               <div className="md:col-span-4">
 
-                <span className="text-[10px] tracking-[0.25em] uppercase text-[#a57c50]">
+                <span className="text-[10px] tracking-[0.25em] uppercase text-primary">
                   The Experience
                 </span>
 
@@ -340,7 +340,7 @@ export default function Blog() {
             {/* SECTION 2 */}
             <section className="max-w-3xl mx-auto text-center py-20 md:py-28">
 
-              <span className="text-[10px] tracking-[0.25em] uppercase text-[#a57c50]">
+              <span className="text-[10px] tracking-[0.25em] uppercase text-primary">
                 Private & Corporate Events
               </span>
 
@@ -393,7 +393,7 @@ export default function Blog() {
 
               <div>
 
-                <span className="text-[10px] tracking-[0.25em] uppercase text-[#a57c50]">
+                <span className="text-[10px] tracking-[0.25em] uppercase text-primary">
                   More Than Dining
                 </span>
 

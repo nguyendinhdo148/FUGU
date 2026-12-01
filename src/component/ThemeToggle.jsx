@@ -41,7 +41,7 @@ export const ThemeToggle = () => {
       {!isDarkMode && (
   <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
     {/* Nền beige nhạt */}
-    <div className="absolute inset-0 bg-[#faf8f3]" />
+    <div className="absolute inset-0 bg-background" />
 
     {/* Logo 1 — góc dưới phải */}
     <img
@@ -77,18 +77,19 @@ export const ThemeToggle = () => {
         onClick={toggleTheme}
         className={cn(
           "fixed bottom-5 right-5 z-200",
-          "flex h-10 w-10 items-center justify-center",
-          "rounded-full border shadow-md",
-          "bg-background text-foreground",
-          "transition-all duration-300",
-          "hover:scale-105"
+          "flex h-12 w-12 items-center justify-center",
+          "rounded-full border border-primary/30 backdrop-blur-xl",
+          "bg-card/80 text-primary",
+          "shadow-[0_14px_30px_-14px_rgba(20,14,6,0.55)]",
+          "transition-all duration-500 hover:-translate-y-0.5 hover:border-primary/60"
         )}
         aria-label="Toggle theme"
+        title={isDarkMode ? "Light mode" : "Dark mode"}
       >
         {isDarkMode ? (
-          <Sun className="h-5 w-5 text-yellow-400" />
+          <Sun className="h-5 w-5" strokeWidth={1.5} />
         ) : (
-          <Moon className="h-5 w-5 text-slate-700" />
+          <Moon className="h-5 w-5" strokeWidth={1.5} />
         )}
       </button>
     </>

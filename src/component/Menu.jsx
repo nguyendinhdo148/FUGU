@@ -4,6 +4,7 @@ import { HappyHour } from "./menutab/HappyHour";
 import { SetMenu } from "./menutab/SetMenu";
 import { Buffet } from "./menutab/Buffet";
 import { MenuDaily } from "./menutab/MenuDaily";
+import { SectionHeading } from "./SectionHeading";
 
 export const Menu = () => {
   const [isLoading, setIsLoading] = useState(true);
@@ -144,7 +145,7 @@ export const Menu = () => {
   return (
     <section
       id="menu"
-      className="py-12 md:py-16"
+      className="py-14 md:py-20 scroll-mt-24"
       itemScope
       itemType="https://schema.org/Menu"
       aria-label="Maxim Saigon Menu - Thực đơn nhà hàng Á Âu"
@@ -159,26 +160,18 @@ export const Menu = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* ==================== Header ==================== */}
-        <header className="text-center mb-12">
-          <div className="inline-block mb-3">
-            <div
-              className="w-20 h-[1px] bg-gradient-to-r from-transparent via-orange-500 to-transparent mx-auto mb-3"
-              aria-hidden="true"
-            ></div>
-            <span className="text-amber-600 font-semibold tracking-widest text-xs uppercase">
-              Our New Menu
-            </span>
-          </div>
-          <h2
-            className="text-3xl md:text-4xl font-bold text-foreground mb-4 font-serif tracking-tight"
-            itemProp="name"
-          >
-            Maxim Saigon Menu
-          </h2>
-        </header>
+        <SectionHeading
+          eyebrow="Our New Menu"
+          title={
+            <>
+              Maxim Saigon <span className="italic text-primary">Menu</span>
+            </>
+          }
+          titleProps={{ itemProp: "name" }}
+        />
 
         {/* ==================== Sections ==================== */}
-        <div className="space-y-12 md:space-y-16">
+        <div className="space-y-16 md:space-y-24">
           {/* Banner Carousel */}
           <Banner bannerImages={bannerImages} />
 

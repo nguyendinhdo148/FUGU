@@ -4,11 +4,11 @@ import React from "react";
 export const ZoomModal = ({ zoomedImage, tableImages, closeZoom }) => {
   return (
     <div 
-      className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4 cursor-zoom-out"
+      className="fixed inset-0 bg-onyx/95 backdrop-blur-sm z-[60] flex items-center justify-center p-4 cursor-zoom-out"
       onClick={closeZoom}
     >
       <button 
-        className="absolute top-8 right-8 z-20 bg-black/60 hover:bg-black/80 backdrop-blur-sm text-white p-4 rounded-full transition-all duration-300 hover:scale-110 shadow-2xl border border-white/10"
+        className="absolute top-8 right-8 z-20 text-gold-100 p-3 rounded-full border border-gold-200/40 transition-all duration-500 hover:rotate-90 hover:bg-white/10"
         onClick={(e) => {
           e.stopPropagation();
           closeZoom();
@@ -40,7 +40,7 @@ export const ZoomModal = ({ zoomedImage, tableImages, closeZoom }) => {
         Click anywhere or press ESC to close
       </div>
 
-      <style jsx>{`
+      <style>{`
         @keyframes fadeInZoom {
           from {
             opacity: 0;

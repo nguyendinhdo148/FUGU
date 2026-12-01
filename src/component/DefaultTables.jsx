@@ -5,6 +5,8 @@ import { TableInfo } from "./tabletab/TableInfo";
 import { ZoomModal } from "./tabletab/ZoomModal";
 import { VIPLounge } from "./tabletab/VIPLounge";
 import { tableData, tableImages } from "./tabletab/tableData";
+import { MousePointerClick } from "lucide-react";
+import { SectionHeading } from "./SectionHeading";
 
 export const Table = () => {
   const [selectedTable, setSelectedTable] = useState(null);
@@ -45,7 +47,7 @@ export const Table = () => {
   return (
     <section
       id="table"
-      className="mb-10 md:mb-1 px-4 md:px-6 font-sans"
+      className="py-14 md:py-20 px-4 md:px-6 scroll-mt-24"
       itemScope
       itemType="https://schema.org/Place"
       aria-label="Maxim Saigon Table Map - Sơ đồ bàn nhà hàng Á Âu tại Sài Gòn"
@@ -60,73 +62,49 @@ export const Table = () => {
         content="Sơ đồ bàn Maxim Saigon - Nhà hàng Á Âu & Bar tại 13-15-17 Đồng Khởi, Quận 1, Sài Gòn. Tầng trệt và VIP Lounge tầng 2. Đặt bàn: 085 587 3979"
       />
 
-      {/* ==================== Header (Đồng bộ font chữ với Happy Hour) ==================== */}
-      <header className="text-center mb-10 md:mb-16">
-        <div className="flex flex-col items-center gap-6">
-          <div className="space-y-2">
-            <div className="w-24 h-[1px] bg-gradient-to-r from-transparent via-orange-500 to-transparent mx-auto mb-4"></div>
-            <span className="text-amber-600 font-semibold tracking-widest text-xs uppercase">
-              Restaurant Floor Plan
-            </span>
-            <h2
-              className="text-3xl md:text-4xl font-bold text-foreground mb-4 font-serif tracking-tight"
-              itemProp="name"
-            >
-              Maxim Saigon Table Map
-            </h2>
-          </div>
-        </div>
-      </header>
+      {/* ==================== Header ==================== */}
+      <SectionHeading
+        eyebrow="Restaurant Floor Plan"
+        title={
+          <>
+            Maxim Saigon <span className="italic text-primary">Table Map</span>
+          </>
+        }
+        titleProps={{ itemProp: "name" }}
+      />
 
       <div className="max-w-7xl mx-auto">
         {/* ==================== Floor Selection Tabs ==================== */}
         <div className="flex justify-center mb-6">
-          <div className="inline-flex items-center gap-1 bg-white border border-gray-200 rounded-full p-1 shadow-sm">
-            <button
-              onClick={() => {
-                setActiveFloor("ground");
-                setSelectedTable(null);
-              }}
-              role="tab"
-              aria-selected={activeFloor === "ground"}
-              aria-controls="panel-ground"
-              className={`px-5 md:px-6 py-2 md:py-2.5 rounded-full text-xs md:text-sm font-semibold transition-all duration-300 ${
-                activeFloor === "ground"
-                  ? "bg-gray-900 text-white shadow"
-                  : "text-gray-500 hover:text-gray-900 hover:bg-gray-50"
-              }`}
-            >
-              Ground Floor
-            </button>
-            <button
-              onClick={() => {
-                setActiveFloor("vip");
-                setSelectedTable(null);
-              }}
-              role="tab"
-              aria-selected={activeFloor === "vip"}
-              aria-controls="panel-vip"
-              className={`px-5 md:px-6 py-2 md:py-2.5 rounded-full text-xs md:text-sm font-semibold transition-all duration-300 ${
-                activeFloor === "vip"
-                  ? "bg-gray-900 text-white shadow"
-                  : "text-gray-500 hover:text-gray-900 hover:bg-gray-50"
-              }`}
-            >
-              VIP Lounge (2F)
-            </button>
+          <div className="lux-segment" role="tablist">
+            {[
+              { id: "ground", label: "Ground Floor" },
+              { id: "vip", label: "VIP Lounge (2F)" },
+            ].map((floor) => (
+              <button
+                key={floor.id}
+                onClick={() => {
+                  setActiveFloor(floor.id);
+                  setSelectedTable(null);
+                }}
+                role="tab"
+                aria-selected={activeFloor === floor.id}
+                aria-controls={`panel-${floor.id}`}
+                data-active={activeFloor === floor.id}
+                className="lux-segment-item"
+              >
+                {floor.label}
+              </button>
+            ))}
           </div>
         </div>
 
         {/* ==================== Instruction Message ==================== */}
         {activeFloor === "ground" && !selectedTable && (
           <div className="mb-6 text-center animate-fadeIn" role="status">
-            <div className="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 shadow-sm">
-              <span className="text-amber-500 text-sm" aria-hidden="true">
-                💡
-              </span>
-              <p className="text-gray-600 text-xs md:text-sm">
-                Click a table on the mini map to view details.
-              </p>
+            <div className="lux-pill">
+              <MousePointerClick className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
+              <p>Click a table on the mini map to view details.</p>
             </div>
           </div>
         )}

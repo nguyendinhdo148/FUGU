@@ -1,6 +1,7 @@
 /* eslint-disable react-hooks/immutability */
 import React, { useState, useEffect } from "react";
-import { Coffee, X } from "lucide-react";
+import { Coffee, X, ZoomIn, ArrowRight } from "lucide-react";
+import { SectionHeading } from "../SectionHeading";
 
 export const SetMenu = ({ setMenus }) => {
   const [imageErrors, setImageErrors] = useState({});
@@ -70,129 +71,106 @@ export const SetMenu = ({ setMenus }) => {
   }, []);
 
   return (
-    <section id="set-menu" className="py-0 relative overflow-hidden font-sans">
-      {/* Background decoration */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-20 left-10 w-64 h-64 bg-amber-100 dark:bg-amber-900/20 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse"></div>
-        <div className="absolute bottom-20 right-10 w-80 h-80 bg-pink-100 dark:bg-pink-900/20 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse delay-1000"></div>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <div className="inline-block mb-4">
-            <div className="w-24 h-[1px] bg-gradient-to-r from-transparent via-amber-500/50 to-transparent mx-auto mb-6"></div>
-            <span className="text-amber-600 dark:text-amber-400 font-semibold tracking-widest text-sm uppercase font-inter">
-              Culinary Excellence
-            </span>
-          </div>
-          <h3 className="text-4xl md:text-5xl font-bold text-foreground mb-6 font-serif tracking-tight font-notoserif">
-  Signature Set Menu
-</h3>
-        </div>
+    <section id="set-menu" className="relative scroll-mt-24">
+      <div className="relative z-10">
+        <SectionHeading
+          as="h3"
+          eyebrow="Culinary Excellence"
+          title={
+            <>
+              Signature <span className="italic text-primary">Set Menu</span>
+            </>
+          }
+          titleClassName="text-3xl md:text-5xl"
+        />
 
         {/* 6 Set Menu - 2 cột trên mobile, 3 cột trên desktop */}
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6">
-          {menuSets.map((set) => {
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6 lg:gap-8">
+          {menuSets.map((set, index) => {
             const hasImageError = imageErrors[set.id];
             const isLoading = loading[set.id] !== false;
-            
+
             return (
-              <div
+              <article
                 key={set.id}
-             className="group bg-card border border-border rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 relative">
-                {/* Image Container - TĂNG CHIỀU CAO */}
-                <div 
-                  className="relative aspect-[4/5] overflow-hidden bg-gray-100 dark:bg-gray-900 cursor-pointer"
+                className="reveal group lux-card overflow-hidden p-1.5 md:p-2 transition-all duration-700 hover:-translate-y-1.5 hover:shadow-[0_40px_60px_-34px_rgba(20,14,6,0.55)]"
+                style={{ transitionDelay: `${(index % 3) * 90}ms` }}
+              >
+                {/* Image */}
+                <button
+                  type="button"
+                  className="relative block w-full aspect-[4/5] overflow-hidden rounded-xl bg-secondary cursor-zoom-in"
                   onClick={() => handleImageClick(set)}
+                  aria-label={`View ${set.name || "set menu"} ${set.price} full screen`}
                 >
-                  {/* Loading Spinner */}
                   {isLoading && !hasImageError && (
-                    <div className="absolute inset-0 flex items-center justify-center bg-gray-100 dark:bg-gray-900 z-10">
-                      <div className="w-8 h-8 lg:w-10 lg:h-10 border-3 border-amber-500 border-t-transparent rounded-full animate-spin"></div>
+                    <div className="absolute inset-0 flex items-center justify-center bg-secondary z-10">
+                      <div className="h-8 w-8 rounded-full border-t border-primary animate-spin" />
                     </div>
                   )}
 
                   {!hasImageError && set.image ? (
                     <img
                       src={set.image}
-                      alt={set.name}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                      alt={set.name || `Set menu ${set.price}`}
+                      className="w-full h-full object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
                       onLoad={() => handleImageLoad(set.id)}
                       onError={() => handleImageError(set.id)}
                       loading="lazy"
                     />
                   ) : (
-                    <div className="w-full h-full bg-gradient-to-br from-amber-500 to-pink-500 flex items-center justify-center">
+                    <div className="w-full h-full bg-gradient-to-br from-gold-300 to-gold-700 flex items-center justify-center">
                       <Coffee className="w-12 h-12 lg:w-16 lg:h-16 text-white/50" />
                     </div>
                   )}
-                  
-                  {/* Badge/Promo Tag */}
+
                   {set.promoTag && (
-                    <div className="absolute top-2 left-2 lg:top-4 lg:left-4">
-                      <span className="bg-amber-500 text-white px-2 py-0.5 lg:px-3 lg:py-1 rounded-full text-[10px] lg:text-sm font-semibold shadow-lg">
-                        {set.promoTag}
-                      </span>
-                    </div>
+                    <span className="absolute top-3 left-3 rounded-full bg-onyx/70 px-3 py-1 text-[9px] lg:text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-200 backdrop-blur-sm">
+                      {set.promoTag}
+                    </span>
                   )}
 
-                  {/* Overlay với hiệu ứng zoom */}
-                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                    <div className="transform scale-90 group-hover:scale-100 transition-all duration-300">
-                      <div className="bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm text-gray-900 dark:text-white px-3 py-1.5 lg:px-4 lg:py-2 rounded-full shadow-lg">
-                        <span className="text-xs lg:text-sm font-semibold flex items-center gap-1 lg:gap-2">
-                          🔍 <span className="hidden lg:inline">Nhấn để phóng to</span>
-                          <span className="lg:hidden">Phóng to</span>
-                        </span>
-                      </div>
-                    </div>
+                  {/* Hover overlay */}
+                  <div className="absolute inset-0 flex items-center justify-center bg-onyx/40 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+                    <span className="flex h-12 w-12 lg:h-14 lg:w-14 items-center justify-center rounded-full border border-white/60 text-white backdrop-blur-sm scale-75 transition-transform duration-500 group-hover:scale-100">
+                      <ZoomIn className="w-5 h-5" strokeWidth={1.5} />
+                    </span>
                   </div>
+                </button>
+
+                {/* Content */}
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 px-2 pt-3 pb-2 md:px-3 md:pt-4 md:pb-3 text-left">
+                  <div>
+                    <p className="text-[8.5px] md:text-[10px] font-semibold uppercase tracking-[0.3em] text-muted-foreground">
+                      {set.name || "Set Menu"} · per pax
+                    </p>
+                    <p className="mt-1 font-serif text-lg md:text-2xl font-semibold leading-none text-primary">
+                      {set.price}
+                    </p>
+                  </div>
+
+                  <a
+                    href="https://zalo.me/0855873979"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 self-start sm:self-auto text-[9px] md:text-[10px] font-semibold uppercase tracking-[0.22em] text-primary border-b border-primary/40 pb-0.5 transition-colors hover:border-primary hover:text-foreground"
+                  >
+                    Book now
+                    <ArrowRight className="w-3 h-3" />
+                  </a>
                 </div>
-
-                {/* Content - GIẢM KÍCH THƯỚC PHẦN GIÁ */}
-                <div className="p-2 lg:p-3">
-                  {/* Name */}
-                  <h3 className="text-xs lg:text-base font-bold text-gray-900 dark:text-white mb-1 font-notoserif line-clamp-1">
-                    {set.name}
-                  </h3>
-
-                  {/* Price - THU NHỎ LẠI */}
-                  <div className="flex items-baseline gap-1 mb-1 lg:mb-2">
-                    <span className="text-xs lg:text-sm font-bold text-amber-600 dark:text-amber-400">{set.price}</span>
-                    <span className="text-gray-400 dark:text-gray-500 text-[8px] lg:text-[10px]">/pax</span>
-                  </div>
-
-                  {/* Button - GIỮ NGUYÊN HOẶC THU NHỎ NHẸ */}
-                  <div className="flex items-center justify-between">
-                    <a
-                      href="https://zalo.me/0855873979"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="bg-amber-500 hover:bg-amber-600 text-white px-2 py-0.5 lg:px-3 lg:py-1 rounded-full text-[9px] lg:text-xs font-semibold transition-colors duration-300 shadow-md hover:shadow-lg inline-block"
-                    >
-                      Book now
-                    </a>
-                  </div>
-                </div>
-              </div>
+              </article>
             );
           })}
         </div>
 
         {/* Quick Instructions */}
-        <div className="text-center mt-6 lg:mt-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 lg:px-4 lg:py-2 bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-full shadow-sm">
-            <span className="text-amber-500 text-base lg:text-lg">💡</span>
-            <div className="text-xs lg:text-sm text-gray-600 dark:text-gray-400">
-              Click on the set menu image to view it in full screen.
-            </div>
+        <div className="text-center mt-8 lg:mt-10 space-y-3">
+          <div className="lux-pill">
+            <ZoomIn className="w-3.5 h-3.5 text-primary" />
+            Click on the set menu image to view it in full screen.
           </div>
-        </div>
-
-        {/* Footer */}
-        <div className="text-center mt-8 lg:mt-12">
-          <p className="text-gray-500 dark:text-gray-400 text-xs lg:text-sm">
+          <p className="text-muted-foreground text-[11px] lg:text-xs tracking-wide">
             * Prices exclude 8% VAT.
           </p>
         </div>
@@ -200,29 +178,29 @@ export const SetMenu = ({ setMenus }) => {
 
       {/* Fullscreen Modal - Zoom ảnh */}
       {selectedImage && (
-        <div 
-          className="fixed inset-0 z-[9999] bg-black/95 flex items-center justify-center p-2 md:p-8"
+        <div
+          className="fixed inset-0 z-[9999] bg-onyx/95 backdrop-blur-sm flex items-center justify-center p-2 md:p-8 animate-fadeIn"
           onClick={handleCloseModal}
+          role="dialog"
+          aria-modal="true"
         >
-          {/* Nút đóng */}
           <button
             onClick={handleCloseModal}
-            className="absolute top-2 right-2 md:top-6 md:right-6 p-2 md:p-3 rounded-full bg-white/10 hover:bg-white/20 transition-all duration-300 z-[10000] group"
+            className="absolute top-3 right-3 md:top-6 md:right-6 h-11 w-11 md:h-12 md:w-12 rounded-full border border-gold-200/40 text-gold-100 flex items-center justify-center transition-all duration-500 hover:rotate-90 hover:bg-white/10 z-[10000]"
             aria-label="Đóng"
           >
-            <X className="w-5 h-5 md:w-6 md:h-6 text-white group-hover:rotate-90 transition-transform duration-300" />
+            <X className="w-5 h-5" strokeWidth={1.5} />
           </button>
 
-          {/* Container ảnh */}
-          <div 
+          <div
             className="relative w-full h-full max-w-5xl mx-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="w-full h-full flex items-center justify-center">
               <img
                 src={selectedImage.image}
-                alt={selectedImage.name}
-                className="max-w-full max-h-full object-contain rounded-lg shadow-2xl"
+                alt={selectedImage.name || `Set menu ${selectedImage.price}`}
+                className="max-w-full max-h-full object-contain rounded-lg shadow-2xl ring-1 ring-gold-200/20"
                 onError={(e) => {
                   e.target.src = 'https://via.placeholder.com/800x600?text=Menu+Image';
                 }}
@@ -230,9 +208,8 @@ export const SetMenu = ({ setMenus }) => {
             </div>
           </div>
 
-          {/* ESC Hint */}
-          <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 z-20 hidden md:block">
-            <div className="text-white/30 text-sm font-mono tracking-wider bg-black/30 backdrop-blur-sm px-4 py-2 rounded-full border border-white/10">
+          <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 hidden md:block">
+            <div className="text-white/50 text-[10px] uppercase tracking-[0.3em] px-4 py-2 rounded-full border border-white/10">
               Press ESC to close
             </div>
           </div>

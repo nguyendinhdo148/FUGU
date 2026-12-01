@@ -1,5 +1,6 @@
 // src/components/menutab/VIPLounge.jsx
 import React, { useState, useEffect } from "react";
+import { Pause, Play, Check, Info } from "lucide-react";
 
 export const VIPLounge = () => {
   const [selectedImage, setSelectedImage] = useState(0);
@@ -112,15 +113,15 @@ export const VIPLounge = () => {
 
       {/* ==================== VIP Lounge Header ==================== */}
       <header className="text-center mb-6 md:mb-8">
-        <div className="inline-flex items-center gap-2 md:gap-3 mb-3 md:mb-4">
+        <div className="inline-flex flex-col md:flex-row items-center gap-3 md:gap-4 mb-3 md:mb-4">
           
           <h3
-            className="text-xl md:text-3xl font-bold text-foreground font-notoserif"
+            className="font-serif text-3xl md:text-5xl font-medium tracking-tight text-foreground"
             itemProp="name"
           >
             Maxim Saigon VIP Private Lounge
           </h3>
-          <span className="px-2 py-1 md:px-3 md:py-1 bg-purple-500/20 text-purple-600 dark:text-purple-400 text-[10px] md:text-sm font-semibold rounded-full font-inter border border-purple-500/30">
+          <span className="px-3 py-1 rounded-full border border-primary/40 text-primary text-[9px] md:text-[10px] font-semibold uppercase tracking-[0.25em]">
             2nd Floor
           </span>
         </div>
@@ -131,13 +132,13 @@ export const VIPLounge = () => {
         {/* ==================== Image Gallery ==================== */}
         <div className="space-y-3 md:space-y-4">
           <figure
-            className="relative rounded-xl md:rounded-2xl overflow-hidden shadow-lg border border-border group"
+            className="relative rounded-2xl overflow-hidden shadow-[0_30px_60px_-30px_rgba(20,14,6,0.6)] ring-1 ring-primary/20 group"
             itemProp="image"
             itemScope
             itemType="https://schema.org/ImageObject"
           >
             <div
-              className="w-full h-[250px] md:h-[320px] relative cursor-zoom-in"
+              className="w-full h-[260px] md:h-[380px] relative cursor-zoom-in"
               onClick={() => handleImageClick(selectedImage)}
             >
               <img
@@ -264,7 +265,7 @@ export const VIPLounge = () => {
                 title={autoSlide ? "Pause slideshow" : "Play slideshow"}
                 aria-label={autoSlide ? "Tạm dừng slideshow" : "Phát slideshow"}
               >
-                {autoSlide ? "⏸️" : "▶️"}
+                {autoSlide ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
               </button>
             </div>
           </figure>
@@ -280,7 +281,7 @@ export const VIPLounge = () => {
                 }}
                 className={`relative rounded-lg overflow-hidden transition-all duration-200 group/thumb ${
                   selectedImage === index
-                    ? "ring-2 ring-purple-500 ring-offset-1 transform scale-[1.02]"
+                    ? "ring-2 ring-primary ring-offset-2 ring-offset-background"
                     : "opacity-80 hover:opacity-100 hover:scale-[1.02]"
                 }`}
                 aria-label={`Xem ảnh thumbnail ${index + 1}`}
@@ -309,11 +310,11 @@ export const VIPLounge = () => {
 
         {/* ==================== Details Section ==================== */}
         <div className="space-y-3 md:space-y-4">
-          <article className="bg-card rounded-xl p-4 md:p-5 border border-border shadow-sm">
+          <article className="lux-card p-5 md:p-6 text-left">
             <div className="flex items-start gap-2 md:gap-3 mb-2 md:mb-3">
               <div>
                 <h4
-                  className="text-base md:text-lg font-bold text-foreground font-notoserif"
+                  className="font-serif text-xl md:text-2xl font-semibold text-foreground"
                   itemProp="name"
                 >
                   {vipLoungeDetails.name}
@@ -326,10 +327,10 @@ export const VIPLounge = () => {
                 </p>
               </div>
             </div>
-            <div className="mt-2 md:mt-3 p-2 md:p-3 bg-secondary rounded-lg">
+            <div className="mt-4 py-3 md:py-4 border-y border-primary/15">
               <div className="flex items-center justify-around gap-2 md:gap-6">
                 <div className="text-center">
-                  <div className="text-base md:text-xl font-bold text-foreground font-inter">
+                  <div className="font-serif text-2xl md:text-3xl font-semibold text-primary">
                     20-30
                   </div>
                   <div className="text-[10px] md:text-xs text-muted-foreground font-inter">
@@ -337,7 +338,7 @@ export const VIPLounge = () => {
                   </div>
                 </div>
                 <div className="text-center">
-                  <div className="text-base md:text-xl font-bold text-foreground font-inter">
+                  <div className="font-serif text-2xl md:text-3xl font-semibold text-primary">
                     2F
                   </div>
                   <div className="text-[10px] md:text-xs text-muted-foreground font-inter">
@@ -345,7 +346,7 @@ export const VIPLounge = () => {
                   </div>
                 </div>
                 <div className="text-center">
-                  <div className="text-base md:text-xl font-bold text-foreground font-inter">
+                  <div className="font-serif text-2xl md:text-3xl font-semibold text-primary">
                     Private
                   </div>
                   <div className="text-[10px] md:text-xs text-muted-foreground font-inter">
@@ -357,25 +358,23 @@ export const VIPLounge = () => {
           </article>
 
           <section
-            className="bg-card rounded-xl p-4 md:p-5 border border-border shadow-sm"
+            className="lux-card p-5 md:p-6 text-left"
             aria-label="Tiện ích VIP Lounge"
           >
-            <h4 className="text-base md:text-lg font-bold text-foreground mb-2 md:mb-3 font-notoserif">
+            <h4 className="lux-eyebrow mb-3 md:mb-4">
               Features
             </h4>
             <ul className="grid grid-cols-2 gap-1 md:gap-2 list-none p-0 m-0">
               {vipLoungeDetails.features.map((feature, index) => (
                 <li
                   key={index}
-                  className="flex items-center gap-1 md:gap-2 p-1.5 md:p-2 bg-secondary rounded-lg"
+                  className="flex items-center gap-2 md:gap-2.5 p-2 md:p-2.5 bg-secondary/60 rounded-xl"
                 >
                   <div
-                    className="w-5 h-5 md:w-6 md:h-6 rounded-md bg-purple-500/10 flex items-center justify-center flex-shrink-0"
+                    className="w-5 h-5 md:w-6 md:h-6 rounded-full border border-primary/40 flex items-center justify-center flex-shrink-0"
                     aria-hidden="true"
                   >
-                    <span className="text-purple-600 dark:text-purple-400 text-[10px] md:text-xs">
-                      ✓
-                    </span>
+                    <Check className="w-3 h-3 text-primary" strokeWidth={2.5} />
                   </div>
                   <span className="text-[10px] md:text-sm text-foreground font-inter truncate">
                     {feature}
@@ -385,20 +384,18 @@ export const VIPLounge = () => {
             </ul>
           </section>
 
-          <aside className="mt-3 md:mt-4 p-2 md:p-3 bg-amber-500/10 border border-amber-500/20 rounded-lg">
+          <aside className="p-3 md:p-4 bg-primary/[0.06] border-l-2 border-primary/60 rounded-r-lg">
             <div className="flex items-start gap-1 md:gap-2">
               <div className="flex-shrink-0 mt-0.5">
                 <div
-                  className="w-4 h-4 md:w-5 md:h-5 rounded-full bg-amber-500/20 flex items-center justify-center"
+                  className="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center"
                   aria-hidden="true"
                 >
-                  <span className="text-amber-600 dark:text-amber-400 text-[8px] md:text-xs">
-                    ⚠️
-                  </span>
+                  <Info className="w-3 h-3 text-primary" />
                 </div>
               </div>
               <div>
-                <p className="text-amber-800 dark:text-amber-400 text-[8px] md:text-xs font-inter">
+                <p className="text-foreground/75 text-[11px] md:text-xs leading-relaxed">
                   <span className="font-semibold">Decoration Notice:</span>{" "}
                   Floral decorations shown are for demonstration only. Actual
                   decorations require purchasing a decor package.
@@ -411,7 +408,7 @@ export const VIPLounge = () => {
             href="https://zalo.me/84855873979"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full py-2 md:py-3 bg-purple-600 hover:bg-purple-700 dark:bg-purple-700 dark:hover:bg-purple-600 text-white rounded-lg font-semibold transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center gap-1 md:gap-2"
+            className="btn-lux w-full"
             aria-label="Liên hệ đặt Maxim Saigon VIP Private Lounge"
           >
             <svg
@@ -428,9 +425,7 @@ export const VIPLounge = () => {
                 d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
               />
             </svg>
-            <span className="text-xs md:text-base font-inter">
-              Contact for VIP Lounge
-            </span>
+            <span>Contact for VIP Lounge</span>
           </a>
         </div>
       </div>
@@ -438,7 +433,7 @@ export const VIPLounge = () => {
       {/* ==================== Zoom Modal ==================== */}
       {zoomedImage && (
         <div
-          className="fixed inset-0 bg-black/95 z-50 flex items-center justify-center p-2 md:p-4 cursor-zoom-out"
+          className="fixed inset-0 bg-onyx/95 backdrop-blur-sm z-[60] flex items-center justify-center p-2 md:p-4 cursor-zoom-out"
           onClick={closeZoom}
           role="dialog"
           aria-modal="true"
@@ -487,9 +482,7 @@ export const VIPLounge = () => {
 
           <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 z-20">
             <div className="bg-black/60 backdrop-blur-sm text-white/80 px-2 py-1 md:px-4 md:py-2 rounded-full border border-white/20 flex items-center gap-1 md:gap-2">
-              <span className="text-amber-400 text-xs md:text-sm" aria-hidden="true">
-                ⚠️
-              </span>
+              <Info className="w-3.5 h-3.5 text-gold-300" aria-hidden="true" />
               <span className="text-[8px] md:text-sm font-inter">
                 Floral decor requires separate package
               </span>
@@ -500,7 +493,7 @@ export const VIPLounge = () => {
             Click anywhere or press ESC to close
           </div>
 
-          <style jsx>{`
+          <style>{`
             @keyframes fadeInZoom {
               from {
                 opacity: 0;

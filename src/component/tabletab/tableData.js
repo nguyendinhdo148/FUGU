@@ -304,13 +304,13 @@ export const tableData = [
 export const getTableColor = (type) => {
   switch(type) {
     case 'private-room': 
-      return 'bg-gradient-to-br from-purple-600 to-indigo-700 border-purple-700 hover:from-purple-700 hover:to-indigo-800';
+      return 'bg-gradient-to-br from-[#3a2a1c] to-[#17120c] border-gold-300/70 hover:from-[#4a3624] hover:to-[#1f170f]';
     case 'vip': 
-      return 'bg-gradient-to-br from-amber-500 to-orange-600 border-amber-600 hover:from-amber-600 hover:to-orange-700';
+      return 'bg-gradient-to-br from-gold-300 via-gold-500 to-gold-700 border-gold-200 hover:from-gold-200 hover:to-gold-600';
     case 'regular': 
-      return 'bg-gradient-to-br from-blue-500 to-cyan-600 border-blue-600 hover:from-blue-600 hover:to-cyan-700';
+      return 'bg-gradient-to-br from-stone-600 to-stone-800 border-stone-300/70 hover:from-stone-500 hover:to-stone-700';
     case 'restroom': 
-      return 'bg-gradient-to-br from-emerald-500 to-green-600 border-emerald-600';
+      return 'bg-gradient-to-br from-emerald-700 to-emerald-900 border-emerald-500/60';
     default: 
       return 'bg-gradient-to-br from-gray-500 to-gray-700 border-gray-600';
   }

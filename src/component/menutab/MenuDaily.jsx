@@ -1,5 +1,6 @@
 // src/components/menutab/MenuDaily.jsx
 import React, { useState, useEffect } from "react";
+import { SectionHeading } from "../SectionHeading";
 
 export const MenuDaily = () => {
   const [activeTab, setActiveTab] = useState("food");
@@ -38,34 +39,31 @@ export const MenuDaily = () => {
   }, []);
 
   return (
-    <section id="menudaily" className="mb-10">
-      {/* Header */}
-      <div className="text-center mb-10">
-        <div className="inline-block mb-3">
-          <div className="w-24 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent mx-auto mb-3" />
-          <span className="text-primary font-semibold tracking-widest text-xs uppercase">
-            Menu Collection
-          </span>
-        </div>
-        <h3 className="text-3xl md:text-4xl font-bold text-foreground font-serif tracking-tight">
-          Browse Our Menus
-        </h3>
-      </div>
+    <section id="menudaily" className="scroll-mt-24">
+      <SectionHeading
+        as="h3"
+        eyebrow="Menu Collection"
+        title={
+          <>
+            Browse Our <span className="italic text-primary">Menus</span>
+          </>
+        }
+        titleClassName="text-3xl md:text-5xl"
+        className="mb-8 md:mb-10"
+      />
 
-      {/* Container */}
-      <div className="max-w-6xl mx-auto px-4">
+      <div className="max-w-6xl mx-auto">
         {/* Menu Tabs */}
-        <div className="flex justify-center mb-6">
-          <div className="inline-flex items-center gap-1 bg-white border border-gray-200 rounded-full p-1 shadow-sm">
+        <div className="flex justify-center mb-6 md:mb-8">
+          <div className="lux-segment" role="tablist">
             {Object.keys(menuItems).map((tab) => (
               <button
                 key={tab}
+                role="tab"
+                aria-selected={activeTab === tab}
+                data-active={activeTab === tab}
                 onClick={() => handleTabChange(tab)}
-                className={`px-5 md:px-6 py-2 md:py-2.5 rounded-full text-xs md:text-sm font-semibold transition-all duration-300 ${
-                  activeTab === tab
-                    ? "bg-gray-900 text-white shadow"
-                    : "text-gray-500 hover:text-gray-900 hover:bg-gray-50"
-                }`}
+                className="lux-segment-item"
               >
                 {menuItems[tab].name}
               </button>
@@ -74,25 +72,30 @@ export const MenuDaily = () => {
         </div>
 
         {/* PDF Viewer */}
-        <div className="relative rounded-xl overflow-hidden shadow-2xl border border-border bg-card h-[1000px]">
-          {isLoading && (
-            <div className="absolute inset-0 flex items-center justify-center bg-card z-10">
-              <div className="text-center">
-                <div className="w-12 h-12 md:w-16 md:h-16 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-                <p className="text-muted-foreground text-sm md:text-base font-medium">
-                  Loading {menuItems[activeTab].name}...
-                </p>
+        <div className="reveal lux-card p-2 md:p-3">
+          <div className="relative overflow-hidden rounded-xl md:rounded-[14px] bg-card h-[78vh] min-h-[560px] md:h-[1000px]">
+            {isLoading && (
+              <div className="absolute inset-0 flex items-center justify-center bg-card z-10">
+                <div className="text-center">
+                  <div className="relative mx-auto mb-5 h-14 w-14">
+                    <div className="absolute inset-0 rounded-full border border-primary/20" />
+                    <div className="absolute inset-0 rounded-full border-t border-primary animate-spin" />
+                  </div>
+                  <p className="font-serif italic text-lg text-muted-foreground">
+                    Loading {menuItems[activeTab].name}…
+                  </p>
+                </div>
               </div>
-            </div>
-          )}
+            )}
 
-          <iframe
-            src={menuItems[activeTab].embedUrl}
-            title={menuItems[activeTab].name}
-            className="w-full h-full border-0"
-            onLoad={handleIframeLoad}
-            allow="autoplay"
-          />
+            <iframe
+              src={menuItems[activeTab].embedUrl}
+              title={menuItems[activeTab].name}
+              className="w-full h-full border-0"
+              onLoad={handleIframeLoad}
+              allow="autoplay"
+            />
+          </div>
         </div>
       </div>
     </section>

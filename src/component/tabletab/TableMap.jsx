@@ -17,25 +17,9 @@ export const TableMap = ({
   const mapDescription = `Sơ đồ bàn Maxim Sài Gòn - Nhà hàng Á Âu & Bar tại 13-15-17 Đồng Khởi, Quận 1. ${totalTables} bàn, ${vipCount} khu VIP, ${roomCount} phòng riêng. Đặt bàn: 085 587 3979`;
 
   return (
-    <div className="mb-8 md:mb-12">
-      {/* ==================== HEADER (Đồng bộ font chữ với Happy Hour) ==================== */}
-      <div className="text-center mb-10">
-        <div className="flex flex-col items-center gap-6">
-          <div className="space-y-2">
-            <div className="w-24 h-[1px] bg-gradient-to-r from-transparent via-orange-500 to-transparent mx-auto mb-4"></div>
-            <span className="text-amber-600 font-semibold tracking-widest text-xs uppercase">
-              Seating Plan
-            </span>
-            {/* Áp dụng font-serif tracking-tight giống hệt dòng "All Cocktails Just 99K" */}
-            <h3 className="text-3xl md:text-4xl font-bold text-foreground mb-4 font-serif tracking-tight">
-              Table Map
-            </h3>
-          </div>
-        </div>
-      </div>
-
+    <div className="mb-8 md:mb-10">
       <section
-        className="relative bg-white dark:bg-gray-800 rounded-2xl p-4 md:p-8 shadow-xl border border-gray-200 dark:border-gray-700"
+        className="reveal lux-card p-2 md:p-4"
         itemScope
         itemType="https://schema.org/Map"
         aria-label="Sơ đồ bàn Maxim Sài Gòn"
@@ -93,7 +77,7 @@ export const TableMap = ({
                     aria-label={`${table.name} - Maxim Sài Gòn`}
                   >
                     <span aria-hidden="true">{table.icon}</span>
-                    <div className="absolute -bottom-7 left-1/2 transform -translate-x-1/2 whitespace-nowrap text-xs md:text-sm font-semibold text-gray-800 dark:text-white bg-white/90 dark:bg-gray-900/90 px-3 py-1.5 rounded-lg shadow-sm font-inter">
+                    <div className="absolute -bottom-7 left-1/2 transform -translate-x-1/2 whitespace-nowrap text-xs md:text-sm font-semibold text-foreground bg-card/90 backdrop-blur px-3 py-1.5 rounded-full shadow-sm font-inter border border-primary/20">
                       {table.name}
                     </div>
                   </div>
@@ -117,13 +101,13 @@ export const TableMap = ({
                       onMouseEnter={() => setHoveredTable(table.id)}
                       onMouseLeave={() => setHoveredTable(null)}
                       style={table.position}
-                      className={`absolute w-8 h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 rounded-full md:rounded-xl flex items-center justify-center transition-all duration-300 transform hover:scale-125 hover:z-10 ${getTableColor(
+                      className={`absolute w-8 h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 rounded-full flex items-center justify-center transition-all duration-500 transform hover:scale-125 hover:z-10 ${getTableColor(
                         table.type
                       )} border-2 shadow-lg md:shadow-xl ${
                         selectedTable?.id === table.id
-                          ? "ring-2 md:ring-3 ring-white ring-opacity-80 scale-125 z-20 shadow-2xl"
+                          ? "ring-2 md:ring-[3px] ring-gold-200 ring-offset-2 ring-offset-black/20 scale-125 z-20 shadow-2xl"
                           : hoveredTable === table.id
-                          ? "ring-1 md:ring-2 ring-white ring-opacity-60 shadow-xl"
+                          ? "ring-1 md:ring-2 ring-gold-200/70 shadow-xl"
                           : ""
                       }`}
                       aria-label={`${table.name} - ${typeLabel} - Maxim Sài Gòn`}
