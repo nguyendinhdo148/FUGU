@@ -1,0 +1,101 @@
+.christmas-background {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+}
+
+.christmas-background__day,
+.christmas-background__night {
+  position: absolute;
+  inset: -12px; /* hides the blurred edges */
+  background-position: center 58%;
+  background-size: cover;
+  /* Faded into the page colour so the content stands out. */
+  opacity: 0.35;
+  filter: blur(3px);
+  transition: opacity 1.2s ease;
+}
+
+.christmas-background__day {
+  background-image: url("https://res.cloudinary.com/az6nexra/image/upload/f_auto,q_auto/maxim-saigon/static/christmas/christmas-festive-garden-day-v1-2x");
+}
+
+.christmas-background__night {
+  background-image: url("https://res.cloudinary.com/az6nexra/image/upload/f_auto,q_auto/maxim-saigon/static/christmas/christmas-festive-garden-night-v1-2x");
+  opacity: 0;
+}
+
+.dark .christmas-background__day {
+  opacity: 0;
+}
+
+.dark .christmas-background__night {
+  opacity: 0.4;
+}
+
+.christmas-background__sleigh {
+  position: absolute;
+  display: block;
+  background-repeat: no-repeat;
+  top: max(96px, 9%); /* below the fixed navbar */
+  left: 0;
+  width: 216px;
+  height: 108px;
+  background-image: url("https://res.cloudinary.com/az6nexra/image/upload/f_auto,q_auto/maxim-saigon/static/christmas/santa-sleigh-loading");
+  background-size: 1080px 648px;
+  animation:
+    christmas-sleigh-frames 1.2s steps(5) infinite,
+    christmas-sleigh-path 42s linear 3s infinite;
+}
+
+.christmas-background__snow,
+.christmas-background__snowflake {
+  position: absolute;
+  inset: 0;
+}
+
+.christmas-background__snowflake {
+  inset: -8px auto auto;
+  z-index: 2;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px 1px #fff9;
+  animation: christmas-snowfall linear infinite;
+}
+
+@keyframes christmas-snowfall {
+  from {
+    transform: translate3d(0, -5vh, 0);
+  }
+
+  to {
+    transform: translate3d(28px, 105vh, 0);
+  }
+}
+
+@keyframes christmas-sleigh-frames {
+  to { background-position: -1080px 0; }
+}
+
+@keyframes christmas-sleigh-path {
+  from { translate: -240px 0; }
+  to { translate: calc(100vw + 240px) 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-background__day,
+  .christmas-background__night {
+    transition: none;
+  }
+
+  .christmas-background__sleigh {
+    animation: none;
+  }
+
+  .christmas-background__snow {
+    display: none;
+  }
+}

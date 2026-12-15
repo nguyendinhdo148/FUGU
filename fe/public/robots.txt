@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /booking
+Disallow: /my-bookings
+Disallow: /settings
+Disallow: /reset-password
+Disallow: /verify-email
+Disallow: /forgot-password
+
+Sitemap: https://www.maximsaigon.vn/sitemap.xml
