@@ -1,5 +1,6 @@
 # Render Blueprint: backend (Node) + frontend (static) from the `dev` branch.
-# Render → New → Blueprint → pick this repo, branch dev. Values marked `sync: false` are asked for once.
+# Render → New → Blueprint → pick this repo, branch dev. Secrets are not listed here:
+# paste be/.env.render into maximsaigon-dev-api → Environment → Add from .env (kept on later syncs).
 services:
   - type: web
     name: maximsaigon-dev-api
@@ -32,26 +33,6 @@ services:
         value: "2525"
       - key: CLOUDINARY_FOLDER
         value: maxim-saigon
-      - key: MONGODB_URI
-        sync: false
-      - key: CLOUDINARY_CLOUD_NAME
-        sync: false
-      - key: CLOUDINARY_API_KEY
-        sync: false
-      - key: CLOUDINARY_API_SECRET
-        sync: false
-      - key: BREVO_USER
-        sync: false
-      - key: BREVO_PASS
-        sync: false
-      - key: MAIL_FROM
-        sync: false
-      - key: MAIL_REPLY_TO
-        sync: false
-      - key: GROQ_API_KEY
-        sync: false
-      - key: GOOGLE_CLIENT_ID
-        sync: false
 
   - type: web
     name: maximsaigon-dev-web

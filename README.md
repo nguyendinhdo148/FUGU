@@ -159,7 +159,7 @@ Vào http://localhost:5173/register để tạo tài khoản admin đầu tiên.
 ### Cả hai trên Render (bản thử, nhánh `dev`)
 
 1. Render → **New → Blueprint** → chọn repo này, nhánh `dev`. `render.yaml` tạo sẵn `maximsaigon-dev-api` và `maximsaigon-dev-web`.
-2. Nhập các biến Render hỏi (lấy từ `be/.env`). `JWT_SECRET` được tạo tự động.
+2. Mở `maximsaigon-dev-api` → **Environment** → **Add from .env**, dán các biến bí mật (MongoDB, Cloudinary, Brevo, Groq, Google) rồi lưu và deploy lại. `JWT_SECRET` được tạo tự động.
 3. MongoDB Atlas → Network Access: cho phép Render kết nối. Google Cloud → OAuth client: thêm domain của trang web vào **Authorized JavaScript origins**.
 4. Kiểm tra backend có đúng địa chỉ `https://maximsaigon-dev-api.onrender.com`. Nếu Render đặt tên khác thì sửa trong `render.yaml`.
 
