@@ -1,5 +1,6 @@
 import { absoluteUrl, breadcrumbLd, DEFAULT_IMAGE } from "@/lib/seo";
 import { categoryLabel } from "@/lib/blog";
+import { pick, tr } from "@/lib/i18n";
 
 /** 1200×630 share image (the size Facebook / Zalo / X crop to) from a Cloudinary cover. */
 export const shareImage = (url) =>
@@ -24,10 +25,12 @@ const venue = {
 export function postSeo(post) {
   const path = `/blog/${post.slug}`;
   const image = shareImage(post.cover?.url);
-  const description = post.excerpt || post.offer || post.title;
+  const title = pick(post, "title");
+  const tags = pick(post, "tags");
+  const description = pick(post, "excerpt") || pick(post, "offer") || title;
   const article = {
     "@type": "BlogPosting",
-    headline: post.title.slice(0, 110),
+    headline: title.slice(0, 110),
     description,
     image: [image],
     url: absoluteUrl(path),
@@ -35,7 +38,7 @@ export function postSeo(post) {
     datePublished: post.publishedAt || post.createdAt,
     dateModified: post.updatedAt || post.publishedAt || post.createdAt,
     articleSection: categoryLabel(post.category),
-    keywords: post.tags?.length ? post.tags.join(", ") : undefined,
+    keywords: tags?.length ? tags.join(", ") : undefined,
     author: post.author?.name ? { "@type": "Person", name: post.author.name } : { "@type": "Organization", name: "Maxim Saigon" },
     publisher: {
       "@type": "Organization",
@@ -46,15 +49,15 @@ export function postSeo(post) {
   const graph = [
     article,
     breadcrumbLd([
-      { name: "Home", path: "/" },
+      { name: tr("Home"), path: "/" },
       { name: "Maxim Journal", path: "/blog" },
-      { name: post.title, path },
+      { name: title, path },
     ]),
   ];
   if (post.type === "event" && post.startDate) {
     graph.push({
       "@type": "Event",
-      name: post.title,
+      name: title,
       description,
       image: [image],
       url: absoluteUrl(path),
@@ -67,11 +70,12 @@ export function postSeo(post) {
     });
   }
   return {
-    title: post.title,
+    title,
+    bilingual: Boolean(post.i18n?.en?.title || post.i18n?.vi?.title),
     description,
     path,
     image,
-    imageAlt: post.title,
+    imageAlt: title,
     type: "article",
     jsonLd: { "@context": "https://schema.org", "@graph": graph },
   };

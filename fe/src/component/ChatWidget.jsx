@@ -1,3 +1,4 @@
+import { getLang, tr, useLang } from "@/lib/i18n";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowUpRight, CalendarCheck, ExternalLink, Loader2, LogIn, MapPin, RotateCcw, Send, UserPlus, X } from "lucide-react";
@@ -79,7 +80,7 @@ const pickSuggestions = (messages) => {
 };
 const pickFromPool = (messages, asked, norm) => {
   const lastUser = [...messages].reverse().find((m) => m.role === "user");
-  const english = isEnglish(lastUser?.content);
+  const english = lastUser ? isEnglish(lastUser.content) : getLang() === "en";
   const text = (p) => (english ? p.en : p.q);
   const fresh = POOL.filter((p) => !asked.has(norm(p.q)) && !asked.has(norm(p.en)));
   if (!lastUser) return fresh.slice(0, 4).map(text);
@@ -174,7 +175,7 @@ const Cards = ({ cards, onZoom, onNavigate }) => {
                 </div>
               )}
               <div className="min-w-0 flex-1">
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-primary">{c.badge}</span>
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-primary">{tr(c.badge)}</span>
                 <p className="line-clamp-2 font-serif text-[14px] font-semibold leading-snug">{c.title}</p>
                 {c.subtitle && <p className="truncate text-[11px] text-muted-foreground">{c.subtitle}</p>}
                 {c.text && <p className="mt-0.5 line-clamp-1 text-xs font-medium text-foreground/80">{c.text}</p>}
@@ -211,7 +212,7 @@ const Cards = ({ cards, onZoom, onNavigate }) => {
                     onClick={onNavigate}
                     className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
                   >
-                    Đặt bàn này <ArrowUpRight className="h-3 w-3" />
+                    {tr("Đặt bàn này")} <ArrowUpRight className="h-3 w-3" />
                   </Link>
                 )}
               </div>
@@ -256,6 +257,7 @@ const Cards = ({ cards, onZoom, onNavigate }) => {
 };
 
 export const ChatWidget = () => {
+  const lang = useLang();
   const { pathname } = useLocation();
   const { user, openAuth } = useAuth();
   const userId = user?.id || user?._id || null;
@@ -376,7 +378,9 @@ export const ChatWidget = () => {
     };
   }, [open]);
 
-  const suggestions = useMemo(() => pickSuggestions(messages), [messages]);
+  // `lang` decides the language of the first suggestions
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const suggestions = useMemo(() => pickSuggestions(messages), [messages, lang]);
   const outOfFree = !userId && guestLeft === 0;
 
   const send = useCallback(
@@ -409,7 +413,7 @@ export const ChatWidget = () => {
           setMessages((list) => list.slice(0, -1)); // the question was not answered; ask it again after signing in
           setInput(content);
         } else {
-          setMessages((list) => [...list, { role: "assistant", content: error.message || "Có lỗi xảy ra, bạn thử lại nhé.", cards: [], error: true }]);
+          setMessages((list) => [...list, { role: "assistant", content: error.message || tr("Có lỗi xảy ra, bạn thử lại nhé."), cards: [], error: true }]);
         }
       } finally {
         setBusy(false);
@@ -423,7 +427,7 @@ export const ChatWidget = () => {
   const reset = async () => {
     if (busy) return;
     if (userId) {
-      if (!window.confirm("Xoá toàn bộ lịch sử trò chuyện?")) return;
+      if (!window.confirm(tr("Xoá toàn bộ lịch sử trò chuyện?"))) return;
       await api("/chat/history", { method: "DELETE" }).catch(() => {});
     }
     sessionStorage.removeItem(STORAGE_KEY);
@@ -439,7 +443,7 @@ export const ChatWidget = () => {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        aria-label={open ? "Đóng trợ lý" : "Mở trợ lý Maxim Concierge"}
+        aria-label={open ? tr("Đóng trợ lý") : tr("Mở trợ lý Maxim Concierge")}
         data-floating
         className={cn("schat-bubble", open && "is-open")}
       >
@@ -458,13 +462,13 @@ export const ChatWidget = () => {
               <p className="schat-title">Maxim Concierge</p>
               <p className="schat-sub">
                 <span className="schat-online" />
-                {userId ? "Lịch sử được lưu vào tài khoản" : `Khách · còn ${left}/${free} câu miễn phí`}
+                {userId ? tr("Lịch sử được lưu vào tài khoản") : tr("Khách · còn {left}/{free} câu miễn phí", { left, free })}
               </p>
             </div>
-            <button type="button" onClick={reset} title={userId ? "Xoá lịch sử" : "Cuộc trò chuyện mới"} aria-label="Cuộc trò chuyện mới" className="schat-icon soft-raised-sm soft-btn">
+            <button type="button" onClick={reset} title={userId ? tr("Xoá lịch sử") : tr("Cuộc trò chuyện mới")} aria-label={userId ? tr("Xoá lịch sử") : tr("Cuộc trò chuyện mới")} className="schat-icon soft-raised-sm soft-btn">
               <RotateCcw className="h-4 w-4" />
             </button>
-            <button type="button" onClick={() => setOpen(false)} title="Đóng" aria-label="Đóng" className="schat-icon soft-raised-sm soft-btn">
+            <button type="button" onClick={() => setOpen(false)} title={tr("Đóng")} aria-label={tr("Đóng")} className="schat-icon soft-raised-sm soft-btn">
               <X className="h-4 w-4" />
             </button>
           </header>
@@ -472,14 +476,14 @@ export const ChatWidget = () => {
           <div ref={listRef} className="schat-list soft-inset">
             {loadingHistory && (
               <div className="schat-wait">
-                <Loader2 className="h-4 w-4 animate-spin" /> Đang tải lịch sử…
+                <Loader2 className="h-4 w-4 animate-spin" /> {tr("Đang tải lịch sử…")}
               </div>
             )}
             {messages.map((m, i) => (
               <div key={i} className={cn("schat-row", m.role === "user" ? "is-user" : "is-bot")}>
                 <div className="schat-col">
                   <div className={cn("schat-msg", m.role === "user" ? "soft-primary" : m.error ? "is-error" : "soft-raised-sm")}>
-                    <RichText text={m.content} />
+                    <RichText text={m.greeting ? tr(GREETING.content) : m.content} />
                   </div>
                   {m.cards?.length > 0 && <Cards cards={m.cards} onZoom={setZoom} onNavigate={() => setOpen(false)} />}
                 </div>
@@ -492,7 +496,7 @@ export const ChatWidget = () => {
                   <i />
                   <i />
                 </span>
-                Đang tìm trong dữ liệu nhà hàng…
+                {tr("Đang tìm trong dữ liệu nhà hàng…")}
               </div>
             )}
           </div>
@@ -500,21 +504,21 @@ export const ChatWidget = () => {
           {outOfFree ? (
             <div className="schat-gate soft-inset">
               <p>
-                <strong>Bạn đã dùng hết {free} câu hỏi miễn phí.</strong> Đăng nhập để hỏi tiếp, lịch sử trò chuyện sẽ được lưu lại cho bạn.
+                <strong>{tr("Bạn đã dùng hết")} {free} {tr("câu hỏi miễn phí.")}</strong> {tr("Đăng nhập để hỏi tiếp, lịch sử trò chuyện sẽ được lưu lại cho bạn.")}
               </p>
               <div className="schat-gate-actions">
                 <button type="button" onClick={() => openAuth("login")} className="schat-gate-btn soft-primary soft-btn">
-                  <LogIn className="h-4 w-4" /> Đăng nhập
+                  <LogIn className="h-4 w-4" /> {tr("Đăng nhập")}
                 </button>
                 <button type="button" onClick={() => openAuth("register")} className="schat-gate-btn soft-raised-sm soft-btn">
-                  <UserPlus className="h-4 w-4" /> Tạo tài khoản
+                  <UserPlus className="h-4 w-4" /> {tr("Tạo tài khoản")}
                 </button>
               </div>
             </div>
           ) : (
             <>
               {!busy && !loadingHistory && suggestions.length > 0 && (
-                <div className="schat-chips" aria-label="Câu hỏi gợi ý">
+                <div className="schat-chips" aria-label={tr("Câu hỏi gợi ý")}>
                   {suggestions.map((s) => (
                     <button key={s} type="button" disabled={busy} onClick={() => send(s)} className="schat-chip soft-raised-sm soft-btn">
                       {s}
@@ -541,10 +545,10 @@ export const ChatWidget = () => {
                       send(input);
                     }
                   }}
-                  placeholder="Hỏi về món ăn, bàn trống, giờ mở cửa…"
+                  placeholder={tr("Hỏi về món ăn, bàn trống, giờ mở cửa…")}
                   className="schat-input soft-inset"
                 />
-                <button type="submit" disabled={busy || !input.trim()} aria-label="Gửi" className="schat-send soft-primary soft-btn">
+                <button type="submit" disabled={busy || !input.trim()} aria-label={tr("Gửi")} className="schat-send soft-primary soft-btn">
                   {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                 </button>
               </form>
@@ -555,13 +559,13 @@ export const ChatWidget = () => {
 
       {/* Photo zoom */}
       {zoom && (
-        <div className="admin-soft smo-view" onClick={() => setZoom(null)} role="dialog" aria-modal="true" aria-label={zoom.title || "Ảnh"}>
+        <div className="admin-soft smo-view" onClick={() => setZoom(null)} role="dialog" aria-modal="true" aria-label={zoom.title || tr("Ảnh")}>
           <div className="smo-stage">
             <img src={zoom.image} alt={zoom.title} className="svip-zoom-img" onClick={(e) => e.stopPropagation()} />
           </div>
           <div className="smo-bar soft-raised" onClick={(e) => e.stopPropagation()}>
             {zoom.title && <span className="svip-zoom-note">{zoom.title}</span>}
-            <button type="button" autoFocus onClick={() => setZoom(null)} aria-label="Đóng ảnh" className="smo-btn soft-raised-sm soft-btn">
+            <button type="button" autoFocus onClick={() => setZoom(null)} aria-label={tr("Đóng ảnh")} className="smo-btn soft-raised-sm soft-btn">
               <X className="h-4 w-4" />
             </button>
           </div>

@@ -1,10 +1,13 @@
+import { tr } from "@/lib/i18n";
+
 // All requests go to "/api" on the same origin: Vite proxies it in dev and a
 // Vercel rewrite forwards it to the backend in production (keeps the auth cookie first-party).
 const BASE = (import.meta.env.VITE_API_URL || "/api").replace(/\/$/, "");
 
 export class ApiError extends Error {
   constructor(status, message, details) {
-    super(message);
+    super(tr(message)); // ready to show; `raw` is the server's own text
+    this.raw = message;
     this.status = status;
     this.details = details;
   }

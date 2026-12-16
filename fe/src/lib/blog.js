@@ -1,4 +1,6 @@
 // Shared blog ("Maxim Journal") helpers.
+import { tr } from "@/lib/i18n";
+
 export const POST_STATUS = {
   draft: { label: "Nháp", tone: "neutral" },
   pending: { label: "Chờ duyệt", tone: "gold" },
@@ -8,7 +10,7 @@ export const POST_STATUS = {
 
 export const POST_CATEGORIES = ["Tin tức", "Sự kiện", "Ẩm thực", "Ưu đãi", "Hậu trường", "Không gian"];
 
-/** English names shown on the public site (the stored values stay Vietnamese for the admin). */
+/** English names (the stored values are Vietnamese). */
 export const CATEGORY_EN = {
   "Tin tức": "News",
   "Sự kiện": "Events",
@@ -17,7 +19,7 @@ export const CATEGORY_EN = {
   "Hậu trường": "Behind the Scenes",
   "Không gian": "Our Space",
 };
-export const categoryLabel = (category) => CATEGORY_EN[category] || category || "Journal";
+export const categoryLabel = (category) => tr(CATEGORY_EN[category] || category || "Journal");
 
 export const formatPostDate = (value) =>
   value

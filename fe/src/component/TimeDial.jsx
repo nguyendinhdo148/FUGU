@@ -1,3 +1,4 @@
+import { tr } from "@/lib/i18n";
 import { useRef, useState } from "react";
 import { Moon, Sun, Sunset } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -78,8 +79,8 @@ export const TimeDial = ({ value, slots, allSlots = slots, onChange }) => {
           viewBox="0 0 300 300"
           role="slider"
           tabIndex={0}
-          aria-label="Reservation time"
-          aria-valuetext={value || "No time selected"}
+          aria-label={tr("Reservation time")}
+          aria-valuetext={value || tr("No time selected")}
           onKeyDown={onKey}
           onPointerDown={(e) => {
             e.currentTarget.setPointerCapture(e.pointerId);
@@ -127,7 +128,7 @@ export const TimeDial = ({ value, slots, allSlots = slots, onChange }) => {
             const onHour = slot.endsWith(":00");
             return (
               <g key={slot} className={isFree ? "cursor-pointer" : "cursor-not-allowed"}>
-                <title>{isFree ? slot : `${slot} · unavailable`}</title>
+                <title>{isFree ? slot : `${slot} · ${tr("unavailable")}`}</title>
                 <circle cx={x} cy={y} r={onHour ? 15 : 8} fill={isOn ? "url(#dial-gold)" : "transparent"} className="transition-all duration-300" />
                 {onHour ? (
                   <text
@@ -180,7 +181,7 @@ export const TimeDial = ({ value, slots, allSlots = slots, onChange }) => {
             {value || "--:--"}
           </text>
           <text x="150" y="218" textAnchor="middle" fontSize="8" letterSpacing="3" fill="#d9bd7f" fillOpacity="0.85">
-            {period ? period.label.toUpperCase() : "TURN THE HAND"}
+            {tr(period ? period.label : "Turn the hand").toUpperCase()}
           </text>
         </svg>
       </div>
@@ -189,10 +190,10 @@ export const TimeDial = ({ value, slots, allSlots = slots, onChange }) => {
       <div className="space-y-4">
         {value && PeriodIcon && (
           <p className="flex items-center gap-2 font-serif text-2xl text-foreground">
-            <PeriodIcon className="h-5 w-5 text-primary" /> {period.label} at <span className="text-primary">{value}</span>
+            <PeriodIcon className="h-5 w-5 text-primary" /> {tr(period.label)} {tr("at")} <span className="text-primary">{value}</span>
           </p>
         )}
-        {!value && <p className="text-sm text-muted-foreground">Turn the hand on the dial, tap an hour, or choose below.</p>}
+        {!value && <p className="text-sm text-muted-foreground">{tr("Turn the hand on the dial, tap an hour, or choose below.")}</p>}
         {PERIODS.map((p) => {
           const items = allSlots.filter((s) => p.test(minutesOf(s)));
           if (!items.length) return null;
@@ -200,7 +201,7 @@ export const TimeDial = ({ value, slots, allSlots = slots, onChange }) => {
           return (
             <div key={p.key}>
               <p className="mb-2 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.25em] text-muted-foreground">
-                <Icon className="h-3.5 w-3.5 text-primary/80" /> {p.label}
+                <Icon className="h-3.5 w-3.5 text-primary/80" /> {tr(p.label)}
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {items.map((s) => {

@@ -1,3 +1,4 @@
+import { dateLocale, tr } from "@/lib/i18n";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { CalendarPlus, CalendarX2, Clock, Hash, Loader2, MessageSquareText, Users, Armchair } from "lucide-react";
@@ -27,8 +28,8 @@ const dayParts = (iso) => {
   const d = new Date(`${iso}T00:00:00`);
   return {
     day: d.getDate(),
-    month: d.toLocaleString("en-GB", { month: "short" }),
-    weekday: d.toLocaleString("en-GB", { weekday: "short" }),
+    month: d.toLocaleString(dateLocale(), { month: "short" }),
+    weekday: d.toLocaleString(dateLocale(), { weekday: "short" }),
   };
 };
 
@@ -51,15 +52,15 @@ const BookingCard = ({ booking: b, index, cancelling, onCancel }) => {
           <span className="sbk-time">
             <Clock size={15} /> {b.time}
           </span>
-          <span className={`sbk-status is-${b.status}`}>{status.label}</span>
+          <span className={`sbk-status is-${b.status}`}>{tr(status.label)}</span>
         </div>
         <p className="sbk-when">{formatBookingDate(b.date)}</p>
         <div className="sbk-meta">
           <span>
-            <Users size={14} /> {b.guests} guest{b.guests > 1 ? "s" : ""}
+            <Users size={14} /> {tr(b.guests > 1 ? "{n} guests" : "{n} guest", { n: b.guests })}
           </span>
           <span>
-            <Armchair size={14} /> {b.tables?.length ? b.tables.map(tableName).join(", ") : AREA_LABELS[b.area]}
+            <Armchair size={14} /> {b.tables?.length ? b.tables.map(tableName).join(", ") : tr(AREA_LABELS[b.area])}
           </span>
           <span>
             <Hash size={14} /> {b.code}
@@ -77,15 +78,15 @@ const BookingCard = ({ booking: b, index, cancelling, onCancel }) => {
           {confirming ? (
             <>
               <button type="button" className="sbk-btn is-danger soft-raised-sm soft-btn" disabled={cancelling} onClick={() => onCancel(b)}>
-                {cancelling && <Loader2 size={14} className="animate-spin" />} Yes, cancel
+                {cancelling && <Loader2 size={14} className="animate-spin" />} {tr("Yes, cancel")}
               </button>
               <button type="button" className="sbk-btn soft-raised-sm soft-btn" disabled={cancelling} onClick={() => setConfirming(false)}>
-                Keep
+                {tr("Keep")}
               </button>
             </>
           ) : (
             <button type="button" className="sbk-btn soft-raised-sm soft-btn" onClick={() => setConfirming(true)}>
-              <CalendarX2 size={14} /> Cancel
+              <CalendarX2 size={14} /> {tr("Cancel")}
             </button>
           )}
         </div>
@@ -101,7 +102,7 @@ export default function MyBookings() {
   const [cancelling, setCancelling] = useState(null);
   const [tab, setTab] = useState("upcoming");
 
-  useSeo({ title: "My bookings", noindex: true });
+  useSeo({ title: tr("My bookings"), noindex: true });
 
   useEffect(() => {
     api("/bookings/mine")
@@ -130,9 +131,9 @@ export default function MyBookings() {
       upcoming,
       past,
       stats: [
-        { label: "Upcoming", value: upcoming.length },
-        { label: "Confirmed", value: upcoming.filter((b) => b.status === "confirmed").length },
-        { label: "All time", value: list.filter((b) => b.status !== "cancelled").length },
+        { label: tr("Upcoming"), value: upcoming.length },
+        { label: tr("Confirmed"), value: upcoming.filter((b) => b.status === "confirmed").length },
+        { label: tr("All time"), value: list.filter((b) => b.status !== "cancelled").length },
       ],
     };
   }, [bookings]);
@@ -146,19 +147,19 @@ export default function MyBookings() {
           <div className="sbk-hello">
             <span className="sbk-avatar"><UserAvatar user={user} /></span>
             <span>
-              <small>Hello, {user.name}</small>
-              <h1>My bookings</h1>
+              <small>{tr("Hello,")} {user.name}</small>
+              <h1>{tr("My bookings")}</h1>
             </span>
           </div>
           <Link to="/booking" className="sbk-new soft-primary soft-btn">
-            <CalendarPlus size={16} /> New booking
+            <CalendarPlus size={16} /> {tr("New booking")}
           </Link>
 
           <div className="sbk-stats">
             {groups.stats.map((s) => (
               <div key={s.label} className="sbk-stat soft-inset">
                 <b>{bookings ? s.value : "–"}</b>
-                <small>{s.label}</small>
+                <small>{tr(s.label)}</small>
               </div>
             ))}
           </div>
@@ -166,8 +167,8 @@ export default function MyBookings() {
 
         <div className="sbk-tabs soft-well" role="tablist">
           {[
-            ["upcoming", "Upcoming"],
-            ["past", "Past & cancelled"],
+            ["upcoming", tr("Upcoming")],
+            ["past", tr("Past & cancelled")],
           ].map(([key, label]) => (
             <button
               key={key}
@@ -177,7 +178,7 @@ export default function MyBookings() {
               className={`sbk-tab ${tab === key ? "is-active soft-raised-sm" : ""}`}
               onClick={() => setTab(key)}
             >
-              {label}
+              {tr(label)}
               {bookings && <span className="sbk-count">{groups[key].length}</span>}
             </button>
           ))}
@@ -192,13 +193,13 @@ export default function MyBookings() {
             <span className="sbk-empty-icon soft-inset">
               <CalendarPlus size={22} />
             </span>
-            <p className="sbk-empty-title">{tab === "upcoming" ? "No upcoming reservations" : "Nothing here yet"}</p>
+            <p className="sbk-empty-title">{tab === "upcoming" ? tr("No upcoming reservations") : tr("Nothing here yet")}</p>
             <p className="sbk-empty-text">
-              {tab === "upcoming" ? "Reserve a table and it will show up here." : "Past and cancelled bookings will appear here."}
+              {tab === "upcoming" ? tr("Reserve a table and it will show up here.") : tr("Past and cancelled bookings will appear here.")}
             </p>
             {tab === "upcoming" && (
               <Link to="/booking" className="sbk-new soft-primary soft-btn">
-                <CalendarPlus size={16} /> Reserve a table
+                <CalendarPlus size={16} /> {tr("Reserve a table")}
               </Link>
             )}
           </div>

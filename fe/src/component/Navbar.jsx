@@ -1,18 +1,21 @@
+import { tr } from "@/lib/i18n";
 import React, { useState, useEffect, useRef } from "react";
-import { Menu, X, Maximize2, Minimize2, CalendarCheck, Phone, UserRound, LogOut, LayoutDashboard, ListChecks, Landmark, UtensilsCrossed, LayoutGrid, ChevronRight, LogIn, UserPlus, BookOpen, Settings } from "lucide-react";
+import { Menu, X, Maximize2, Minimize2, CalendarCheck, Phone, UserRound, LogOut, LayoutDashboard, ListChecks, House, UtensilsCrossed, LayoutGrid, ChevronRight, LogIn, UserPlus, BookOpen, History, Settings } from "lucide-react";
 import "@/css/admin-soft.css";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import { cn } from "@/lib/utils";
 import { cdn } from "@/lib/cdn";
 import { UserAvatar } from "./UserAvatar";
+import { LangSwitch } from "./LangSwitch";
 import { useContact } from "./hooks/useSiteData";
 
 // ==================== NAV ITEMS (English) ====================
 const navItems = [
-  { name: "Introduce", href: "#introduce", icon: Landmark, hint: "Our story & space" },
+  { name: "Home", href: "#introduce", icon: House, hint: "Welcome, address & opening hours" },
   { name: "Menu", href: "#menu", icon: UtensilsCrossed, hint: "Signature dishes & set menus" },
   { name: "Table Map", href: "#table", icon: LayoutGrid, hint: "Floor plan & VIP lounge" },
+  { name: "About us", href: "/about-us", icon: History, hint: "Our story, from SEI to Maxim" },
 ];
 
 
@@ -46,9 +49,9 @@ export const Navbar = ({ toggleFullscreen, isFullscreen }) => {
 
   const accountLinks = user
     ? [
-        ...(canEnterAdmin ? [{ to: "/admin", label: "Dashboard", icon: LayoutDashboard }] : []),
-        { to: "/my-bookings", label: "My bookings", icon: ListChecks },
-        { to: "/settings", label: "Settings", icon: Settings },
+        ...(canEnterAdmin ? [{ to: "/admin", label: tr("Dashboard"), icon: LayoutDashboard }] : []),
+        { to: "/my-bookings", label: tr("My bookings"), icon: ListChecks },
+        { to: "/settings", label: tr("Settings"), icon: Settings },
       ]
     : [];
 
@@ -79,7 +82,7 @@ export const Navbar = ({ toggleFullscreen, isFullscreen }) => {
     };
 
     const checkViewport = () => {
-      setIsMobileView(window.innerWidth <= 1024);
+      setIsMobileView(window.innerWidth < 1280);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -96,11 +99,12 @@ export const Navbar = ({ toggleFullscreen, isFullscreen }) => {
   const handleNavClick = (e, href) => {
     setIsMenuOpen(false);
 
+    e.preventDefault();
     if (!href.startsWith("#")) {
+      navigate(href);
       return;
     }
 
-    e.preventDefault();
     const sectionId = href.slice(1);
 
     if (location.pathname !== "/") {
@@ -138,7 +142,7 @@ export const Navbar = ({ toggleFullscreen, isFullscreen }) => {
         )}
       >
         {/* ==================== LOGO + BRAND ==================== */}
-        <a href="/" className="group relative z-50 flex items-center gap-3" aria-label="Maxim Saigon – Home">
+        <a href="/" className="group relative z-50 flex items-center gap-3" aria-label={tr("Maxim Saigon – Home")}>
           <span className="relative flex h-10 w-10 md:h-11 md:w-11 items-center justify-center rounded-full p-[1.5px] bg-gradient-to-br from-gold-200 via-gold-500 to-gold-700 shadow-md">
             <img
               src={cdn("logotab2.jpg", "f_auto,q_auto,w_200")}
@@ -167,7 +171,7 @@ export const Navbar = ({ toggleFullscreen, isFullscreen }) => {
                     onClick={(e) => handleNavClick(e, item.href)}
                     className={cn("snb-link", isActive(item.href) && "is-active soft-raised-sm")}
                   >
-                    {item.name}
+                    {tr(item.name)}
                   </a>
                 </li>
               ))}
@@ -176,11 +180,13 @@ export const Navbar = ({ toggleFullscreen, isFullscreen }) => {
             <button
               onClick={handleFullscreenClick}
               className="snb-round soft-raised-sm soft-btn ml-2"
-              title={isFullscreen ? "Exit Fullscreen" : "Fullscreen"}
-              aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
+              title={isFullscreen ? tr("Exit Fullscreen") : tr("Fullscreen")}
+              aria-label={isFullscreen ? tr("Exit fullscreen") : tr("Enter fullscreen")}
             >
               {isFullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
             </button>
+
+            <LangSwitch className="ml-2" />
 
             {/* Account */}
             <div className="relative ml-2" ref={accountRef}>
@@ -202,7 +208,7 @@ export const Navbar = ({ toggleFullscreen, isFullscreen }) => {
                   onClick={() => openAuth("login")}
                   className="snb-pill soft-raised-sm soft-btn"
                 >
-                  <UserRound size={15} /> Login
+                  <UserRound size={15} /> {tr("Login")}
                 </button>
               )}
 
@@ -231,15 +237,15 @@ export const Navbar = ({ toggleFullscreen, isFullscreen }) => {
                     onClick={handleLogout}
                     className="snb-menu-item is-danger"
                   >
-                    <LogOut size={15} /> Logout
+                    <LogOut size={15} /> {tr("Logout")}
                   </button>
                 </div>
               )}
             </div>
 
-            <Link to="/booking" className="snb-cta soft-primary soft-btn" aria-label="Reserve a table at Maxim Saigon">
+            <Link to="/booking" className="snb-cta soft-primary soft-btn" aria-label={tr("Reserve a table at Maxim Saigon")}>
               <CalendarCheck size={15} />
-              Reserve
+              {tr("Reserve")}
             </Link>
           </div>
         )}
@@ -247,11 +253,12 @@ export const Navbar = ({ toggleFullscreen, isFullscreen }) => {
         {/* ==================== MOBILE CONTROLS ==================== */}
         {isMobileView && (
           <div className="flex items-center gap-2">
+            <LangSwitch />
             <button
               onClick={handleFullscreenClick}
               className="snb-round soft-raised-sm soft-btn"
-              title={isFullscreen ? "Exit Fullscreen" : "Fullscreen"}
-              aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
+              title={isFullscreen ? tr("Exit Fullscreen") : tr("Fullscreen")}
+              aria-label={isFullscreen ? tr("Exit fullscreen") : tr("Enter fullscreen")}
             >
               {isFullscreen ? <Minimize2 size={17} /> : <Maximize2 size={17} />}
             </button>
@@ -259,7 +266,7 @@ export const Navbar = ({ toggleFullscreen, isFullscreen }) => {
             <button
               className="snb-round is-menu soft-primary soft-btn"
               onClick={() => setIsMenuOpen((prev) => !prev)}
-              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+              aria-label={isMenuOpen ? tr("Close menu") : tr("Open menu")}
               aria-expanded={isMenuOpen}
             >
               {isMenuOpen ? <X size={18} /> : <Menu size={18} />}
@@ -270,7 +277,7 @@ export const Navbar = ({ toggleFullscreen, isFullscreen }) => {
 
       {/* ==================== MOBILE MENU (Soft UI sheet) ==================== */}
       {isMenuOpen && isMobileView && (
-        <div className="admin-soft snav" role="dialog" aria-modal="true" aria-label="Menu">
+        <div className="admin-soft snav" role="dialog" aria-modal="true" aria-label={tr("Menu")}>
           <div className="snav-head">
             <div className="snav-brand">
               <span className="snav-logo soft-raised-sm">
@@ -281,11 +288,12 @@ export const Navbar = ({ toggleFullscreen, isFullscreen }) => {
                 <small>Restaurant &amp; Lounge</small>
               </span>
             </div>
+            <LangSwitch className="ml-auto mr-2" />
             <button
               type="button"
               className="snav-round soft-raised-sm soft-btn"
               onClick={() => setIsMenuOpen(false)}
-              aria-label="Close menu"
+              aria-label={tr("Close menu")}
             >
               <X size={18} />
             </button>
@@ -298,13 +306,13 @@ export const Navbar = ({ toggleFullscreen, isFullscreen }) => {
                   <UserAvatar user={user} />
                 </span>
                 <span className="snav-user-copy">
-                  <small>Welcome back</small>
+                  <small>{tr("Welcome back")}</small>
                   <b>{user.name}</b>
                 </span>
               </div>
             )}
 
-            <p className="snav-label">Explore</p>
+            <p className="snav-label">{tr("Explore")}</p>
             <ul className="snav-list">
               {navItems.map((item, index) => {
                 const Icon = item.icon;
@@ -313,8 +321,8 @@ export const Navbar = ({ toggleFullscreen, isFullscreen }) => {
                     <a href={item.href} onClick={(e) => handleNavClick(e, item.href)} className="snav-item soft-raised soft-btn">
                       <span className="snav-icon soft-primary"><Icon size={17} /></span>
                       <span className="snav-copy">
-                        <b>{item.name}</b>
-                        <small>{item.hint}</small>
+                        <b>{tr(item.name)}</b>
+                        <small>{tr(item.hint)}</small>
                       </span>
                       <ChevronRight className="snav-chev" size={17} />
                     </a>
@@ -325,15 +333,15 @@ export const Navbar = ({ toggleFullscreen, isFullscreen }) => {
                 <Link to="/blog" onClick={() => setIsMenuOpen(false)} className="snav-item soft-raised soft-btn">
                   <span className="snav-icon soft-primary"><BookOpen size={17} /></span>
                   <span className="snav-copy">
-                    <b>Journal</b>
-                    <small>Promotions, events &amp; stories</small>
+                    <b>{tr("Journal")}</b>
+                    <small>{tr("Promotions, events & stories")}</small>
                   </span>
                   <ChevronRight className="snav-chev" size={17} />
                 </Link>
               </li>
             </ul>
 
-            <p className="snav-label">Account</p>
+            <p className="snav-label">{tr("Account")}</p>
             <div className="snav-chips" style={{ "--i": navItems.length + 2 }}>
               {user ? (
                 <>
@@ -346,7 +354,7 @@ export const Navbar = ({ toggleFullscreen, isFullscreen }) => {
                     );
                   })}
                   <button type="button" onClick={handleLogout} className="snav-chip is-danger soft-raised-sm soft-btn">
-                    <LogOut size={15} /> Logout
+                    <LogOut size={15} /> {tr("Logout")}
                   </button>
                 </>
               ) : (
@@ -356,14 +364,14 @@ export const Navbar = ({ toggleFullscreen, isFullscreen }) => {
                     onClick={() => { setIsMenuOpen(false); openAuth("login"); }}
                     className="snav-chip soft-raised-sm soft-btn"
                   >
-                    <LogIn size={15} /> Login
+                    <LogIn size={15} /> {tr("Login")}
                   </button>
                   <button
                     type="button"
                     onClick={() => { setIsMenuOpen(false); openAuth("register"); }}
                     className="snav-chip soft-raised-sm soft-btn"
                   >
-                    <UserPlus size={15} /> Sign up
+                    <UserPlus size={15} /> {tr("Sign up")}
                   </button>
                 </>
               )}
@@ -372,7 +380,7 @@ export const Navbar = ({ toggleFullscreen, isFullscreen }) => {
 
           <div className="snav-foot" style={{ "--i": navItems.length + 3 }}>
             <Link to="/booking" className="snav-cta soft-primary soft-btn" onClick={() => setIsMenuOpen(false)}>
-              <CalendarCheck size={17} /> Reserve a Table
+              <CalendarCheck size={17} /> {tr("Reserve a Table")}
             </Link>
             <a href={contact.tel} className="snav-phone soft-inset">
               <Phone size={14} /> {contact.phone}

@@ -1,3 +1,4 @@
+import { tr } from "@/lib/i18n";
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { CheckCircle2, Loader2, ShieldAlert } from "lucide-react";
@@ -15,7 +16,7 @@ export default function VerifyEmail() {
   const [state, setState] = useState({ status: token ? "loading" : "error", message: "" });
   const sent = useRef(false);
 
-  useSeo({ title: "Verify email", noindex: true });
+  useSeo({ title: tr("Verify email"), noindex: true });
 
   useEffect(() => {
     if (!token || sent.current) return;
@@ -33,30 +34,29 @@ export default function VerifyEmail() {
   return (
     <PublicLayout>
       {state.status === "loading" ? (
-        <PasswordCard icon={Loader2} eyebrow="One moment" title="Verifying your email…" />
+        <PasswordCard icon={Loader2} eyebrow={tr("One moment")} title={tr("Verifying your email…")} />
       ) : state.status === "done" ? (
         <PasswordCard
           icon={CheckCircle2}
-          eyebrow="Email verified"
-          title="You're all set"
-          subtitle="Thank you! Your email is confirmed – you can now book a table online."
+          eyebrow={tr("Email verified")}
+          title={tr("You're all set")}
+          subtitle={tr("Thank you! Your email is confirmed – you can now book a table online.")}
         >
           <Link to={user ? "/booking" : "/login"} className="btn-lux w-full">
-            {user ? "Book a table" : "Login"}
+            {user ? tr("Book a table") : tr("Login")}
           </Link>
         </PasswordCard>
       ) : (
         <PasswordCard
           icon={ShieldAlert}
-          eyebrow="Invalid link"
-          title="This link doesn't work"
+          eyebrow={tr("Invalid link")}
+          title={tr("This link doesn't work")}
           subtitle={
-            (state.message || "The verification link is missing.") +
-            " Sign in and use “Resend link” to get a new one."
+            `${state.message || tr("The verification link is missing.")} ${tr("Sign in and use “Resend link” to get a new one.")}`
           }
         >
           <Link to={user ? "/booking" : "/login"} className="btn-lux w-full">
-            {user ? "Go to booking" : "Login"}
+            {user ? tr("Go to booking") : tr("Login")}
           </Link>
         </PasswordCard>
       )}

@@ -1,4 +1,5 @@
 // src/components/menutab/Table.jsx
+import { tr } from "@/lib/i18n";
 import React, { useState, useEffect } from "react";
 import { TableMap } from "./tabletab/TableMap";
 import { TableInfo } from "./tabletab/TableInfo";
@@ -57,7 +58,7 @@ export const Table = () => {
       className="py-14 md:py-20 px-4 md:px-6 scroll-mt-24"
       itemScope
       itemType="https://schema.org/Place"
-      aria-label="Maxim Saigon Table Map - Sơ đồ bàn nhà hàng Á Âu tại Sài Gòn"
+      aria-label={tr("Maxim Saigon Table Map")}
     >
       {/* SEO: Hidden semantic info */}
       <meta
@@ -83,8 +84,8 @@ export const Table = () => {
         <div className="stbl-bar">
           <div className="stbl-tabs soft-well" role="tablist">
             {[
-              { id: "ground", label: "Ground Floor" },
-              { id: "vip", label: "VIP Lounge (2F)" },
+              { id: "ground", label: tr("Ground Floor") },
+              { id: "vip", label: tr("VIP Lounge (2F)") },
             ].map((floor) => (
               <button
                 key={floor.id}
@@ -97,7 +98,7 @@ export const Table = () => {
                 aria-controls={`panel-${floor.id}`}
                 className={`stbl-tab ${activeFloor === floor.id ? "is-active soft-raised-sm" : ""}`}
               >
-                {floor.label}
+                {tr(floor.label)}
               </button>
             ))}
           </div>
@@ -107,7 +108,7 @@ export const Table = () => {
         {activeFloor === "ground" && !selectedTable && (
           <p className="stbl-hint soft-inset animate-fadeIn" role="status">
             <MousePointerClick className="h-3.5 w-3.5" aria-hidden="true" />
-            Tap a table to view details
+            {tr("Tap a table to view details")}
           </p>
         )}
 
@@ -116,7 +117,7 @@ export const Table = () => {
           <div
             id="panel-ground"
             role="tabpanel"
-            aria-label="Ground Floor Map"
+            aria-label={tr("Ground Floor Map")}
           >
             <TableMap
               tableData={tableData}
@@ -147,7 +148,7 @@ export const Table = () => {
 
         {/* ==================== VIP Lounge (2nd Floor) ==================== */}
         {activeFloor === "vip" && (
-          <div id="panel-vip" role="tabpanel" aria-label="VIP Lounge Floor">
+          <div id="panel-vip" role="tabpanel" aria-label={tr("VIP Lounge Floor")}>
             <VIPLounge />
           </div>
         )}

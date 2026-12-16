@@ -1,3 +1,4 @@
+import { tr } from "@/lib/i18n";
 import { useRef, useState } from "react";
 import { Camera, Loader2, Trash2 } from "lucide-react";
 import { api } from "@/lib/api";
@@ -18,8 +19,8 @@ export const AvatarEditor = () => {
     const file = e.target.files?.[0];
     e.target.value = "";
     if (!file) return;
-    if (!TYPES.includes(file.type)) return setError("Please choose a JPG, PNG or WebP image.");
-    if (file.size > MAX_BYTES) return setError("The photo must be 3 MB or smaller.");
+    if (!TYPES.includes(file.type)) return setError(tr("Please choose a JPG, PNG or WebP image."));
+    if (file.size > MAX_BYTES) return setError(tr("The photo must be 3 MB or smaller."));
     setError("");
     setBusy("upload");
     try {
@@ -49,22 +50,22 @@ export const AvatarEditor = () => {
 
   return (
     <div className="savatar">
-      <button type="button" className="savatar-photo soft-raised" onClick={() => fileRef.current?.click()} disabled={Boolean(busy)} aria-label="Change profile photo">
+      <button type="button" className="savatar-photo soft-raised" onClick={() => fileRef.current?.click()} disabled={Boolean(busy)} aria-label={tr("Change profile photo")}>
         <span className="savatar-face">
           <UserAvatar user={user} />
         </span>
         <span className="savatar-badge soft-primary">{busy === "upload" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Camera className="h-3.5 w-3.5" />}</span>
       </button>
       <div className="savatar-copy">
-        <p className="savatar-title">Profile photo</p>
-        <p className="savatar-hint">JPG, PNG or WebP · up to 3 MB</p>
+        <p className="savatar-title">{tr("Profile photo")}</p>
+        <p className="savatar-hint">{tr("JPG, PNG or WebP · up to 3 MB")}</p>
         <div className="savatar-actions">
           <button type="button" className="savatar-btn soft-primary soft-btn" onClick={() => fileRef.current?.click()} disabled={Boolean(busy)}>
-            <Camera className="h-4 w-4" /> {user?.avatar ? "Change photo" : "Upload photo"}
+            <Camera className="h-4 w-4" /> {user?.avatar ? tr("Change photo") : tr("Upload photo")}
           </button>
           {user?.avatar && (
             <button type="button" className="savatar-btn soft-raised-sm soft-btn" onClick={remove} disabled={Boolean(busy)}>
-              {busy === "remove" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />} Remove
+              {busy === "remove" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />} {tr("Remove")}
             </button>
           )}
         </div>

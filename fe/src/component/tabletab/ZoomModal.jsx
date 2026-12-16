@@ -1,4 +1,5 @@
 // src/components/menutab/ZoomModal.jsx
+import { tr } from "@/lib/i18n";
 import React from "react";
 
 export const ZoomModal = ({ zoomedImage, tableImages, closeZoom }) => {
@@ -21,14 +22,14 @@ export const ZoomModal = ({ zoomedImage, tableImages, closeZoom }) => {
 
       <div className="absolute top-8 left-8 z-20">
         <div className="text-white/50 text-sm font-medium bg-black/40 backdrop-blur-sm px-4 py-2 rounded-full border border-white/10 font-inter">
-          Press ESC to close
+          {tr("Press ESC to close")}
         </div>
       </div>
 
       <div className="relative w-full max-w-6xl h-[80vh]">
         <img
           src={tableImages[zoomedImage.id] || "/tables/default.jpg"}
-          alt={`Table ${zoomedImage.name}`}
+          alt={tr("Table {name} at Maxim Saigon", { name: zoomedImage.name })}
           className="w-full h-full object-contain"
           style={{
             animation: 'fadeInZoom 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards'
@@ -37,7 +38,7 @@ export const ZoomModal = ({ zoomedImage, tableImages, closeZoom }) => {
       </div>
 
       <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20 text-white/30 text-sm font-inter">
-        Click anywhere or press ESC to close
+        {tr("Click anywhere or press ESC to close")}
       </div>
 
       <style>{`

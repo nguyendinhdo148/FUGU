@@ -15,6 +15,7 @@ import { button, escape, layout } from "../emails/bookingEmails.js";
 import rateLimit from "express-rate-limit";
 import { AiError, isAiConfigured } from "../ai/groq.js";
 import { beautifyPost, draftPost, rewritePassage, suggestMeta } from "../ai/blogWriter.js";
+import { translatePost } from "../ai/translate.js";
 
 /**
  * Maxim Journal (blog).
@@ -135,14 +136,14 @@ router.get(
     }
     if (req.query.q) {
       const q = accentInsensitive(String(req.query.q).trim().slice(0, 80));
-      filter.$or = [{ title: q }, { excerpt: q }, { tags: q }];
+      filter.$or = ["", "i18n.en.", "i18n.vi."].flatMap((p) => ["title", "excerpt", "tags"].map((f) => ({ [p + f]: q })));
     }
     const [posts, total] = await Promise.all([
       Post.find(filter)
         .sort(req.query.timing ? { startDate: 1, endDate: 1 } : { publishedAt: -1 })
         .skip((page - 1) * limit)
         .limit(limit)
-        .select("-content -reviewNote -reviewedBy")
+        .select("-content -i18n.en.content -i18n.vi.content -reviewNote -reviewedBy")
         .populate("author", AUTHOR_FIELDS),
       Post.countDocuments(filter),
     ]);
@@ -180,7 +181,7 @@ router.get(
       .populate("author", AUTHOR_FIELDS);
     if (!post) throw new HttpError(404, "Không tìm thấy bài viết");
     // Same category first (running offers/events ahead of ended ones), then the rest of the journal.
-    const CARD = "title slug cover excerpt category type startDate endDate offer publishedAt";
+    const CARD = "title slug cover excerpt category type startDate endDate offer publishedAt i18n.en.title i18n.en.excerpt i18n.en.offer i18n.vi.title i18n.vi.excerpt i18n.vi.offer";
     const base = { status: "published", _id: { $ne: post._id } };
     const [sameRaw, more] = await Promise.all([
       Post.find({ ...base, category: post.category }).sort({ publishedAt: -1 }).limit(12).select(CARD),
@@ -209,7 +210,7 @@ router.get(
     if (["draft", "pending", "published", "rejected"].includes(req.query.status)) filter.status = req.query.status;
     const posts = await Post.find(filter)
       .sort({ updatedAt: -1 })
-      .select("-content")
+      .select("-content -i18n.en.content -i18n.vi.content")
       .populate("author", AUTHOR_FIELDS)
       .populate("reviewedBy", "name");
     res.json({ posts, counts, canPublish: canPublish(req.user) });
@@ -261,6 +262,14 @@ router.post(
 
 const mediaSchema = z.array(z.object({ publicId: z.string().max(300), resourceType: z.enum(["image", "video"]) })).max(200);
 
+const translation = z.object({
+  title: z.string().trim().max(160),
+  excerpt: z.string().trim().max(400),
+  offer: z.string().trim().max(140),
+  tags: z.array(z.string().trim().min(1).max(40)).max(10),
+  content: z.string().max(500_000),
+}).partial();
+
 const postSchema = z.object({
   title: z.string().trim().min(3, "Tiêu đề cần ít nhất 3 ký tự").max(160),
   excerpt: z.string().trim().max(400).optional().default(""),
@@ -272,6 +281,7 @@ const postSchema = z.object({
   offer: z.string().trim().max(140).optional().default(""),
   category: z.enum(POST_CATEGORIES).optional().default("Tin tức"),
   tags: z.array(z.string().trim().min(1).max(40)).max(10).optional().default([]),
+  i18n: z.object({ en: translation.optional(), vi: translation.optional() }).optional(), // missing = keep what is saved
   media: mediaSchema.optional().default([]),
   // false = save as draft; true = publish (admin) / send for review (staff)
   submit: z.boolean().optional().default(false),
@@ -298,6 +308,13 @@ const applyBody = (post, body) => {
   // Promotions and events always live in their own category so the journal filters stay clear.
   post.category = TYPE_CATEGORY[body.type] || body.category;
   post.tags = [...new Set(body.tags.map((t) => t.toLowerCase()))];
+  if (body.i18n) {
+    post.i18n = Object.fromEntries(
+      Object.entries(body.i18n)
+        .filter(([, t]) => t)
+        .map(([lang, t]) => [lang, { ...t, ...(t.content ? { content: sanitizePostHtml(t.content) } : {}) }])
+    );
+  }
   const known = new Set((post.media || []).map((m) => m.publicId));
   for (const m of body.media) if (!known.has(m.publicId)) post.media.push(m);
 };
@@ -394,6 +411,15 @@ const aiSchema = z.discriminatedUnion("action", [
     html: z.string().min(1, "Bài chưa có nội dung để làm đẹp").max(60000),
   }),
   z.object({
+    action: z.literal("translate"),
+    target: z.enum(["en", "vi"]),
+    title: z.string().max(200).optional().default(""),
+    excerpt: z.string().max(400).optional().default(""),
+    offer: z.string().max(140).optional().default(""),
+    tags: z.array(z.string().max(40)).max(10).optional().default([]),
+    html: z.string().max(60000, "Bài quá dài để dịch tự động").optional().default(""),
+  }),
+  z.object({
     action: z.literal("meta"),
     title: z.string().max(200).optional().default(""),
     html: z.string().max(500_000).optional().default(""),
@@ -409,7 +435,7 @@ router.post(
     if (!isAiConfigured) throw new HttpError(503, "AI chưa được cấu hình (GROQ_API_KEY)");
     const { action, ...input } = req.body;
     try {
-      const run = { draft: draftPost, rewrite: rewritePassage, beautify: beautifyPost, meta: suggestMeta }[action];
+      const run = { draft: draftPost, rewrite: rewritePassage, beautify: beautifyPost, meta: suggestMeta, translate: translatePost }[action];
       const result = await run(input);
       res.json(result);
     } catch (error) {

@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { tr, useLang } from "@/lib/i18n";
 
 /**
  * Per-page SEO for the single-page app: title, description, canonical, Open Graph / Twitter,
@@ -41,6 +42,20 @@ const setCanonical = (href) => {
   el.setAttribute("href", href);
 };
 
+/** hreflang links: the plain address is English (and the default), ?lang=vi is Vietnamese. */
+const setAlternates = (url) => {
+  document.head.querySelectorAll("link[data-seo-alt]").forEach((el) => el.remove());
+  if (!url) return;
+  for (const [hreflang, href] of [["en", url], ["vi", `${url}?lang=vi`], ["x-default", url]]) {
+    const el = document.createElement("link");
+    el.rel = "alternate";
+    el.hreflang = hreflang;
+    el.href = href;
+    el.dataset.seoAlt = "";
+    document.head.appendChild(el);
+  }
+};
+
 const setJsonLd = (data) => {
   let el = document.head.querySelector('script[data-seo="page"]');
   if (!data) {
@@ -63,13 +78,16 @@ const clip = (text, max) => {
   return clean.length > max ? `${clean.slice(0, max - 1).replace(/\s+\S*$/, "")}…` : clean;
 };
 
-const apply = ({ title, description, path, image, type, noindex, jsonLd, imageAlt }) => {
-  const url = absoluteUrl(path);
+const apply = ({ title, description, path, image, type, noindex, jsonLd, imageAlt, bilingual, lang }) => {
+  const base = absoluteUrl(path);
+  const url = bilingual && lang === "vi" ? `${base}?lang=vi` : base;
   const desc = clip(description, 160);
   document.title = title;
   setMeta("description", desc);
   setMeta("robots", noindex ? ROBOTS_NOINDEX : ROBOTS_INDEX);
   setCanonical(url);
+  setAlternates(bilingual && !noindex ? base : null);
+  setMeta("og:locale", lang === "vi" ? "vi_VN" : "en_US", true);
   setMeta("og:title", title, true);
   setMeta("og:description", desc, true);
   setMeta("og:type", type, true);
@@ -83,24 +101,27 @@ const apply = ({ title, description, path, image, type, noindex, jsonLd, imageAl
 };
 
 /**
- * useSeo({ title, description, path, image, type, noindex, jsonLd })
+ * useSeo({ title, description, path, image, type, noindex, jsonLd, bilingual })
+ * `bilingual`: the page exists in both languages (adds hreflang, and a canonical per language).
  * Pass `null` while the page's data is still loading to keep whatever is there.
  */
 export function useSeo(options) {
+  const lang = useLang();
   const key = options ? JSON.stringify(options) : null;
   useEffect(() => {
     if (!key) return undefined;
     const o = JSON.parse(key);
+    const defaults = { ...DEFAULT_SEO, title: tr(DEFAULT_SEO.title), description: tr(DEFAULT_SEO.description), lang };
     apply({
-      ...DEFAULT_SEO,
+      ...defaults,
       ...o,
-      title: o.title ? (o.title.includes(SITE_NAME) ? o.title : `${o.title} | ${SITE_NAME}`) : DEFAULT_SEO.title,
+      title: o.title ? (o.title.includes(SITE_NAME) ? o.title : `${o.title} | ${SITE_NAME}`) : defaults.title,
       image: o.image || DEFAULT_IMAGE,
       // A page without its own canonical (login, 404…) points at itself.
       path: o.path || window.location.pathname,
     });
-    return () => apply({ ...DEFAULT_SEO, jsonLd: null });
-  }, [key]);
+    return () => apply({ ...defaults, jsonLd: null });
+  }, [key, lang]);
 }
 
 export const breadcrumbLd = (items) => ({

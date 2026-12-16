@@ -1,3 +1,4 @@
+import { tr } from "@/lib/i18n";
 import { useState } from "react";
 import { Loader2, Mail, MailCheck } from "lucide-react";
 import { api } from "@/lib/api";
@@ -15,7 +16,7 @@ export default function ForgotPassword() {
   const [error, setError] = useState("");
   const [sent, setSent] = useState(null);
 
-  useSeo({ title: "Forgot password", noindex: true });
+  useSeo({ title: tr("Forgot password"), noindex: true });
 
   const submit = async (e) => {
     e.preventDefault();
@@ -36,20 +37,20 @@ export default function ForgotPassword() {
       {sent ? (
         <PasswordCard
           icon={MailCheck}
-          eyebrow="Email sent"
-          title="Check your email"
-          subtitle={`If ${sent.email} has an account, we have sent a password reset link (valid for ${sent.minutes} minutes). Please also check your spam folder.`}
+          eyebrow={tr("Email sent")}
+          title={tr("Check your email")}
+          subtitle={tr("If {email} has an account, we have sent a password reset link (valid for {minutes} minutes). Please also check your spam folder.", sent)}
         >
           <button type="button" onClick={() => setSent(null)} className="btn-ghost-lux w-full">
-            Use a different email
+            {tr("Use a different email")}
           </button>
         </PasswordCard>
       ) : (
         <PasswordCard
           icon={Mail}
-          eyebrow="Account recovery"
-          title="Forgot password?"
-          subtitle="Enter the email you signed up with and we will send you a reset link."
+          eyebrow={tr("Account recovery")}
+          title={tr("Forgot password?")}
+          subtitle={tr("Enter the email you signed up with and we will send you a reset link.")}
         >
           <form onSubmit={submit} className="space-y-4">
             <ErrorText>{error}</ErrorText>
@@ -64,12 +65,12 @@ export default function ForgotPassword() {
               className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
             />
             <button type="submit" disabled={busy} className="btn-lux w-full disabled:opacity-60">
-              {busy && <Loader2 className="h-4 w-4 animate-spin" />} Send reset link
+              {busy && <Loader2 className="h-4 w-4 animate-spin" />} {tr("Send reset link")}
             </button>
             <p className="text-center text-xs text-muted-foreground">
-              Remembered it?{" "}
+              {tr("Remembered it?")}{" "}
               <button type="button" onClick={() => openAuth("login")} className="font-semibold text-primary hover:underline">
-                Log in
+                {tr("Log in")}
               </button>
             </p>
           </form>

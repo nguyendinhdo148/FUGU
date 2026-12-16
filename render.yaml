@@ -1,0 +1,89 @@
+# Render Blueprint: backend (Node) + frontend (static) from the `dev` branch.
+# Render → New → Blueprint → pick this repo, branch dev. Values marked `sync: false` are asked for once.
+services:
+  - type: web
+    name: maximsaigon-dev-api
+    runtime: node
+    plan: free
+    region: singapore
+    branch: dev
+    rootDir: be
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      # Proxies in front of the API: static-site rewrite + Render's edge
+      - key: TRUST_PROXY
+        value: "2"
+      - key: SITE_URL
+        value: https://maximsaigon-dev-web.onrender.com
+      - key: CORS_ORIGINS
+        value: https://maximsaigon-dev-web.onrender.com
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      # Free Render services can't use SMTP ports 25/465/587; Brevo also listens on 2525.
+      - key: SMTP_PORT
+        value: "2525"
+      - key: CLOUDINARY_FOLDER
+        value: maxim-saigon
+      - key: MONGODB_URI
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: BREVO_USER
+        sync: false
+      - key: BREVO_PASS
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: MAIL_REPLY_TO
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+
+  - type: web
+    name: maximsaigon-dev-web
+    runtime: static
+    branch: dev
+    buildCommand: npm ci --prefix fe && npm run build --prefix fe
+    staticPublishPath: ./fe/dist
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+    routes:
+      # The API is proxied so the login cookie stays first-party.
+      # If Render gives the backend another address (name already taken), change it in these two lines.
+      - type: rewrite
+        source: /api/*
+        destination: https://maximsaigon-dev-api.onrender.com/api/*
+      - type: rewrite
+        source: /sitemap.xml
+        destination: https://maximsaigon-dev-api.onrender.com/api/seo/sitemap.xml
+      - type: redirect
+        source: /our-story
+        destination: /about-us
+      - type: rewrite
+        source: /blog
+        destination: /blog.html
+      - type: rewrite
+        source: /about-us
+        destination: /about-us.html
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable

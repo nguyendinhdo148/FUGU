@@ -1,3 +1,4 @@
+import { pick, tr } from "@/lib/i18n";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
@@ -27,7 +28,7 @@ import { useSeo } from "@/lib/seo";
 const TimingBadge = ({ post, className }) =>
   post.timing ? (
     <span className={cn("inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold", TIMING[post.timing].className, className)}>
-      <CalendarDays className="h-3 w-3" /> {TIMING[post.timing].en}
+      <CalendarDays className="h-3 w-3" /> {tr(TIMING[post.timing].en)}
       {post.startDate && <> · {formatPeriod(post.startDate, post.endDate)}</>}
     </span>
   ) : null;
@@ -79,16 +80,16 @@ const RelatedCard = ({ p, large }) => (
         <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-primary">{categoryLabel(p.category)}</span>
         <TimingBadge post={p} />
       </div>
-      <h3 className={cn("mt-2 line-clamp-2 font-serif font-medium leading-tight text-foreground", large ? "text-2xl md:text-3xl" : "text-xl")}>{p.title}</h3>
+      <h3 className={cn("mt-2 line-clamp-2 font-serif font-medium leading-tight text-foreground", large ? "text-2xl md:text-3xl" : "text-xl")}>{pick(p, "title")}</h3>
       {p.offer ? (
         <p className="mt-2 flex items-center gap-1.5 text-sm font-semibold text-foreground/80">
-          <Tag className="h-3.5 w-3.5 shrink-0 text-primary" /> {p.offer}
+          <Tag className="h-3.5 w-3.5 shrink-0 text-primary" /> {pick(p, "offer")}
         </p>
       ) : (
-        large && p.excerpt && <p className="mt-3 line-clamp-2 max-w-xl text-muted-foreground">{p.excerpt}</p>
+        large && p.excerpt && <p className="mt-3 line-clamp-2 max-w-xl text-muted-foreground">{pick(p, "excerpt")}</p>
       )}
       <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-primary transition-all group-hover:gap-2.5">
-        Read more <ArrowUpRight className="h-3.5 w-3.5" />
+        {tr("Read more")} <ArrowUpRight className="h-3.5 w-3.5" />
       </span>
     </div>
   </Link>
@@ -105,8 +106,8 @@ const MoreCard = ({ p }) => (
     </div>
     <div className="min-w-0 py-0.5">
       <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-primary">{categoryLabel(p.category)}</p>
-      <h4 className="mt-1 line-clamp-2 font-serif text-lg leading-snug text-foreground">{p.title}</h4>
-      <p className="mt-1 text-xs text-muted-foreground">{p.publishedAt ? formatPostDate(p.publishedAt) : "Featured story"}</p>
+      <h4 className="mt-1 line-clamp-2 font-serif text-lg leading-snug text-foreground">{pick(p, "title")}</h4>
+      <p className="mt-1 text-xs text-muted-foreground">{p.publishedAt ? formatPostDate(p.publishedAt) : tr("Featured story")}</p>
     </div>
   </Link>
 );
@@ -124,11 +125,11 @@ const SideList = ({ title, items }) =>
                 {r.cover?.url && <img src={cardImage(r.cover.url, 200)} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-110" />}
               </div>
               <div className="min-w-0">
-                <p className="line-clamp-2 text-sm font-medium leading-snug text-foreground group-hover:text-primary">{r.title}</p>
+                <p className="line-clamp-2 text-sm font-medium leading-snug text-foreground group-hover:text-primary">{pick(r, "title")}</p>
                 {r.timing ? (
-                  <p className={cn("mt-1 inline-block rounded-full px-2 py-px text-[10px] font-semibold", TIMING[r.timing].className)}>{TIMING[r.timing].en}</p>
+                  <p className={cn("mt-1 inline-block rounded-full px-2 py-px text-[10px] font-semibold", TIMING[r.timing].className)}>{tr(TIMING[r.timing].en)}</p>
                 ) : (
-                  <p className="mt-1 text-[11px] text-muted-foreground">{r.publishedAt ? formatPostDate(r.publishedAt) : r.category}</p>
+                  <p className="mt-1 text-[11px] text-muted-foreground">{r.publishedAt ? formatPostDate(r.publishedAt) : categoryLabel(r.category)}</p>
                 )}
               </div>
             </Link>
@@ -155,16 +156,16 @@ const ShareButtons = ({ title, vertical }) => {
         href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`}
         target="_blank"
         rel="noreferrer"
-        aria-label="Share on Facebook"
+        aria-label={tr("Share on Facebook")}
         className={btn}
       >
         <Facebook className="h-4 w-4" />
       </a>
-      <button type="button" onClick={copy} aria-label="Copy link" title={copied ? "Copied" : "Copy link"} className={btn}>
+      <button type="button" onClick={copy} aria-label={tr("Copy link")} title={copied ? tr("Copied") : tr("Copy link")} className={btn}>
         {copied ? <Check className="h-4 w-4 text-emerald-600" /> : <Link2 className="h-4 w-4" />}
       </button>
       {typeof navigator !== "undefined" && navigator.share && (
-        <button type="button" onClick={native} aria-label="Share" className={btn}>
+        <button type="button" onClick={native} aria-label={tr("Share")} className={btn}>
           <Share2 className="h-4 w-4" />
         </button>
       )}
@@ -185,10 +186,10 @@ const Article = ({ slug }) => {
   const { post, related = [], more = [] } = data;
   const others = more;
   const dated = post?.type !== "article" && post?.startDate;
-  const sameList = related.length ? { title: "Related", items: related.slice(0, 3) } : null;
-  const otherList = { title: "More stories", items: others.slice(0, sameList ? 3 : 5) };
+  const sameList = related.length ? { title: tr("Related"), items: related.slice(0, 3) } : null;
+  const otherList = { title: tr("More stories"), items: others.slice(0, sameList ? 3 : 5) };
 
-  useSeo(post ? postSeo(post) : data.loading ? null : { title: "Article not found", noindex: true });
+  useSeo(post ? postSeo(post) : data.loading ? null : { title: tr("Article not found"), noindex: true });
 
   if (data.loading) {
     return (
@@ -202,16 +203,16 @@ const Article = ({ slug }) => {
     return (
       <div className="mx-auto max-w-xl rounded-[28px] border border-primary/10 bg-card/85 px-6 py-16 text-center backdrop-blur-md">
         <p className="lux-eyebrow">404</p>
-        <h1 className="mt-3 font-serif text-4xl">Article not found</h1>
-        <p className="mt-3 text-muted-foreground">It may have been removed or moved to a new address.</p>
+        <h1 className="mt-3 font-serif text-4xl">{tr("Article not found")}</h1>
+        <p className="mt-3 text-muted-foreground">{tr("It may have been removed or moved to a new address.")}</p>
         <Link to="/blog" className="btn-lux mt-8 inline-flex">
-          Back to Maxim Journal
+          {tr("Back to Maxim Journal")}
         </Link>
       </div>
     );
   }
 
-  const minutes = readingMinutes(post.content);
+  const minutes = readingMinutes(pick(post, "content"));
   const initial = (post.author?.name || "M").trim().charAt(0).toUpperCase();
 
   return (
@@ -219,9 +220,9 @@ const Article = ({ slug }) => {
       <ReadingProgress />
       <article className="mx-auto max-w-7xl">
         {/* Breadcrumb */}
-        <nav aria-label="breadcrumb" className="mb-6 flex flex-wrap items-center gap-1.5 text-xs uppercase tracking-[0.18em] text-muted-foreground">
+        <nav aria-label={tr("breadcrumb")} className="mb-6 flex flex-wrap items-center gap-1.5 text-xs uppercase tracking-[0.18em] text-muted-foreground">
           <Link to="/" className="hover:text-foreground">
-            Home
+            {tr("Home")}
           </Link>
           <ChevronRight className="h-3 w-3" />
           <Link to="/blog" className="hover:text-foreground">
@@ -242,7 +243,7 @@ const Article = ({ slug }) => {
             <div className="flex items-center justify-center bg-onyx/95 p-3 md:p-4">
               <img
                 src={cardImage(post.cover.url, 1600)}
-                alt={post.title}
+                alt={pick(post, "title")}
                 className="max-h-[320px] w-auto max-w-full rounded-2xl object-contain shadow-[0_20px_40px_-24px_rgba(0,0,0,0.8)] md:max-h-[420px]"
               />
             </div>
@@ -262,8 +263,8 @@ const Article = ({ slug }) => {
                 </span>
               )}
             </div>
-            <h1 className="font-serif text-3xl font-normal leading-[1.12] text-foreground md:text-4xl lg:text-[2.75rem]">{post.title}</h1>
-            {post.excerpt && <p className="line-clamp-4 text-sm leading-relaxed text-muted-foreground md:text-base">{post.excerpt}</p>}
+            <h1 className="font-serif text-3xl font-normal leading-[1.12] text-foreground md:text-4xl lg:text-[2.75rem]">{pick(post, "title")}</h1>
+            {post.excerpt && <p className="line-clamp-4 text-sm leading-relaxed text-muted-foreground md:text-base">{pick(post, "excerpt")}</p>}
           </div>
         </header>
 
@@ -284,10 +285,10 @@ const Article = ({ slug }) => {
           </div>
           <div className="flex items-center gap-5 text-xs uppercase tracking-[0.16em] text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">
-              <Clock className="h-3.5 w-3.5" /> {minutes} min read
+              <Clock className="h-3.5 w-3.5" /> {minutes} {tr("min read")}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Eye className="h-3.5 w-3.5" /> {post.views} views
+              <Eye className="h-3.5 w-3.5" /> {post.views} {tr("views")}
             </span>
           </div>
         </div>
@@ -302,11 +303,11 @@ const Article = ({ slug }) => {
             )}
 
             {/* Server-side sanitized HTML (be/src/utils/sanitizePost.js) */}
-            <div className="post-content" dangerouslySetInnerHTML={{ __html: post.content }} />
+            <div className="post-content" dangerouslySetInnerHTML={{ __html: pick(post, "content") }} />
 
             <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
               <div className="flex flex-wrap gap-2">
-                {post.tags?.map((t) => (
+                {pick(post, "tags")?.map((t) => (
                   <Link
                     key={t}
                     to={`/blog?q=${encodeURIComponent(t)}`}
@@ -316,7 +317,7 @@ const Article = ({ slug }) => {
                   </Link>
                 ))}
               </div>
-              <ShareButtons title={post.title} />
+              <ShareButtons title={pick(post, "title")} />
             </div>
           </div>
 
@@ -338,13 +339,13 @@ const Article = ({ slug }) => {
           <section className="mt-16 rounded-[32px] border border-primary/15 bg-card/80 p-5 shadow-[0_40px_80px_-60px_rgba(20,14,6,0.6)] backdrop-blur-md md:p-10">
             <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="lux-eyebrow">Same category</p>
+                <p className="lux-eyebrow">{tr("Same category")}</p>
                 <h2 className="mt-2 font-serif text-3xl md:text-4xl">
-                  More <span className="italic text-primary">{categoryLabel(post.category)}</span>
+                  {tr("More")} <span className="italic text-primary">{categoryLabel(post.category)}</span>
                 </h2>
               </div>
               <Link to={`/blog?category=${encodeURIComponent(post.category)}`} className="btn-ghost-lux !px-4 !py-2">
-                View all <ArrowUpRight className="h-4 w-4" />
+                {tr("View all")} <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
             <div className="grid auto-rows-auto gap-5 md:grid-cols-3">
@@ -360,11 +361,11 @@ const Article = ({ slug }) => {
           <section className="mx-auto mt-10 max-w-5xl rounded-[28px] border border-primary/10 bg-card/70 p-5 backdrop-blur-md md:p-8">
             <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="lux-eyebrow">Explore more</p>
-                <h2 className="mt-2 font-serif text-2xl md:text-3xl">More from Maxim Journal</h2>
+                <p className="lux-eyebrow">{tr("Explore more")}</p>
+                <h2 className="mt-2 font-serif text-2xl md:text-3xl">{tr("More from Maxim Journal")}</h2>
               </div>
               <Link to="/blog" className="text-xs font-semibold uppercase tracking-[0.2em] text-primary hover:underline">
-                All articles →
+                {tr("All articles →")}
               </Link>
             </div>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -377,7 +378,7 @@ const Article = ({ slug }) => {
 
         <div className="mt-14 text-center">
           <Link to="/blog" className="btn-ghost-lux inline-flex !px-5 !py-2.5">
-            <ArrowLeft className="h-4 w-4" /> Back to Maxim Journal
+            <ArrowLeft className="h-4 w-4" /> {tr("Back to Maxim Journal")}
           </Link>
         </div>
       </article>
@@ -390,25 +391,25 @@ const PeriodBox = ({ post, stacked }) => (
   <div className={cn("flex flex-col gap-4", !stacked && "sm:flex-row sm:items-center sm:justify-between")}>
     <div className="space-y-2 text-left">
       <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-primary">
-        {post.type === "promotion" ? "Promotion period" : "Event date"}
+        {post.type === "promotion" ? tr("Promotion period") : tr("Event date")}
       </p>
       <p className="flex items-center gap-2 font-serif text-xl text-foreground">
         <CalendarDays className="h-5 w-5 text-primary" /> {formatPeriod(post.startDate, post.endDate)}
       </p>
       {post.timing && (
         <span className={cn("inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold", TIMING[post.timing].className)}>
-          {TIMING[post.timing].en}
+          {tr(TIMING[post.timing].en)}
         </span>
       )}
       {post.offer && (
         <p className="flex items-start gap-2 text-sm font-medium text-foreground">
-          <Tag className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> {post.offer}
+          <Tag className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> {pick(post, "offer")}
         </p>
       )}
     </div>
     {post.timing !== "ended" && (
       <Link to="/booking" className={cn("btn-lux shrink-0 justify-center !px-5 !py-2.5", stacked && "w-full")}>
-        <CalendarCheck className="h-4 w-4" /> Book a table
+        <CalendarCheck className="h-4 w-4" /> {tr("Book a table")}
       </Link>
     )}
   </div>

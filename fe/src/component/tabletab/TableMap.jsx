@@ -1,4 +1,5 @@
 // src/components/menutab/TableMap.jsx
+import { tr } from "@/lib/i18n";
 import React from "react";
 import { getTableColor } from "./tableData";
 import { cdn } from "@/lib/cdn";
@@ -42,7 +43,7 @@ export const TableMap = ({
         className={compact ? "soft-inset rounded-[18px] p-1.5 md:p-2.5" : "reveal stbl-map soft-raised"}
         itemScope
         itemType="https://schema.org/Map"
-        aria-label="Sơ đồ bàn Maxim Sài Gòn"
+        aria-label={tr("Sơ đồ bàn Maxim Sài Gòn")}
       >
         {/* SEO: Hidden semantic info */}
         <meta itemProp="name" content="Sơ đồ bàn Maxim Sài Gòn" />
@@ -51,7 +52,7 @@ export const TableMap = ({
 
         {/* SEO: Hidden H2 cho outline (không hiển thị, screen reader vẫn đọc) */}
         <h2 className="sr-only">
-          Sơ đồ bàn Maxim Sài Gòn - Nhà hàng Á Âu & Bar tại Quận 1, Sài Gòn
+          {tr("Sơ đồ bàn Maxim Sài Gòn - Nhà hàng Á Âu & Bar tại Quận 1, Sài Gòn")}
         </h2>
 
         <div className="relative w-full overflow-auto">
@@ -65,7 +66,7 @@ export const TableMap = ({
             >
               <img
                 src={cdn("minimap/1.jpg")}
-                alt="Sơ đồ bàn nhà hàng Maxim Sài Gòn - Nhà hàng Á Âu & Bar tại Quận 1"
+                alt={tr("Sơ đồ bàn nhà hàng Maxim Sài Gòn - Nhà hàng Á Âu & Bar tại Quận 1")}
                 className="w-full h-full object-cover"
                 loading="lazy"
                 decoding="async"
@@ -94,7 +95,7 @@ export const TableMap = ({
                     style={seatAt(table)}
                     className="tmap-wc opacity-90 pointer-events-none drop-shadow-lg"
                     role="img"
-                    aria-label={`${table.name} - Maxim Sài Gòn`}
+                    aria-label={`${table.name} - Maxim Saigon`}
                   >
                     <span aria-hidden="true">{table.icon}</span>
                     <div className="tmap-wc-label font-semibold text-foreground bg-card/90 backdrop-blur rounded-full shadow-sm font-inter border border-primary/20">
@@ -110,10 +111,10 @@ export const TableMap = ({
                   const live = !(bookingMode && bookedIds.has(table.id)) && selectedTable?.id !== table.id && !selectedIds?.has(table.id);
                   const typeLabel =
                     table.type === "private-room"
-                      ? "Phòng riêng"
+                      ? tr("Private Room")
                       : table.type === "vip"
-                      ? "Bàn VIP"
-                      : "Bàn thường";
+                      ? tr("VIP Table")
+                      : tr("Regular Table");
 
                   return (
                     <button
@@ -137,8 +138,8 @@ export const TableMap = ({
                           : ""
                       }`}
                       aria-label={`${table.name} - ${typeLabel}${
-                        bookingMode ? (bookedIds.has(table.id) ? " - đã có người đặt" : selectedIds?.has(table.id) ? " - đã chọn" : " - còn trống") : ""
-                      } - Maxim Sài Gòn`}
+                        bookingMode ? ` - ${tr(bookedIds.has(table.id) ? "Booked" : selectedIds?.has(table.id) ? "Selected" : "Available")}` : ""
+                      } - Maxim Saigon`}
                       aria-pressed={bookingMode ? Boolean(selectedIds?.has(table.id)) : undefined}
                       title={`${table.name} - ${typeLabel}`}
                     >

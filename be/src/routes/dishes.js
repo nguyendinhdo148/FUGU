@@ -8,6 +8,7 @@ import { HttpError, asyncHandler, validate } from "../utils/httpError.js";
 import rateLimit from "express-rate-limit";
 import { AiError, isAiConfigured } from "../ai/groq.js";
 import { writeDish } from "../ai/dishWriter.js";
+import { translateFields } from "../ai/translate.js";
 
 const router = Router();
 const manage = [requireAuth, requirePermission("content:manage")];
@@ -22,6 +23,22 @@ const jsonArray = z.preprocess((v) => {
   }
 }, z.array(z.string().trim().min(1).max(60)).max(12));
 
+const translation = z.object({
+  name: z.string().trim().max(120),
+  category: z.string().trim().max(120),
+  description: z.string().trim().max(1500),
+  time: z.string().trim().max(40),
+  ingredients: z.array(z.string().trim().min(1).max(60)).max(12),
+}).partial();
+const i18n = z.preprocess((v) => {
+  if (typeof v !== "string") return v;
+  try {
+    return JSON.parse(v);
+  } catch {
+    return v;
+  }
+}, z.object({ en: translation.optional(), vi: translation.optional() }));
+
 const fields = {
   name: z.string().trim().min(1, "Please enter a dish name").max(120),
   category: z.string().trim().max(120),
@@ -31,13 +48,13 @@ const fields = {
   ingredients: jsonArray,
   active: z.preprocess((v) => (v === "true" ? true : v === "false" ? false : v), z.boolean()),
 };
-const createSchema = z.object({ ...fields, active: fields.active.optional() }).partial({
+const createSchema = z.object({ ...fields, active: fields.active.optional(), i18n: i18n.optional() }).partial({
   category: true,
   description: true,
   time: true,
   ingredients: true,
 });
-const updateSchema = z.object(fields).partial();
+const updateSchema = z.object({ ...fields, i18n }).partial();
 
 const parse = (schema, body) => {
   const result = schema.safeParse(body);
@@ -101,6 +118,27 @@ router.post(
     if (!isAiConfigured) throw new HttpError(503, "AI chưa được cấu hình (GROQ_API_KEY)");
     try {
       res.json(await writeDish(req.body));
+    } catch (error) {
+      if (error instanceof AiError) {
+        throw new HttpError(error.status === 429 ? 429 : 503, error.status === 429 ? "AI đang bận, thử lại sau ít phút nhé." : "AI đang gặp sự cố, thử lại sau.");
+      }
+      throw new HttpError(502, error.message);
+    }
+  })
+);
+
+const translateSchema = translation.extend({ target: z.enum(["en", "vi"]) });
+
+router.post(
+  "/ai/translate",
+  ...manage,
+  aiLimiter,
+  validate(translateSchema),
+  asyncHandler(async (req, res) => {
+    if (!isAiConfigured) throw new HttpError(503, "AI chưa được cấu hình (GROQ_API_KEY)");
+    const { target, ...source } = req.body;
+    try {
+      res.json(await translateFields(source, target));
     } catch (error) {
       if (error instanceof AiError) {
         throw new HttpError(error.status === 429 ? 429 : 503, error.status === 429 ? "AI đang bận, thử lại sau ít phút nhé." : "AI đang gặp sự cố, thử lại sau.");

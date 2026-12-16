@@ -1,3 +1,5 @@
+import { dateLocale } from "@/lib/i18n";
+
 const toMinutes = (hhmm) => {
   const [h, m] = hhmm.split(":").map(Number);
   return h * 60 + m;
@@ -40,7 +42,7 @@ export const slotsFor = (rules, today, date) => {
   return slots;
 };
 
-export const formatBookingDate = (isoDate, locale = "en-GB") =>
+export const formatBookingDate = (isoDate, locale = dateLocale()) =>
   new Date(`${isoDate}T00:00:00Z`).toLocaleDateString(locale, {
     weekday: "short",
     day: "numeric",

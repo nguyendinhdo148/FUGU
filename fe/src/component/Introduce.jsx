@@ -1,4 +1,5 @@
 
+import { tr } from "@/lib/i18n";
 import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useMedia, useText } from "@/component/hooks/useSiteData";
@@ -258,7 +259,7 @@ const HeroSlider = ({ images }) => {
             style={{ animationDelay: "150ms" }}
           >
             <span className="h-px w-8 md:w-12 bg-gold-200/60" />
-            District 1 · Saigon
+            {tr("District 1 · Saigon")}
             <span className="h-px w-8 md:w-12 bg-gold-200/60" />
           </p>
 
@@ -280,10 +281,10 @@ const HeroSlider = ({ images }) => {
             <Link
               to="/booking"
               className="btn-lux min-w-[210px]"
-              aria-label={`Book a table at ${SEO_CONFIG.brandName}`}
+              aria-label={tr("Book a table at Maxim Saigon")}
             >
               <Calendar className="w-4 h-4" />
-              Reserve a Table
+              {tr("Reserve a Table")}
             </Link>
             <a
               href="#menu"
@@ -293,7 +294,7 @@ const HeroSlider = ({ images }) => {
               }}
               className="btn-ghost-lux min-w-[210px] text-white hover:bg-white hover:text-onyx"
             >
-              Discover the Menu
+              {tr("Discover the Menu")}
               <ArrowRight className="w-4 h-4" />
             </a>
           </div>
@@ -321,7 +322,7 @@ const HeroSlider = ({ images }) => {
                   ? "bg-gold-200 w-8 md:w-12"
                   : "bg-white/40 hover:bg-white/70 w-3 md:w-5"
               }`}
-              aria-label={`Go to slide ${index + 1}`}
+              aria-label={tr("Go to slide {n}", { n: index + 1 })}
             />
           ))}
         </div>
@@ -330,14 +331,14 @@ const HeroSlider = ({ images }) => {
           <button
             onClick={prevSlide}
             className="w-9 h-9 md:w-11 md:h-11 rounded-full border border-white/30 text-white flex items-center justify-center backdrop-blur-sm transition-all duration-300 hover:bg-white hover:text-onyx"
-            aria-label="Previous slide"
+            aria-label={tr("Previous slide")}
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
           <button
             onClick={nextSlide}
             className="w-9 h-9 md:w-11 md:h-11 rounded-full border border-white/30 text-white flex items-center justify-center backdrop-blur-sm transition-all duration-300 hover:bg-white hover:text-onyx"
-            aria-label="Next slide"
+            aria-label={tr("Next slide")}
           >
             <ChevronRight className="w-4 h-4" />
           </button>
@@ -357,10 +358,10 @@ export const Introduce = () => {
   const c = useText();
 
   const stats = [
-    { value: "4.9", label: "Rating", icon: Star },
-    { value: "5+", label: "Years", icon: Award },
-    { value: "150", label: "Seats", icon: Users },
-    { value: "100+", label: "Selections", icon: Wine },
+    { value: "4.9", label: tr("Rating"), icon: Star },
+    { value: "5+", label: tr("Years"), icon: Award },
+    { value: "150", label: tr("Seats"), icon: Users },
+    { value: "100+", label: tr("Selections"), icon: Wine },
   ];
 
   return (
@@ -437,7 +438,7 @@ export const Introduce = () => {
               </span>
               <span>
                 <small>{c("home.contact.eyebrow")}</small>
-                <h2>Visit us</h2>
+                <h2>{tr("Visit us")}</h2>
               </span>
             </div>
 
@@ -450,10 +451,10 @@ export const Introduce = () => {
                 <Clock size={16} />
                 <span className="sintro-hours">
                   <span>
-                    Mon – Fri <b>{c("contact.hours.weekday")}</b>
+                    {tr("Mon – Fri")} <b>{c("contact.hours.weekday")}</b>
                   </span>
                   <span>
-                    Sat – Sun <b>{c("contact.hours.weekend")}</b>
+                    {tr("Sat – Sun")} <b>{c("contact.hours.weekend")}</b>
                   </span>
                 </span>
               </li>
@@ -462,7 +463,7 @@ export const Introduce = () => {
                 <a
                   href={`tel:${SEO_CONFIG.phone}`}
                   className="sintro-phone"
-                  aria-label={`Call ${SEO_CONFIG.brandName} hotline ${SEO_CONFIG.phoneDisplay}`}
+                  aria-label={tr("Call Maxim Saigon hotline {phone}", { phone: SEO_CONFIG.phoneDisplay })}
                 >
                   {c("contact.phone")}
                 </a>
@@ -473,9 +474,9 @@ export const Introduce = () => {
               <Link
                 to="/booking"
                 className="sintro-cta soft-primary soft-btn"
-                aria-label={`Book a table at ${SEO_CONFIG.brandName}`}
+                aria-label={tr("Book a table at Maxim Saigon")}
               >
-                <Calendar size={16} /> Book a Table
+                <Calendar size={16} /> {tr("Book a Table")}
                 <ArrowRight size={16} className="sintro-cta-arrow" />
               </Link>
               <div className="sintro-socials">

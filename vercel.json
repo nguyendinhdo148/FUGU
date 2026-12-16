@@ -12,12 +12,12 @@
     },
     {
       "source": "/our-story",
-      "destination": "/",
+      "destination": "/about-us",
       "permanent": true
     },
     {
       "source": "/our-story/",
-      "destination": "/",
+      "destination": "/about-us",
       "permanent": true
     }
   ],
@@ -44,6 +44,10 @@
     {
       "source": "/blog",
       "destination": "/blog.html"
+    },
+    {
+      "source": "/about-us",
+      "destination": "/about-us.html"
     },
     {
       "source": "/(.*)",

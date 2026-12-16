@@ -1,4 +1,5 @@
 /* eslint-disable react-hooks/set-state-in-effect */
+import { tr } from "@/lib/i18n";
 import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 import { cn } from "../lib/utils";
@@ -85,8 +86,8 @@ export const ThemeToggle = () => {
           "shadow-[0_14px_30px_-14px_rgba(20,14,6,0.55)]",
           "transition-all duration-500 hover:-translate-y-0.5 hover:border-primary/60"
         )}
-        aria-label="Toggle theme"
-        title={isDarkMode ? "Light mode" : "Dark mode"}
+        aria-label={tr("Toggle theme")}
+        title={isDarkMode ? tr("Light mode") : tr("Dark mode")}
       >
         {isDarkMode ? (
           <Sun className="h-5 w-5" strokeWidth={1.5} />

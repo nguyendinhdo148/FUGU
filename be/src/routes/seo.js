@@ -26,6 +26,12 @@ const clip = (text, max) => {
   return clean.length > max ? `${clean.slice(0, max - 1).replace(/\s+\S*$/, "")}…` : clean;
 };
 
+/** The plain address is English (and the default); ?lang=vi is Vietnamese. Same rule as fe/src/lib/seo.js. */
+const alternates = (loc) =>
+  [["en", loc], ["vi", `${loc}?lang=vi`], ["x-default", loc]]
+    .map(([lang, href]) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${xml(href)}"/>\n`)
+    .join("");
+
 let cached = { at: 0, body: "" };
 const SITEMAP_TTL_MS = 30 * 60 * 1000;
 
@@ -35,14 +41,15 @@ router.get(
     if (!cached.body || Date.now() - cached.at > SITEMAP_TTL_MS) {
       const site = env.siteUrl;
       const posts = await Post.find({ status: "published" })
-        .select("slug title cover updatedAt publishedAt")
+        .select("slug title cover updatedAt publishedAt i18n.en.title i18n.vi.title")
         .sort({ publishedAt: -1 })
         .limit(5000)
         .lean();
       const latest = posts.reduce((max, p) => Math.max(max, new Date(p.updatedAt || p.publishedAt || 0).getTime()), 0);
       const urls = [
-        { loc: `${site}/`, changefreq: "weekly", priority: "1.0", image: DEFAULT_IMAGE, title: "Maxim Saigon" },
-        { loc: `${site}/blog`, changefreq: "daily", priority: "0.8", lastmod: latest ? new Date(latest).toISOString() : undefined },
+        { loc: `${site}/`, changefreq: "weekly", priority: "1.0", image: DEFAULT_IMAGE, title: "Maxim Saigon", bilingual: true },
+        { loc: `${site}/about-us`, changefreq: "monthly", priority: "0.7", bilingual: true },
+        { loc: `${site}/blog`, changefreq: "daily", priority: "0.8", lastmod: latest ? new Date(latest).toISOString() : undefined, bilingual: true },
         ...posts.map((p) => ({
           loc: `${site}/blog/${encodeURIComponent(p.slug)}`,
           lastmod: day(p.updatedAt || p.publishedAt),
@@ -50,17 +57,20 @@ router.get(
           priority: "0.6",
           image: p.cover?.url,
           title: p.title,
+          bilingual: Boolean(p.i18n?.en?.title || p.i18n?.vi?.title),
         })),
       ];
       cached = {
         at: Date.now(),
         body:
           `<?xml version="1.0" encoding="UTF-8"?>\n` +
-          `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n` +
+          `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
           urls
+            .flatMap((u) => (u.bilingual ? [u, { ...u, loc: `${u.loc}?lang=vi`, base: u.loc }] : [u]))
             .map(
               (u) =>
                 `  <url>\n    <loc>${xml(u.loc)}</loc>\n` +
+                (u.bilingual ? alternates(u.base || u.loc) : "") +
                 (u.lastmod ? `    <lastmod>${u.lastmod}</lastmod>\n` : "") +
                 `    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n` +
                 (u.image ? `    <image:image><image:loc>${xml(u.image)}</image:loc><image:title>${xml(u.title)}</image:title></image:image>\n` : "") +
@@ -79,10 +89,16 @@ router.get(
   asyncHandler(async (req, res) => {
     const slug = String(req.params.slug).slice(0, 200);
     const site = env.siteUrl;
-    const post = await Post.findOne({ slug, status: "published" })
-      .select("title slug excerpt offer cover publishedAt updatedAt category")
+    const found = await Post.findOne({ slug, status: "published" })
+      .select("title slug excerpt offer cover publishedAt updatedAt category i18n.en i18n.vi")
       .lean();
-    const url = post ? `${site}/blog/${encodeURIComponent(post.slug)}` : `${site}/blog`;
+    // A link shared with ?lang=… previews in that language when the post has that translation.
+    const asked = ["en", "vi"].includes(req.query.lang) ? req.query.lang : null;
+    const own = found?.i18n?.[asked];
+    const post = found && own?.title ? { ...found, title: own.title, excerpt: own.excerpt || found.excerpt, offer: own.offer || found.offer } : found;
+    const translated = Boolean(found?.i18n?.en?.title || found?.i18n?.vi?.title);
+    const isVi = /[ăâđêôơưàáạảãèéẹẻẽìíịỉĩòóọỏõùúụủũỳýỵỷỹ]/i.test(`${post?.title} ${post?.excerpt}`);
+    const url = post ? `${site}/blog/${encodeURIComponent(post.slug)}${translated && asked === "vi" ? "?lang=vi" : ""}` : `${site}/blog`;
     const title = post ? `${post.title} | Maxim Saigon` : "Maxim Journal | Maxim Saigon";
     const description = clip(post ? post.excerpt || post.offer || post.title : "Stories, events and offers from Maxim Saigon.", 200);
     const image = shareImage(post?.cover?.url);
@@ -91,14 +107,14 @@ router.get(
       .set("Cache-Control", "public, max-age=600")
       .type("html")
       .send(`<!doctype html>
-<html lang="vi">
+<html lang="${isVi ? "vi" : "en"}">
 <head>
 <meta charset="utf-8" />
 <title>${html(title)}</title>
 <meta name="description" content="${html(description)}" />
 <link rel="canonical" href="${html(url)}" />
 <meta property="og:site_name" content="Maxim Saigon" />
-<meta property="og:locale" content="vi_VN" />
+<meta property="og:locale" content="${isVi ? "vi_VN" : "en_US"}" />
 <meta property="og:type" content="${post ? "article" : "website"}" />
 <meta property="og:title" content="${html(title)}" />
 <meta property="og:description" content="${html(description)}" />

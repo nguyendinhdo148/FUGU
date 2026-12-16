@@ -1,7 +1,8 @@
+import { tr } from "@/lib/i18n";
 import { useSeo } from "@/lib/seo";
 
 export const NotFound = () => {
-    useSeo({ title: "Page not found", noindex: true });
+    useSeo({ title: tr("Page not found"), noindex: true });
     return (
         <main className="notfound-container relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-onyx px-6 text-center text-white">
             <div
@@ -15,13 +16,13 @@ export const NotFound = () => {
                 404
             </h1>
             <p className="relative mt-2 font-serif text-2xl md:text-3xl italic text-white/90">
-                Page Not Found
+                {tr("Page Not Found")}
             </p>
             <p className="relative mt-4 max-w-md text-sm md:text-base font-light text-stone-400">
-                Sorry, the page you are looking for does not exist.
+                {tr("Sorry, the page you are looking for does not exist.")}
             </p>
             <a href="/" className="btn-lux relative mt-10">
-                Return Home
+                {tr("Return Home")}
             </a>
         </main>
     )

@@ -1,3 +1,4 @@
+import { tr } from "@/lib/i18n";
 import { useState } from "react";
 import { useLocation } from "react-router-dom";
 import { Loader2, MailCheck, X } from "lucide-react";
@@ -23,20 +24,20 @@ export const VerifyEmailNotice = ({ className = "", onDismiss }) => {
     <div className={`verify-note ${className}`} role="status">
       <MailCheck className="verify-note-icon" strokeWidth={1.6} />
       <div className="verify-note-body">
-        <p className="verify-note-title">Please verify your email</p>
+        <p className="verify-note-title">{tr("Please verify your email")}</p>
         <p className="verify-note-text">
-          We sent a link to <strong>{user?.email}</strong>. Verify it to book a table online.
+          {tr("We sent a link to")} <strong>{user?.email}</strong>{tr(". Verify it to book a table online.")}
         </p>
         <div className="verify-note-actions">
           <button type="button" onClick={resend} disabled={state.busy} className="verify-note-btn">
             {state.busy && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-            Resend link
+            {tr("Resend link")}
           </button>
           {state.msg && <span className={state.error ? "verify-note-err" : "verify-note-ok"}>{state.msg}</span>}
         </div>
       </div>
       {onDismiss && (
-        <button type="button" onClick={onDismiss} className="verify-note-close" aria-label="Dismiss">
+        <button type="button" onClick={onDismiss} className="verify-note-close" aria-label={tr("Dismiss")}>
           <X className="h-4 w-4" />
         </button>
       )}

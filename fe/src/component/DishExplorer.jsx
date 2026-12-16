@@ -1,3 +1,4 @@
+import { pick, tr } from "@/lib/i18n";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, CalendarCheck, ChevronLeft, ChevronRight, Clock, X } from "lucide-react";
@@ -61,12 +62,12 @@ const EmptyTable = () => (
         </div>
       </div>
       <div className="px-6 text-center">
-        <p className="lux-eyebrow">Bàn xoay món ăn</p>
+        <p className="lux-eyebrow">{tr("Bàn xoay món ăn")}</p>
         <p className="mt-2 text-sm text-muted-foreground">
-          Chưa có món nào nên khách chưa thấy phần này. Thêm món để bàn bắt đầu xoay.
+          {tr("Chưa có món nào nên khách chưa thấy phần này. Thêm món để bàn bắt đầu xoay.")}
         </p>
         <Link to="/admin/dishes" className="btn-lux mt-5 inline-flex">
-          Thêm món đầu tiên <ArrowRight className="h-4 w-4" />
+          {tr("Thêm món đầu tiên")} <ArrowRight className="h-4 w-4" />
         </Link>
       </div>
     </div>
@@ -100,6 +101,7 @@ const DishTable = ({ dishes }) => {
   const anim = useRef({ state: "idle", run: 0, active: [], motion: null, returnFocus: null, overflow: "" });
 
   const dish = dishes[selected];
+  const [name, category, description, time, ingredients] = ["name", "category", "description", "time", "ingredients"].map((f) => pick(dish, f));
 
   // Warm the cache with every plate image once, so turning to a new dish never waits on a download.
   useEffect(() => {
@@ -374,7 +376,7 @@ const DishTable = ({ dishes }) => {
           className="dx-stage"
           role="button"
           tabIndex={0}
-          aria-label={`Open details: ${dish.name}`}
+          aria-label={tr("Open details: {name}", { name })}
           aria-haspopup="dialog"
           onClick={(e) => e.target.closest(".dx-wheel") && openDetails()}
           onKeyDown={(e) => {
@@ -405,36 +407,36 @@ const DishTable = ({ dishes }) => {
           <div className="dx-hint">
             <button type="button" className="dx-explore" onClick={openDetails} aria-haspopup="dialog">
               <span>
-                Explore
+                {tr("Explore")}
                 <br />
-                the dish
+                {tr("the dish")}
               </span>
               <span className="dx-arrow">
                 <ArrowRight className="h-5 w-5" />
               </span>
             </button>
-            <p>Tap the plate to see the dish.</p>
+            <p>{tr("Tap the plate to see the dish.")}</p>
           </div>
         </div>
 
         <section ref={detailsRef} className="dx-details" aria-live="polite" aria-atomic="true">
-          {dish.category && <div className="dx-eyebrow">{dish.category}</div>}
-          <h3 className="dx-name">{dish.name}</h3>
-          {dish.description && <p className="dx-description">{dish.description}</p>}
+          {category && <div className="dx-eyebrow">{category}</div>}
+          <h3 className="dx-name">{name}</h3>
+          {description && <p className="dx-description">{description}</p>}
           <div className="dx-meta">
             <span className="dx-price soft-inset">
               {formatPrice(dish.price)} <small>đ</small>
             </span>
-            {dish.time && (
+            {time && (
               <span className="dx-prep soft-inset">
-                <Clock className="h-3.5 w-3.5" /> {dish.time}
+                <Clock className="h-3.5 w-3.5" /> {time}
               </span>
             )}
           </div>
-          <p className="dx-taphint">Tap the plate for details</p>
-          {dish.ingredients?.length > 0 && (
+          <p className="dx-taphint">{tr("Tap the plate for details")}</p>
+          {ingredients?.length > 0 && (
             <div className="dx-tags">
-              {dish.ingredients.slice(0, 4).map((t) => (
+              {ingredients.slice(0, 4).map((t) => (
                 <span key={t}>{t}</span>
               ))}
             </div>
@@ -442,10 +444,10 @@ const DishTable = ({ dishes }) => {
         </section>
 
       {dishes.length > 1 && (
-        <section className="dx-menu" aria-label="Choose a dish">
+        <section className="dx-menu" aria-label={tr("Choose a dish")}>
           <div className="dx-menu-heading">
             <h3>
-              Tonight, what would you <b>like to taste?</b>
+              {tr("Tonight, what would you")} <b>{tr("like to taste?")}</b>
             </h3>
             {pageCount > 1 && (
               <span className="dx-counter" aria-live="polite">
@@ -457,7 +459,7 @@ const DishTable = ({ dishes }) => {
             <button
               type="button"
               className="dx-arrow-btn soft-raised-sm soft-btn"
-              aria-label="Previous dishes"
+              aria-label={tr("Previous dishes")}
               onClick={() => goToPage(currentPage - 1, "prev")}
               disabled={pageCount < 2}
             >
@@ -473,12 +475,12 @@ const DishTable = ({ dishes }) => {
                       type="button"
                       className={`dx-card soft-btn ${index === selected ? "soft-inset" : "soft-raised-sm"}`}
                       aria-pressed={index === selected}
-                      aria-label={`${d.name}, ${formatPrice(d.price)} đồng`}
+                      aria-label={`${pick(d, "name")}, ${formatPrice(d.price)} ${tr("đồng")}`}
                       onClick={() => selectDish(index)}
                     >
                       <img src={thumbSrc(d.image)} alt="" draggable={false} loading="lazy" decoding="async" />
                       <span>
-                        <strong>{d.name}</strong>
+                        <strong>{pick(d, "name")}</strong>
                         <span className="dx-card-price">{formatPrice(d.price)} đ</span>
                       </span>
                     </button>
@@ -489,7 +491,7 @@ const DishTable = ({ dishes }) => {
             <button
               type="button"
               className="dx-arrow-btn soft-raised-sm soft-btn"
-              aria-label="Next dishes"
+              aria-label={tr("Next dishes")}
               onClick={() => goToPage(currentPage + 1, "next")}
               disabled={pageCount < 2}
             >
@@ -503,7 +505,7 @@ const DishTable = ({ dishes }) => {
                   key={i}
                   type="button"
                   className={i === currentPage ? "active" : ""}
-                  aria-label={`Dish page ${i + 1}`}
+                  aria-label={tr("Dish page {n}", { n: i + 1 })}
                   aria-current={i === currentPage ? "page" : undefined}
                   onClick={() => goToPage(i)}
                 />
@@ -518,7 +520,7 @@ const DishTable = ({ dishes }) => {
       <dialog
         ref={dialogRef}
         className="dx-dialog"
-        aria-label={dish.name}
+        aria-label={name}
         tabIndex={-1}
         onClick={(e) => e.target === dialogRef.current && anim.current.state === "open" && closeDetails()}
       >
@@ -530,20 +532,20 @@ const DishTable = ({ dishes }) => {
         </div>
 
         <article ref={panelRef} className="dx-panel admin-soft" hidden>
-          <button ref={closeRef} type="button" className="dx-close soft-raised-sm soft-btn" aria-label="Close dish details" onClick={closeDetails}>
+          <button ref={closeRef} type="button" className="dx-close soft-raised-sm soft-btn" aria-label={tr("Close dish details")} onClick={closeDetails}>
             <X className="h-4 w-4" />
           </button>
           <div ref={scrollRef} className="dx-panel-scroll">
-            {dish.category && <div className="dx-panel-kicker">{dish.category}</div>}
-            <h2>{dish.name}</h2>
-            {dish.description && <p className="dx-panel-copy">{dish.description}</p>}
+            {category && <div className="dx-panel-kicker">{category}</div>}
+            <h2>{name}</h2>
+            {description && <p className="dx-panel-copy">{description}</p>}
 
-            {dish.ingredients?.length > 0 && (
+            {ingredients?.length > 0 && (
               <section className="dx-section">
-                <h3>Signature ingredients</h3>
+                <h3>{tr("Signature ingredients")}</h3>
                 <ul className="dx-ingredients">
-                  {dish.ingredients.map((name) => (
-                    <li key={name}>{name}</li>
+                  {ingredients.map((item) => (
+                    <li key={item}>{item}</li>
                   ))}
                 </ul>
               </section>
@@ -551,24 +553,24 @@ const DishTable = ({ dishes }) => {
 
             <div className="dx-facts">
               <div>
-                <small>Preparation</small>
-                <strong>{dish.time || "Made to order"}</strong>
+                <small>{tr("Preparation")}</small>
+                <strong>{time || tr("Made to order")}</strong>
               </div>
               <div>
-                <small>Portion</small>
-                <strong>1 guest</strong>
+                <small>{tr("Portion")}</small>
+                <strong>{tr("1 guest")}</strong>
               </div>
             </div>
 
             <div className="dx-bottom">
               <div className="dx-bottom-price">
-                <small>Price / portion</small>
+                <small>{tr("Price / portion")}</small>
                 <strong>
                   {formatPrice(dish.price)} <span className="text-sm font-sans font-medium">đ</span>
                 </strong>
               </div>
               <Link to="/booking" className="dx-book soft-primary soft-btn" onClick={resetDetails}>
-                <CalendarCheck className="h-4 w-4" /> Reserve a table
+                <CalendarCheck className="h-4 w-4" /> {tr("Reserve a table")}
               </Link>
             </div>
           </div>

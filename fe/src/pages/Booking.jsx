@@ -1,3 +1,4 @@
+import { tr } from "@/lib/i18n";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { CalendarDays, CalendarCheck, CheckCircle2, Clock, Crown, ListChecks, Loader2, MapPin, Phone, User, Users, X } from "lucide-react";
@@ -25,37 +26,37 @@ const TablePreview = ({ table, image, booked, selected, onToggle, onClose }) => 
       <img src={image} alt={`Maxim Saigon – ${table.name}`} className="aspect-video h-full w-full object-cover" />
       {booked && (
         <span className="absolute inset-0 flex items-center justify-center bg-black/60 text-xs font-semibold uppercase tracking-[0.3em] text-white">
-          Booked
+          {tr("Booked")}
         </span>
       )}
     </div>
     <div className="flex flex-col md:col-span-3">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="lux-eyebrow">{TABLE_TYPE_LABEL[table.type]}</p>
-          <h3 className="mt-0.5 text-xl font-bold">{table.name}</h3>
-          <p className="text-sm text-muted-foreground">{table.capacity}</p>
+          <p className="lux-eyebrow">{tr(TABLE_TYPE_LABEL[table.type])}</p>
+          <h3 className="mt-0.5 text-xl font-bold">{tr(table.name)}</h3>
+          <p className="text-sm text-muted-foreground">{tr(table.capacity)}</p>
         </div>
         <button
           type="button"
           onClick={onClose}
           className="rounded-full p-1.5 text-muted-foreground hover:bg-secondary hover:text-foreground"
-          aria-label="Close preview"
+          aria-label={tr("Close preview")}
         >
           <X className="h-4 w-4" />
         </button>
       </div>
-      {table.description && <p className="mt-2 text-[13px] leading-relaxed soft-muted">{table.description}</p>}
+      {table.description && <p className="mt-2 text-[13px] leading-relaxed soft-muted">{tr(table.description)}</p>}
       <div className="mt-auto pt-3">
         {booked ? (
-          <p className="text-sm text-muted-foreground">This table is already reserved on the selected day.</p>
+          <p className="text-sm text-muted-foreground">{tr("This table is already reserved on the selected day.")}</p>
         ) : (
           <button
             type="button"
             onClick={onToggle}
             className={selected ? "sbk-btn soft-raised-sm soft-btn" : "sbk-new soft-primary soft-btn"}
           >
-            {selected ? "Remove from booking" : "Select this table"}
+            {selected ? tr("Remove from booking") : tr("Select this table")}
           </button>
         )}
       </div>
@@ -77,8 +78,8 @@ const Label = ({ icon: Icon, children, required }) => (
 const PHONE_RE = /^[+0-9 ()-]{8,20}$/;
 /** Name and phone are required: we call the guest to confirm. */
 const contactErrors = ({ name, phone }) => ({
-  ...(name.trim() ? {} : { name: "Please enter your name" }),
-  ...(!phone.trim() ? { phone: "Please enter a phone number" } : PHONE_RE.test(phone.trim()) ? {} : { phone: "Phone number looks invalid (8–20 digits)" }),
+  ...(name.trim() ? {} : { name: tr("Please enter your name") }),
+  ...(!phone.trim() ? { phone: tr("Please enter a phone number") } : PHONE_RE.test(phone.trim()) ? {} : { phone: tr("Phone number looks invalid (8–20 digits)") }),
 });
 
 const FieldError = ({ children }) => (children ? <p className="mt-1.5 text-xs font-medium text-red-500">{children}</p> : null);
@@ -106,7 +107,7 @@ export default function Booking() {
   const [preview, setPreview] = useState(null);
   const { images: tableImages } = useTableImages();
 
-  useSeo({ title: "Reserve a table", noindex: true });
+  useSeo({ title: tr("Reserve a table"), noindex: true });
 
   useEffect(() => {
     api("/bookings/config")
@@ -161,11 +162,11 @@ export default function Booking() {
     // Mark name/phone straight away, even if the time or table is still missing.
     const invalid = contactErrors(form);
     setFieldErrors(invalid);
-    if (!time) return setError("Please choose a time");
-    if (selected.size === 0) return setError("Please choose a table on the floor plan");
+    if (!time) return setError(tr("Please choose a time"));
+    if (selected.size === 0) return setError(tr("Please choose a table on the floor plan"));
     if (Object.keys(invalid).length) {
       document.getElementById(invalid.name ? "booking-name" : "booking-phone")?.focus();
-      return setError("Please fill in your name and phone number");
+      return setError(tr("Please fill in your name and phone number"));
     }
     setError("");
     setBusy(true);
@@ -195,12 +196,12 @@ export default function Booking() {
       <PublicLayout>
         <div className="admin-soft sbk">
         <div className="sbk-empty soft-raised mx-auto max-w-lg">
-          <h1 className="sbk-empty-title">Staff account</h1>
+          <h1 className="sbk-empty-title">{tr("Staff account")}</h1>
           <p className="mt-3 text-sm text-muted-foreground">
-            Staff and admin accounts manage reservations from the dashboard. Use a customer account to book a table.
+            {tr("Staff and admin accounts manage reservations from the dashboard. Use a customer account to book a table.")}
           </p>
           <Link to="/admin/bookings" className="sbk-new soft-primary soft-btn">
-            Open reservations
+            {tr("Open reservations")}
           </Link>
         </div>
         </div>
@@ -214,20 +215,19 @@ export default function Booking() {
         <div className="admin-soft sbk">
         <div className="sbk-empty soft-raised mx-auto max-w-lg">
           <span className="sbk-empty-icon soft-inset"><CheckCircle2 size={26} /></span>
-          <p className="sbf-label !mb-0">Request received</p>
-          <h1 className="text-2xl font-bold">Thank you, {created.name.split(" ").slice(-1)[0]}</h1>
+          <p className="sbf-label !mb-0">{tr("Request received")}</p>
+          <h1 className="text-2xl font-bold">{tr("Thank you,")} {created.name.split(" ").slice(-1)[0]}</h1>
           <p className="text-[13px] leading-relaxed soft-muted">
-            Your reservation for <strong className="text-foreground">{created.guests} guests</strong> on{" "}
+            {tr("Your reservation for")} <strong className="text-foreground">{created.guests} {tr("guests")}</strong> {tr("on")}{" "}
             <strong className="soft-ink">
-              {formatBookingDate(created.date)} at {created.time}
+              {formatBookingDate(created.date)} {tr("at")} {created.time}
             </strong>{" "}
-            at <strong className="text-foreground">{created.tables.map(tableName).join(", ")}</strong> is pending.
-            We will call {created.phone} to confirm.
+            {tr("at::place")} <strong className="text-foreground">{created.tables.map(tableName).join(", ")}</strong> {tr("is pending. We will call")} {created.phone} {tr("to confirm.")}
           </p>
           <p className="sbk-code soft-inset">{created.code}</p>
           <div className="mt-2 flex flex-col sm:flex-row justify-center gap-3">
             <Link to="/my-bookings" className="sbk-new soft-primary soft-btn">
-              My bookings
+              {tr("My bookings")}
             </Link>
             <button
               onClick={() => {
@@ -236,7 +236,7 @@ export default function Booking() {
               }}
               className="sbk-btn soft-raised-sm soft-btn !h-11"
             >
-              Book another
+              {tr("Book another")}
             </button>
           </div>
         </div>
@@ -252,15 +252,15 @@ export default function Booking() {
           <div className="sbk-hello">
             <span className="sbk-avatar"><CalendarCheck size={24} /></span>
             <span>
-              <small>Reservations</small>
-              <h1>Reserve a table</h1>
+              <small>{tr("Reservations")}</small>
+              <h1>{tr("Reserve a table")}</h1>
             </span>
           </div>
           <Link to="/my-bookings" className="sbk-btn soft-raised-sm soft-btn">
-            <ListChecks size={15} /> My bookings
+            <ListChecks size={15} /> {tr("My bookings")}
           </Link>
           <p className="sbk-sub">
-            We confirm every request by phone. Parties over {config?.rules.maxGuests ?? 50} guests, please call{" "}
+            {tr("We confirm every request by phone. Parties over")} {config?.rules.maxGuests ?? 50} {tr("guests, please call")}{" "}
             <a href={contact.tel}>{contact.phone}</a>.
           </p>
         </header>
@@ -278,7 +278,7 @@ export default function Booking() {
             )}
 
             <label className="sbf-half">
-              <Label icon={CalendarDays}>Date</Label>
+              <Label icon={CalendarDays}>{tr("Date")}</Label>
               <input
                 type="date"
                 required
@@ -291,7 +291,7 @@ export default function Booking() {
             </label>
 
             <label className="sbf-half">
-              <Label icon={Users}>Guests</Label>
+              <Label icon={Users}>{tr("Guests")}</Label>
               <input
                 type="number"
                 required
@@ -299,17 +299,17 @@ export default function Booking() {
                 max={config.rules.maxGuests}
                 className={fieldClass}
                 value={form.guests}
-                onChange={set("guests")}
+                onChange={set(tr("guests"))}
               />
             </label>
 
             <div className="md:col-span-2">
               <Label icon={Clock} required>
-                Time
+                {tr("Time")}
               </Label>
               {slots.length === 0 ? (
                 <p className="sbf-input soft-inset soft-muted">
-                  No more times available on this day. Please pick another date.
+                  {tr("No more times available on this day. Please pick another date.")}
                 </p>
               ) : (
                 <TimeDial value={time} slots={slots} allSlots={daySlots} onChange={(slot) => {
@@ -322,16 +322,16 @@ export default function Booking() {
 
             <div className="md:col-span-2">
               <div className="mb-2 flex flex-wrap items-end justify-between gap-x-3 gap-y-1">
-                <Label icon={MapPin}>Choose your table · {formatBookingDate(form.date)}</Label>
+                <Label icon={MapPin}>{tr("Choose your table ·")} {formatBookingDate(form.date)}</Label>
                 <div className="mb-1.5 flex flex-wrap items-center gap-3 text-[11.5px] soft-muted">
                   <span className="flex items-center gap-1.5">
-                    <span className="h-3.5 w-3.5 rounded-full border-2 border-gold-400 bg-white" /> Available
+                    <span className="h-3.5 w-3.5 rounded-full border-2 border-gold-400 bg-white" /> {tr("Available")}
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <span className="h-3.5 w-3.5 rounded-full bg-gradient-to-br from-gold-200 to-gold-600" /> Selected
+                    <span className="h-3.5 w-3.5 rounded-full bg-gradient-to-br from-gold-200 to-gold-600" /> {tr("Selected")}
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <span className="h-3.5 w-3.5 rounded-full bg-neutral-900" /> Booked
+                    <span className="h-3.5 w-3.5 rounded-full bg-neutral-900" /> {tr("Booked")}
                   </span>
                 </div>
               </div>
@@ -368,11 +368,11 @@ export default function Booking() {
                 />
                 <span className="flex-1">
                   <span className="flex items-center gap-2 text-sm font-semibold">
-                    <Crown className="h-4 w-4 soft-accent" /> VIP Lounge · 2nd floor
+                    <Crown className="h-4 w-4 soft-accent" /> {tr("VIP Lounge · 2nd floor")}
                   </span>
                   <span className="text-xs soft-muted">
-                    Whole private lounge, 20–30 guests ·{" "}
-                    {booked.has("VIP_LOUNGE") ? "Booked" : selected.has("VIP_LOUNGE") ? "Selected" : "Available"}
+                    {tr("Whole private lounge, 20–30 guests ·")}{" "}
+                    {booked.has("VIP_LOUNGE") ? tr("Booked") : selected.has("VIP_LOUNGE") ? tr("Selected") : tr("Available")}
                   </span>
                 </span>
               </button>
@@ -390,10 +390,10 @@ export default function Booking() {
 
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 <span className="text-xs soft-muted">
-                  Your tables ({selected.size}/{config.rules.maxTablesPerBooking}):
+                  {tr("Your tables (")}{selected.size}/{config.rules.maxTablesPerBooking}):
                 </span>
                 {selected.size === 0 ? (
-                  <span className="text-xs italic soft-muted">tap a table on the plan</span>
+                  <span className="text-xs italic soft-muted">{tr("tap a table on the plan")}</span>
                 ) : (
                   BOOKABLE_TABLES.filter((t) => selected.has(t.id)).map((t) => (
                     <button
@@ -401,9 +401,9 @@ export default function Booking() {
                       key={t.id}
                       onClick={() => toggleTable(t.id)}
                       className="soft-primary soft-btn inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold"
-                      aria-label={`Remove ${t.name}`}
+                      aria-label={tr("Remove {name}", { name: tr(t.name) })}
                     >
-                      {t.name} <X className="h-3 w-3" />
+                      {tr(t.name)} <X className="h-3 w-3" />
                     </button>
                   ))
                 )}
@@ -412,14 +412,14 @@ export default function Booking() {
 
             <label className="sbf-half">
               <Label icon={User} required>
-                Name
+                {tr("Name")}
               </Label>
               <input
                 id="booking-name"
                 required
                 maxLength={80}
                 autoComplete="name"
-                placeholder="Your full name"
+                placeholder={tr("Your full name")}
                 aria-invalid={Boolean(fieldErrors.name)}
                 className={cn(fieldClass, fieldErrors.name && "!border-red-500 focus:!ring-red-500/20")}
                 value={form.name}
@@ -430,7 +430,7 @@ export default function Booking() {
 
             <label className="sbf-half">
               <Label icon={Phone} required>
-                Phone
+                {tr("Phone")}
               </Label>
               <input
                 id="booking-phone"
@@ -447,32 +447,32 @@ export default function Booking() {
               {fieldErrors.phone ? (
                 <FieldError>{fieldErrors.phone}</FieldError>
               ) : (
-                !user?.phone && <p className="mt-1 text-xs soft-muted">We call this number to confirm your table.</p>
+                !user?.phone && <p className="mt-1 text-xs soft-muted">{tr("We call this number to confirm your table.")}</p>
               )}
             </label>
 
             <label className="md:col-span-2">
-              <Label>Special requests (optional)</Label>
+              <Label>{tr("Special requests (optional)")}</Label>
               <textarea
                 rows={2}
                 maxLength={1000}
                 className={fieldClass}
                 value={form.note}
                 onChange={set("note")}
-                placeholder="Birthday, anniversary, allergies, high chair…"
+                placeholder={tr("Birthday, anniversary, allergies, high chair…")}
               />
             </label>
 
             <div className="md:col-span-2 flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
-              <p className="text-xs soft-muted">Signed in as {user.email}</p>
+              <p className="text-xs soft-muted">{tr("Signed in as")} {user.email}</p>
               <button
                 type="submit"
                 disabled={busy || unverified}
-                title={unverified ? "Verify your email to book" : undefined}
+                title={unverified ? tr("Verify your email to book") : undefined}
                 className="sbk-new soft-primary soft-btn w-full sm:w-auto min-w-[220px] disabled:opacity-60"
               >
                 {busy && <Loader2 className="h-4 w-4 animate-spin" />}
-                {unverified ? "Verify your email to book" : "Request reservation"}
+                {unverified ? tr("Verify your email to book") : tr("Request reservation")}
               </button>
             </div>
           </form>

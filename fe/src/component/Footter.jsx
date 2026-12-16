@@ -1,3 +1,4 @@
+import { tr } from "@/lib/i18n";
 import React from "react";
 import { Link } from "react-router-dom";
 import {
@@ -56,20 +57,20 @@ export const Footer = () => {
             <p className="sfoot-row soft-inset">
               <Clock className="h-4 w-4" strokeWidth={1.6} />
               <span>
-                <span className="whitespace-nowrap">T2–T6 {contact.weekday}</span> · <span className="whitespace-nowrap">T7–CN {contact.weekend}</span>
+                <span className="whitespace-nowrap">{tr("Mon – Fri")} {contact.weekday}</span> · <span className="whitespace-nowrap">{tr("Sat – Sun")} {contact.weekend}</span>
               </span>
             </p>
           </div>
 
           {/* Reserve */}
           <div className="sfoot-reserve">
-            <a href={contact.tel} className="sfoot-phone soft-raised-sm soft-btn" aria-label={`Call Maxim Saigon hotline ${contact.phone}`}>
+            <a href={contact.tel} className="sfoot-phone soft-raised-sm soft-btn" aria-label={tr("Call Maxim Saigon hotline {phone}", { phone: contact.phone })}>
               <Phone className="h-4 w-4" strokeWidth={1.6} />
               {contact.phone}
             </a>
-            <Link to="/booking" className="sfoot-book soft-primary soft-btn" aria-label="Book a table at Maxim Saigon">
+            <Link to="/booking" className="sfoot-book soft-primary soft-btn" aria-label={tr("Book a table at Maxim Saigon")}>
               <Calendar className="h-4 w-4" />
-              Book now
+              {tr("Book now")}
             </Link>
           </div>
         </div>
@@ -79,10 +80,11 @@ export const Footer = () => {
         {/* Links, socials, copyright. Right padding keeps clear of the floating chat / theme buttons. */}
         <div className="sfoot-bottom">
           <p className="sfoot-copy">© {currentYear} Maxim Saigon</p>
-          <nav aria-label="Explore" className="sfoot-links">
+          <nav aria-label={tr("Explore")} className="sfoot-links">
             {[
-              ["/blog", "Journal"],
-              ["/booking", "Reservations"],
+              ["/about-us", tr("About us")],
+              ["/blog", tr("Journal")],
+              ["/booking", tr("Reservations")],
             ].map(([to, label]) => (
               <Link key={to} to={to}>
                 {label}
@@ -93,7 +95,7 @@ export const Footer = () => {
             {socials.map(({ icon, href, label }) => {
               const Icon = icon;
               return (
-                <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="sfoot-social soft-raised-sm soft-btn" aria-label={label}>
+                <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="sfoot-social soft-raised-sm soft-btn" aria-label={tr(label)}>
                   <Icon className="h-4 w-4" />
                 </a>
               );

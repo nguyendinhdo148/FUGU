@@ -1,3 +1,4 @@
+import { tr } from "@/lib/i18n";
 // src/components/menutab/tableData.js
 import { cdn } from "@/lib/cdn";
 /**
@@ -300,10 +301,10 @@ export const getTableColor = (type) => {
 
 export const getTableTypeLabel = (type) => {
   switch(type) {
-    case 'private-room': return 'Private Room';
-    case 'vip': return 'VIP Table';
-    case 'regular': return 'Regular Table';
-    case 'restroom': return 'Restroom';
-    default: return 'Table';
+    case 'private-room': return tr('Private Room');
+    case 'vip': return tr('VIP Table');
+    case 'regular': return tr('Regular Table');
+    case 'restroom': return tr('Restroom');
+    default: return tr('Table');
   }
 };

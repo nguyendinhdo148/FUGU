@@ -1,3 +1,4 @@
+import { pick, tr } from "@/lib/i18n";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
@@ -17,11 +18,11 @@ export const LatestPost = () => {
   if (!posts.length) return null;
 
   return (
-    <section className="sfoot-posts" aria-label="From the Maxim Journal">
+    <section className="sfoot-posts" aria-label={tr("From the Maxim Journal")}>
       <div className="sfoot-posts-head">
-        <span className="sfoot-label">From the Journal</span>
+        <span className="sfoot-label">{tr("From the Journal")}</span>
         <Link to="/blog" className="sfoot-more">
-          All posts <ArrowUpRight className="h-3.5 w-3.5" />
+          {tr("All posts")} <ArrowUpRight className="h-3.5 w-3.5" />
         </Link>
       </div>
       <div className="sfoot-posts-grid">
@@ -32,9 +33,9 @@ export const LatestPost = () => {
             </span>
             <span className="sfoot-post-copy">
               <span className="sfoot-post-cat">{categoryLabel(post.category)}</span>
-              <span className="sfoot-post-title">{post.title}</span>
+              <span className="sfoot-post-title">{pick(post, "title")}</span>
               <span className="sfoot-post-date">
-                {post.timing ? `${TIMING[post.timing].en} · ${formatPeriod(post.startDate, post.endDate)}` : formatPostDate(post.publishedAt)}
+                {post.timing ? `${tr(TIMING[post.timing].en)} · ${formatPeriod(post.startDate, post.endDate)}` : formatPostDate(post.publishedAt)}
               </span>
             </span>
             <ArrowUpRight className="sfoot-post-arrow h-4 w-4" />

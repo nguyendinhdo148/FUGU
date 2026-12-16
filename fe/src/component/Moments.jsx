@@ -1,3 +1,4 @@
+import { tr } from "@/lib/i18n";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
@@ -88,7 +89,7 @@ const ViewerImage = ({ item }) => {
       {size && (
         <img
           src={shown.src}
-          alt={item.alt || "A moment at Maxim Saigon"}
+          alt={item.alt || tr("A moment at Maxim Saigon")}
           style={size}
           onClick={(e) => e.stopPropagation()}
           onLoad={(e) => e.currentTarget.naturalHeight && setRatio(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight)}
@@ -168,7 +169,7 @@ const Thumbs = ({ items, index, onIndex }) => {
         <button
           key={it.id ?? i}
           type="button"
-          aria-label={`Photo ${i + 1}`}
+          aria-label={tr("Photo {n}", { n: i + 1 })}
           aria-pressed={i === index}
           onClick={() => {
             stop();
@@ -211,12 +212,12 @@ const Viewer = ({ items, index, onIndex, onClose }) => {
 
   const many = items.length > 1;
   return createPortal(
-    <div role="dialog" aria-modal="true" aria-label="Photo" onClick={onClose} className="admin-soft smo-view">
+    <div role="dialog" aria-modal="true" aria-label={tr("Photo")} onClick={onClose} className="admin-soft smo-view">
       <ViewerImage item={item} />
       {many && <Thumbs items={items} index={index} onIndex={onIndex} />}
       <div className="smo-bar soft-raised" onClick={(e) => e.stopPropagation()}>
         {many && (
-          <button type="button" aria-label="Previous photo" onClick={() => onIndex(mod(index - 1, items.length))} className="smo-btn soft-raised-sm soft-btn">
+          <button type="button" aria-label={tr("Previous photo")} onClick={() => onIndex(mod(index - 1, items.length))} className="smo-btn soft-raised-sm soft-btn">
             <ChevronLeft className="h-4 w-4" />
           </button>
         )}
@@ -224,11 +225,11 @@ const Viewer = ({ items, index, onIndex, onClose }) => {
           {String(index + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
         </span>
         {many && (
-          <button type="button" aria-label="Next photo" onClick={() => onIndex(mod(index + 1, items.length))} className="smo-btn soft-raised-sm soft-btn">
+          <button type="button" aria-label={tr("Next photo")} onClick={() => onIndex(mod(index + 1, items.length))} className="smo-btn soft-raised-sm soft-btn">
             <ChevronRight className="h-4 w-4" />
           </button>
         )}
-        <button type="button" autoFocus aria-label="Close" onClick={onClose} className="smo-btn soft-raised-sm soft-btn">
+        <button type="button" autoFocus aria-label={tr("Close")} onClick={onClose} className="smo-btn soft-raised-sm soft-btn">
           <X className="h-4 w-4" />
         </button>
       </div>
@@ -397,7 +398,7 @@ const Wall = ({ items }) => {
         ref={stageRef}
         role="region"
         aria-roledescription="carousel"
-        aria-label="Moments at Maxim Saigon"
+        aria-label={tr("Moments at Maxim Saigon")}
         tabIndex={0}
         className="moments-stage"
         onPointerDown={(e) => {
@@ -417,7 +418,7 @@ const Wall = ({ items }) => {
           ref={lensRef}
           type="button"
           className="moment-lens"
-          aria-label={`View photo ${number}`}
+          aria-label={tr("View photo {n}", { n: number })}
           onClick={(e) => !justDragged(e) && setViewing(active % items.length)}
           onPointerDown={() => warm(active % items.length)}
           onPointerEnter={(e) => {
@@ -439,18 +440,18 @@ const Wall = ({ items }) => {
 
       <div className="admin-soft smo-controls">
         <div className="smo-bar soft-raised">
-          <button type="button" aria-label="Previous moment" onClick={() => step(-1)} className="smo-btn soft-raised-sm soft-btn">
+          <button type="button" aria-label={tr("Previous moment")} onClick={() => step(-1)} className="smo-btn soft-raised-sm soft-btn">
             <ChevronLeft className="h-4 w-4" />
           </button>
           <span className="smo-count soft-inset" aria-live="polite">
             {String(number).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
           </span>
-          <button type="button" aria-label="Next moment" onClick={() => step(1)} className="smo-btn soft-raised-sm soft-btn">
+          <button type="button" aria-label={tr("Next moment")} onClick={() => step(1)} className="smo-btn soft-raised-sm soft-btn">
             <ChevronRight className="h-4 w-4" />
           </button>
           <button
             type="button"
-            aria-label={playing ? "Pause" : "Play"}
+            aria-label={playing ? tr("Pause") : tr("Play")}
             onClick={() => setPlaying((v) => !v)}
             className={`smo-btn soft-btn ${playing ? "soft-raised-sm" : "soft-primary"}`}
           >
@@ -474,14 +475,14 @@ export const Moments = () => {
   if (!items.length && !canPost) return null;
 
   return (
-    <section id="moments" aria-label="Moments at Maxim Saigon" className="relative scroll-mt-24 overflow-hidden py-6 md:py-8">
+    <section id="moments" aria-label={tr("Moments at Maxim Saigon")} className="relative scroll-mt-24 overflow-hidden py-6 md:py-8">
       <SectionHeading
         eyebrow={text("home.moments.eyebrow")}
         title={
           <>
             <Rich text={text("home.moments.title")} />
             {canPost && (
-              <Link to="/admin/moments" title="Thêm khoảnh khắc" aria-label="Thêm khoảnh khắc" className="smo-add">
+              <Link to="/admin/moments" title={tr("Thêm khoảnh khắc")} aria-label={tr("Thêm khoảnh khắc")} className="smo-add">
                 <ImagePlus className="h-4 w-4" />
               </Link>
             )}
@@ -493,7 +494,7 @@ export const Moments = () => {
       {items.length ? (
         <Wall key={`${items.length}-${items[0].id}`} items={items} />
       ) : (
-        <p className="mt-8 px-4 text-center text-sm text-muted-foreground">Chưa có khoảnh khắc nào. Khách chưa thấy mục này cho đến khi bạn đăng ảnh đầu tiên.</p>
+        <p className="mt-8 px-4 text-center text-sm text-muted-foreground">{tr("Chưa có khoảnh khắc nào. Khách chưa thấy mục này cho đến khi bạn đăng ảnh đầu tiên.")}</p>
       )}
     </section>
   );

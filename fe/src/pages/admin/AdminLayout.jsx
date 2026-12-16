@@ -24,6 +24,7 @@ import {
   Search,
   ChevronDown,
   BookOpen,
+  Landmark,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { Spinner, ToastProvider } from "@/component/admin/ui";
@@ -65,6 +66,7 @@ const GROUPS = [
       { to: "/admin/media", label: "Hình ảnh", icon: Images, permission: "media:manage" },
       { to: "/admin/moments", label: "Khoảnh khắc", icon: Camera, permission: "media:manage" },
       { to: "/admin/dishes", label: "Món ăn", icon: UtensilsCrossed, permission: "content:manage" },
+      { to: "/admin/about", label: "Về chúng tôi", icon: Landmark, permission: "content:manage" },
       { to: "/admin/content", label: "Nội dung chữ", icon: FileText, permission: "content:manage" },
     ],
   },

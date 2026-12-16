@@ -1,3 +1,4 @@
+import { tr } from "@/lib/i18n";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowUpRight, BookOpenText, ExternalLink, Loader2, Wine, X } from "lucide-react";
@@ -50,7 +51,7 @@ const MenuViewer = ({ menuKey, onSwitch, onClose }) => {
   }, [onClose]);
 
   return createPortal(
-    <div className="admin-soft smv" role="dialog" aria-modal="true" aria-label={menu.name} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+    <div className="admin-soft smv" role="dialog" aria-modal="true" aria-label={tr(menu.name)} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div className="smv-panel soft-raised">
         <div className="smv-bar">
           <div className="smv-tabs soft-well" role="tablist">
@@ -67,10 +68,10 @@ const MenuViewer = ({ menuKey, onSwitch, onClose }) => {
               </button>
             ))}
           </div>
-          <a href={viewUrl(menu.fileId)} target="_blank" rel="noopener noreferrer" className="smv-icon soft-raised-sm soft-btn" aria-label="Open in a new tab" title="Open in a new tab">
+          <a href={viewUrl(menu.fileId)} target="_blank" rel="noopener noreferrer" className="smv-icon soft-raised-sm soft-btn" aria-label={tr("Open in a new tab")} title={tr("Open in a new tab")}>
             <ExternalLink size={16} />
           </a>
-          <button type="button" className="smv-icon soft-raised-sm soft-btn" onClick={onClose} aria-label="Close menu">
+          <button type="button" className="smv-icon soft-raised-sm soft-btn" onClick={onClose} aria-label={tr("Close menu")}>
             <X size={18} />
           </button>
         </div>
@@ -78,13 +79,13 @@ const MenuViewer = ({ menuKey, onSwitch, onClose }) => {
           {!loaded[menuKey] && (
             <div className="smv-loading">
               <Loader2 className="h-7 w-7 animate-spin" />
-              <span>Opening {menu.name}…</span>
+              <span>{tr("Opening")} {tr(menu.name)}…</span>
             </div>
           )}
           <iframe
             key={menuKey}
             src={previewUrl(menu.fileId)}
-            title={menu.name}
+            title={tr(menu.name)}
             onLoad={() => setLoaded((l) => ({ ...l, [menuKey]: true }))}
             allow="autoplay"
           />
@@ -125,11 +126,11 @@ export const MenuDaily = () => {
                   <Icon size={16} />
                 </span>
                 <span className="smenu-text">
-                  <b>{m.name}</b>
-                  <small>{m.hint}</small>
+                  <b>{tr(m.name)}</b>
+                  <small>{tr(m.hint)}</small>
                 </span>
                 <span className="smenu-open">
-                  View <ArrowUpRight size={14} />
+                  {tr("View")} <ArrowUpRight size={14} />
                 </span>
               </span>
             </button>

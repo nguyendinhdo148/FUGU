@@ -25,6 +25,18 @@ export const timingOf = (post, today = nowInVietnam().date) => {
   return "ongoing";
 };
 
+// The post in the other language; the main fields stay the original.
+const translation = new mongoose.Schema(
+  {
+    title: { type: String, trim: true, maxlength: 160 },
+    excerpt: { type: String, trim: true, maxlength: 400 },
+    offer: { type: String, trim: true, maxlength: 140 },
+    tags: { type: [String], default: undefined },
+    content: { type: String }, // sanitized HTML
+  },
+  { _id: false }
+);
+
 const postSchema = new mongoose.Schema(
   {
     title: { type: String, required: true, trim: true, maxlength: 160 },
@@ -41,6 +53,7 @@ const postSchema = new mongoose.Schema(
     offer: { type: String, trim: true, maxlength: 140, default: "" }, // short headline of a promotion, e.g. "Giảm 15% cocktail"
     category: { type: String, enum: POST_CATEGORIES, default: "Tin tức" },
     tags: { type: [String], default: [] },
+    i18n: { en: { type: translation }, vi: { type: translation } },
     status: { type: String, enum: POST_STATUSES, default: "draft", index: true },
     reviewNote: { type: String, trim: true, maxlength: 1000, default: "" },
     author: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true, index: true },

@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { CONTENT_KEYS } from "@/lib/contentKeys";
+import { getLang } from "@/lib/i18n";
+import { ABOUT_DEFAULTS } from "@/lib/aboutDefaults";
 
 // Small in-memory cache so several components asking for the same section share one request.
 const cache = new Map();
@@ -57,6 +59,22 @@ export const useContent = () => {
   return (key, fallback = "") => (content[key]?.trim() ? content[key] : fallback);
 };
 
+/** About us page: null while loading, then the saved page or the defaults. */
+export const useAbout = () => {
+  const [page, setPage] = useState(null);
+  useEffect(() => {
+    let cancelled = false;
+    load("about", "/about")
+      .then((data) => !cancelled && setPage(data.page || ABOUT_DEFAULTS))
+      .catch(() => !cancelled && setPage(ABOUT_DEFAULTS));
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  return page;
+};
+export const invalidateAbout = () => cache.delete("about");
+
 /** Contact details edited in Admin → Nội dung chữ (address, hotline, opening hours), with their defaults. */
 export const useContact = () => {
   const c = useText();
@@ -75,8 +93,14 @@ export const useContact = () => {
   };
 };
 
-/** Getter for an admin-editable text block, falling back to its default in CONTENT_KEYS. */
+/**
+ * Getter for an admin-editable text block, falling back to its default in CONTENT_KEYS.
+ * The Vietnamese text is its own block, "<key>.vi".
+ */
 export const useText = () => {
   const t = useContent();
-  return (key) => t(key, CONTENT_KEYS.find((block) => block.key === key)?.fallback ?? "");
+  return (key) => {
+    const block = CONTENT_KEYS.find((b) => b.key === key);
+    return getLang() === "vi" && block?.vi ? t(`${key}.vi`, block.vi) : t(key, block?.fallback ?? "");
+  };
 };

@@ -1,3 +1,4 @@
+import { tr } from "@/lib/i18n";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { CheckCircle2, Eye, EyeOff, KeyRound, Loader2, ShieldAlert } from "lucide-react";
@@ -45,7 +46,7 @@ const PasswordInput = ({ value, onChange, placeholder, autoFocus }) => {
       <button
         type="button"
         onClick={() => setShow((v) => !v)}
-        aria-label={show ? "Hide password" : "Show password"}
+        aria-label={show ? tr("Hide password") : tr("Show password")}
         className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
       >
         {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -66,7 +67,7 @@ export default function ResetPassword() {
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(null);
 
-  useSeo({ title: "Reset password", noindex: true });
+  useSeo({ title: tr("Reset password"), noindex: true });
 
   useEffect(() => {
     if (!token) {
@@ -81,8 +82,8 @@ export default function ResetPassword() {
   const submit = async (e) => {
     e.preventDefault();
     setError("");
-    if (form.password.length < 8) return setError("Password must be at least 8 characters.");
-    if (form.password !== form.confirm) return setError("Passwords do not match.");
+    if (form.password.length < 8) return setError(tr("Password must be at least 8 characters."));
+    if (form.password !== form.confirm) return setError(tr("Passwords do not match."));
     setBusy(true);
     try {
       const { user } = await api("/auth/reset-password", { method: "POST", body: { token, password: form.password } });
@@ -104,9 +105,9 @@ export default function ResetPassword() {
     );
   } else if (done) {
     content = (
-      <PasswordCard icon={CheckCircle2} eyebrow="All done" title="Password changed" subtitle="You are now logged in with your new password.">
+      <PasswordCard icon={CheckCircle2} eyebrow={tr("All done")} title={tr("Password changed")} subtitle={tr("You are now logged in with your new password.")}>
         <button type="button" onClick={() => navigate(homeFor(done), { replace: true })} className="btn-lux w-full">
-          Continue
+          {tr("Continue")}
         </button>
       </PasswordCard>
     );
@@ -114,12 +115,12 @@ export default function ResetPassword() {
     content = (
       <PasswordCard
         icon={ShieldAlert}
-        eyebrow="Invalid link"
-        title="This link has expired"
-        subtitle="A reset link works once and is valid for 30 minutes. Please request a new one."
+        eyebrow={tr("Invalid link")}
+        title={tr("This link has expired")}
+        subtitle={tr("A reset link works once and is valid for 30 minutes. Please request a new one.")}
       >
         <Link to="/forgot-password" className="btn-lux w-full">
-          Send a new link
+          {tr("Send a new link")}
         </Link>
       </PasswordCard>
     );
@@ -127,32 +128,32 @@ export default function ResetPassword() {
     content = (
       <PasswordCard
         icon={KeyRound}
-        eyebrow="Account recovery"
-        title="New password"
-        subtitle={check.email ? `For ${check.email}` : undefined}
+        eyebrow={tr("Account recovery")}
+        title={tr("New password")}
+        subtitle={check.email ? tr("For {email}", { email: check.email }) : undefined}
       >
         <form onSubmit={submit} className="space-y-4">
           <ErrorText>{error}</ErrorText>
           <label className="block">
-            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">New password</span>
+            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">{tr("New password")}</span>
             <PasswordInput
               autoFocus
               value={form.password}
               onChange={(e) => setForm({ ...form, password: e.target.value })}
-              placeholder="At least 8 characters"
+              placeholder={tr("At least 8 characters")}
             />
           </label>
           <label className="block">
-            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Confirm password</span>
-            <PasswordInput value={form.confirm} onChange={(e) => setForm({ ...form, confirm: e.target.value })} placeholder="Repeat password" />
+            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">{tr("Confirm password")}</span>
+            <PasswordInput value={form.confirm} onChange={(e) => setForm({ ...form, confirm: e.target.value })} placeholder={tr("Repeat password")} />
           </label>
           <button type="submit" disabled={busy} className="btn-lux w-full disabled:opacity-60">
-            {busy && <Loader2 className="h-4 w-4 animate-spin" />} Save new password
+            {busy && <Loader2 className="h-4 w-4 animate-spin" />} {tr("Save new password")}
           </button>
           <p className="text-center text-xs text-muted-foreground">
-            Other devices will be logged out.{" "}
+            {tr("Other devices will be logged out.")}{" "}
             <button type="button" onClick={() => openAuth("login")} className="font-semibold text-primary hover:underline">
-              Log in
+              {tr("Log in")}
             </button>
           </p>
         </form>

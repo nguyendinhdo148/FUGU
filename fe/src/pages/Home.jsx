@@ -17,7 +17,7 @@ export const Home = () => {
   const { isFullscreen, toggleFullscreen } = useFullscreen();
   useReveal();
 
-  useSeo({ path: "/", type: "restaurant" });
+  useSeo({ path: "/", type: "restaurant", bilingual: true });
 
   useEffect(() => {
     if (window.location.hash) {
@@ -40,7 +40,7 @@ export const Home = () => {
         className="relative z-10 flex flex-col w-full pt-[5.25rem] md:pt-28 gap-4 md:gap-8"
         itemScope
         itemType="https://schema.org/WebPage"
-        aria-label="Maxim Saigon - Restaurant & Lounge tại Sài Gòn"
+        aria-label="Maxim Saigon - Restaurant & Lounge"
       >
         {/* SEO: Hidden semantic info cho main content */}
         <meta itemProp="name" content="Maxim Saigon - Restaurant & Lounge" />

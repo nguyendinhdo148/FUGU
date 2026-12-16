@@ -1,4 +1,5 @@
 import { tableData } from "@/component/tabletab/tableData";
+import { tr } from "@/lib/i18n";
 
 export const VIP_LOUNGE_TABLE = {
   id: "VIP_LOUNGE",
@@ -13,7 +14,7 @@ export const BOOKABLE_TABLES = [...tableData.filter((t) => t.type !== "restroom"
 
 const byId = Object.fromEntries(BOOKABLE_TABLES.map((t) => [t.id, t]));
 
-export const tableName = (id) => byId[id]?.name ?? id;
+export const tableName = (id) => tr(byId[id]?.name ?? id);
 
 export const TABLE_TYPE_LABEL = {
   "private-room": "Private room",

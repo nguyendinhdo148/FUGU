@@ -1,3 +1,4 @@
+import { tr } from "@/lib/i18n";
 import { MenuDaily } from "./menutab/MenuDaily";
 import { SectionHeading } from "./SectionHeading";
 import { DishExplorer } from "./DishExplorer";
@@ -13,7 +14,7 @@ export const Menu = () => {
       className="py-14 md:py-20 scroll-mt-24"
       itemScope
       itemType="https://schema.org/Menu"
-      aria-label="Maxim Saigon Menu - Thực đơn nhà hàng Á Âu"
+      aria-label={tr("Maxim Saigon Menu")}
     >
       <meta itemProp="name" content="Maxim Saigon Menu" />
       <meta

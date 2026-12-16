@@ -1,3 +1,4 @@
+import { tr, useLang } from "@/lib/i18n";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Loader2, Moon, Sun, X } from "lucide-react";
@@ -17,19 +18,19 @@ const TITLES = {
 };
 
 const friendly = (error, mode) => {
-  if (!error.status) return "Cannot reach the server. Please try again in a few minutes.";
-  if (error.status === 401) return "Incorrect email or password.";
-  if (error.status === 403) return "This account is locked. Please contact the restaurant.";
-  if (error.status === 409) return "This email already has an account. Please log in.";
-  if (error.status === 429) return "Too many attempts. Please wait a few minutes and try again.";
+  if (!error.status) return tr("Cannot reach the server. Please try again in a few minutes.");
+  if (error.status === 401) return tr("Incorrect email or password.");
+  if (error.status === 403) return tr("This account is locked. Please contact the restaurant.");
+  if (error.status === 409) return tr("This email already has an account. Please log in.");
+  if (error.status === 429) return tr("Too many attempts. Please wait a few minutes and try again.");
   if (error.status === 400 && mode === "register") {
-    const m = error.message || "";
-    if (/password/i.test(m)) return "Password must be at least 8 characters.";
-    if (/phone/i.test(m)) return "Please enter a valid phone number.";
-    if (/email/i.test(m)) return "Please enter a valid email.";
-    if (/name/i.test(m)) return "Please enter your full name.";
+    const m = error.raw || "";
+    if (/password/i.test(m)) return tr("Password must be at least 8 characters.");
+    if (/phone/i.test(m)) return tr("Please enter a valid phone number.");
+    if (/email/i.test(m)) return tr("Please enter a valid email.");
+    if (/name/i.test(m)) return tr("Please enter your full name.");
   }
-  return "Something went wrong. Please try again.";
+  return tr("Something went wrong. Please try again.");
 };
 
 const useDarkToggle = () => {
@@ -165,6 +166,7 @@ export const AuthModal = ({ mode: initialMode = "login", onClose, onSuccess }) =
       cancelled = true;
     };
   }, []);
+  const lang = useLang();
   const finishRef = useRef(finish);
   useLayoutEffect(() => {
     finishRef.current = finish;
@@ -196,7 +198,7 @@ export const AuthModal = ({ mode: initialMode = "login", onClose, onSuccess }) =
         size: "large",
         shape: "pill",
         text: "continue_with",
-        locale: "en",
+        locale: lang,
         width: Math.min(360, Math.max(220, Math.round(target.getBoundingClientRect().width || 300))),
       });
     };
@@ -213,7 +215,7 @@ export const AuthModal = ({ mode: initialMode = "login", onClose, onSuccess }) =
     }
     script.addEventListener("load", render);
     return () => script.removeEventListener("load", render);
-  }, [googleId, mode, dark]);
+  }, [googleId, mode, dark, lang]);
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
   const switchTo = (next) => {
@@ -237,15 +239,15 @@ export const AuthModal = ({ mode: initialMode = "login", onClose, onSuccess }) =
           <header className="soft-auth-head">
             <div>
               <h1 id="soft-auth-title" key={mode} className="sx-title-text">
-                {title}
+                {tr(title)}
               </h1>
-              <p>{sub}</p>
+              <p>{tr(sub)}</p>
             </div>
             <div className="flex gap-2">
-              <button type="button" className="soft-auth-round soft-btn" onClick={toggleDark} aria-label={dark ? "Light mode" : "Dark mode"} title={dark ? "Light mode" : "Dark mode"}>
+              <button type="button" className="soft-auth-round soft-btn" onClick={toggleDark} aria-label={dark ? tr("Light mode") : tr("Dark mode")} title={dark ? tr("Light mode") : tr("Dark mode")}>
                 {dark ? <Moon key="m" className="soft-auth-theme" /> : <Sun key="s" className="soft-auth-theme" />}
               </button>
-              <button type="button" className="soft-auth-round soft-btn" onClick={onClose} aria-label="Close" disabled={busy}>
+              <button type="button" className="soft-auth-round soft-btn" onClick={onClose} aria-label={tr("Close")} disabled={busy}>
                 <X className="h-4 w-4" />
               </button>
             </div>
@@ -254,7 +256,7 @@ export const AuthModal = ({ mode: initialMode = "login", onClose, onSuccess }) =
           <form className="soft-auth-form" onSubmit={submit} noValidate>
             {mode === "register" && (
               <div className="soft-auth-field">
-                <label htmlFor="sa-name">Full name</label>
+                <label htmlFor="sa-name">{tr("Full name")}</label>
                 <input ref={firstRef} id="sa-name" autoComplete="name" maxLength={80} value={form.name} onChange={set("name")} required />
               </div>
             )}
@@ -277,27 +279,27 @@ export const AuthModal = ({ mode: initialMode = "login", onClose, onSuccess }) =
             </div>
             {mode === "register" && (
               <div className="soft-auth-field">
-                <label htmlFor="sa-phone">Phone number</label>
+                <label htmlFor="sa-phone">{tr("Phone number")}</label>
                 <input id="sa-phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="09xx xxx xxx" maxLength={20} value={form.phone} onChange={set("phone")} required />
               </div>
             )}
             {mode !== "recover" && (
               <div className="soft-auth-field">
-                <label htmlFor="sa-password">Password</label>
+                <label htmlFor="sa-password">{tr("Password")}</label>
                 <div className="soft-auth-password">
                   <input
                     id="sa-password"
                     type={showPassword ? "text" : "password"}
                     autoComplete={mode === "register" ? "new-password" : "current-password"}
-                    placeholder={mode === "register" ? "At least 8 characters" : undefined}
+                    placeholder={mode === "register" ? tr("At least 8 characters") : undefined}
                     maxLength={128}
                     value={form.password}
                     onChange={set("password")}
                     aria-invalid={Boolean(error) || undefined}
                     required
                   />
-                  <button type="button" onClick={() => setShowPassword((v) => !v)} aria-label={showPassword ? "Hide password" : "Show password"}>
-                    {showPassword ? "Hide" : "Show"}
+                  <button type="button" onClick={() => setShowPassword((v) => !v)} aria-label={showPassword ? tr("Hide password") : tr("Show password")}>
+                    {showPassword ? tr("Hide") : tr("Show")}
                   </button>
                 </div>
               </div>
@@ -317,12 +319,12 @@ export const AuthModal = ({ mode: initialMode = "login", onClose, onSuccess }) =
             <div className="soft-auth-actions">
               {mode === "login" && (
                 <button type="button" className="soft-auth-link" onClick={() => switchTo("recover")}>
-                  Forgot password?
+                  {tr("Forgot password?")}
                 </button>
               )}
               <button type="submit" className="soft-primary soft-btn soft-auth-submit" disabled={!ready || busy}>
                 {busy && <Loader2 className="h-4 w-4 animate-spin" />}
-                {mode === "login" ? "Login" : mode === "register" ? "Sign up" : "Send reset link"}
+                {mode === "login" ? tr("Login") : mode === "register" ? tr("Sign up") : tr("Send reset link")}
               </button>
             </div>
           </form>
@@ -330,7 +332,7 @@ export const AuthModal = ({ mode: initialMode = "login", onClose, onSuccess }) =
           {googleId && mode !== "recover" && (
             <div className="soft-auth-google">
               <span className="soft-auth-divider">
-                <span>or</span>
+                <span>{tr("or")}</span>
               </span>
               <div ref={googleRef} className="flex justify-center" />
             </div>
@@ -339,16 +341,16 @@ export const AuthModal = ({ mode: initialMode = "login", onClose, onSuccess }) =
           <p className="soft-auth-switch">
             {mode === "login" ? (
               <>
-                No account yet?{" "}
+                {tr("No account yet?")}{" "}
                 <button type="button" onClick={() => switchTo("register")}>
-                  Sign up
+                  {tr("Sign up")}
                 </button>
               </>
             ) : (
               <>
-                {mode === "register" ? "Already have an account?" : "Remembered your password?"}{" "}
+                {mode === "register" ? tr("Already have an account?") : tr("Remembered your password?")}{" "}
                 <button type="button" onClick={() => switchTo("login")}>
-                  Login
+                  {tr("Login")}
                 </button>
               </>
             )}

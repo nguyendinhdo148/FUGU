@@ -5,6 +5,8 @@ import { api } from "@/lib/api";
 import { POST_CATEGORIES, POST_STATUS, POST_TYPES, TIMING, TYPE_CATEGORY, formatPeriod, uploadPostMedia } from "@/lib/blog";
 import { cn } from "@/lib/utils";
 import { RichEditor } from "@/component/blog/RichEditor";
+import { Translation } from "@/component/admin/Translation";
+import { cleanTranslation, targetLang } from "@/lib/translation";
 import { Badge, Button, Card, ErrorText, Field, Input, Modal, Select, Spinner, Textarea, useToast } from "@/component/admin/ui";
 
 const TONES = [
@@ -30,7 +32,14 @@ const EMPTY = {
   startDate: "",
   endDate: "",
   offer: "",
+  i18n: {},
 };
+const TRANSLATED_FIELDS = [
+  { key: "title", label: "Tiêu đề", max: 160 },
+  { key: "excerpt", label: "Tóm tắt", type: "area", max: 400 },
+  { key: "tags", label: "Tag", type: "list" },
+];
+const OFFER_FIELD = { key: "offer", label: "Nội dung ưu đãi (ngắn)", max: 140 };
 
 /** Category follows the post type: dated posts have a fixed one, articles can't take those. */
 const pickCategory = (type, suggested, current) => {
@@ -90,11 +99,15 @@ export default function PostEditor() {
           startDate: p.startDate || "",
           endDate: p.endDate || "",
           offer: p.offer || "",
+          i18n: p.i18n || {},
         });
       })
       .catch((e) => setError(e.message))
       .finally(() => setLoading(false));
   }, [id, isNew]);
+
+  const target = targetLang(`${form.title} ${form.excerpt} ${form.content.replace(/<[^>]+>/g, " ").slice(0, 2000)}`);
+  const [translationKey, setTranslationKey] = useState(0); // remounts the translated editor after an AI run
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
@@ -132,6 +145,7 @@ export default function PostEditor() {
       }
       const body = {
         ...form,
+        i18n: cleanTranslation(target, form.i18n?.[target]),
         startDate: form.type === "article" ? null : form.startDate,
         endDate: form.type === "article" ? null : form.endDate,
         media: media.current,
@@ -433,6 +447,27 @@ export default function PostEditor() {
             onMedia={(m) => media.current.push(m)}
             onEditor={(ed) => (editorRef.current = ed)}
           />
+
+          <Translation
+            target={target}
+            value={form.i18n?.[target]}
+            onChange={(value) => setForm((f) => ({ ...f, i18n: { [target]: value } }))}
+            onTranslated={() => setTranslationKey((k) => k + 1)}
+            fields={form.type === "promotion" ? [...TRANSLATED_FIELDS, OFFER_FIELD] : TRANSLATED_FIELDS}
+            endpoint="/posts/ai"
+            request={(t) => ({ action: "translate", target: t, title: form.title, excerpt: form.excerpt, offer: form.type === "promotion" ? form.offer : "", tags: form.tags, html: form.content })}
+            ready={form.title.trim().length >= 3}
+          >
+            <div>
+              <span className="ui-label mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Nội dung</span>
+              <RichEditor
+                key={`${post?.id || "new"}-${target}-${translationKey}`}
+                value={form.i18n?.[target]?.content || ""}
+                onChange={(html) => setForm((f) => ({ ...f, i18n: { [target]: { ...f.i18n?.[target], content: html } } }))}
+                onMedia={(m) => media.current.push(m)}
+              />
+            </div>
+          </Translation>
         </div>
 
         <aside className="space-y-5">

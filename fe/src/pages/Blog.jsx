@@ -1,3 +1,4 @@
+import { pick, tr } from "@/lib/i18n";
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { ArrowUpRight, BookOpen, CalendarDays, CornerDownLeft, Loader2, Play, Search, Tag } from "lucide-react";
@@ -12,7 +13,7 @@ import { absoluteUrl, breadcrumbLd, useSeo } from "@/lib/seo";
 const Timing = ({ timing, start, end }) =>
   timing ? (
     <span className={cn("sbl-timing", TIMING[timing].className)}>
-      <CalendarDays className="h-3 w-3" /> {TIMING[timing].en} · {formatPeriod(start, end)}
+      <CalendarDays className="h-3 w-3" /> {tr(TIMING[timing].en)} · {formatPeriod(start, end)}
     </span>
   ) : null;
 
@@ -46,7 +47,7 @@ const PostCard = ({ to, cover, category, title, excerpt, date, hasVideo, timing,
       <div className="sbl-foot">
         <span>{date}</span>
         <span className="sbl-more">
-          Read <ArrowUpRight className="h-3.5 w-3.5" />
+          {tr("Read")} <ArrowUpRight className="h-3.5 w-3.5" />
         </span>
       </div>
     </div>
@@ -96,7 +97,7 @@ const SearchBox = ({ inputRef, query, setQuery }) => {
           if (cancelled) return;
           const q = fold(term);
           // Title matches first, then posts that only match in the summary / tags.
-          const ranked = [...d.posts].sort((a, b) => (fold(b.title).includes(q) ? 1 : 0) - (fold(a.title).includes(q) ? 1 : 0));
+          const ranked = [...d.posts].sort((a, b) => (fold(pick(b, "title")).includes(q) ? 1 : 0) - (fold(pick(a, "title")).includes(q) ? 1 : 0));
           setItems(ranked.slice(0, 6));
           setActive(-1);
         })
@@ -123,10 +124,10 @@ const SearchBox = ({ inputRef, query, setQuery }) => {
       e.preventDefault();
       setActive((i) => Math.max(-1, i - 1));
     } else if (e.key === "Enter") {
-      const pick = items[active >= 0 ? active : 0]; // plain Enter opens the best match
-      if (pick) {
+      const chosen = items[active >= 0 ? active : 0]; // plain Enter opens the best match
+      if (chosen) {
         e.preventDefault();
-        go(pick);
+        go(chosen);
       }
     } else if (e.key === "Escape") {
       setOpen(false);
@@ -138,7 +139,7 @@ const SearchBox = ({ inputRef, query, setQuery }) => {
 
   return (
     <div className="sbl-searchwrap" onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setOpen(false)}>
-      <label className={cn("sbl-find", query && "has-value")} title="Search (Ctrl K)">
+      <label className={cn("sbl-find", query && "has-value")} title={tr("Search (Ctrl K)")}>
         <Search className="h-[17px] w-[17px] shrink-0" />
         <input
           ref={inputRef}
@@ -150,8 +151,8 @@ const SearchBox = ({ inputRef, query, setQuery }) => {
           }}
           onFocus={() => setOpen(true)}
           onKeyDown={onKeyDown}
-          placeholder="Search"
-          aria-label="Search articles"
+          placeholder={tr("Search")}
+          aria-label={tr("Search articles")}
           role="combobox"
           aria-expanded={Boolean(showPanel)}
           aria-controls="sbl-suggest"
@@ -165,7 +166,7 @@ const SearchBox = ({ inputRef, query, setQuery }) => {
         <div id="sbl-suggest" className="sbl-suggest" role="listbox">
           {items.length ? (
             <>
-              <p className="sbl-suggest-head">Suggestions</p>
+              <p className="sbl-suggest-head">{tr("Suggestions")}</p>
               {items.map((p, i) => (
                 <button
                   key={p.id}
@@ -180,11 +181,11 @@ const SearchBox = ({ inputRef, query, setQuery }) => {
                   <span className="sbl-option-thumb">{p.cover?.url && <img src={cardImage(p.cover.url, 160)} alt="" />}</span>
                   <span className="sbl-option-copy">
                     <b>
-                      <Highlight text={p.title} query={term} />
+                      <Highlight text={pick(p, "title")} query={term} />
                     </b>
                     <small>
                       {categoryLabel(p.category)}
-                      {p.timing ? ` · ${TIMING[p.timing].en}` : ""}
+                      {p.timing ? ` · ${tr(TIMING[p.timing].en)}` : ""}
                     </small>
                   </span>
                   {i === active && <CornerDownLeft className="sbl-option-enter h-3.5 w-3.5" />}
@@ -192,7 +193,7 @@ const SearchBox = ({ inputRef, query, setQuery }) => {
               ))}
             </>
           ) : (
-            !loading && <p className="sbl-suggest-empty">No articles match “{term}”</p>
+            !loading && <p className="sbl-suggest-empty">{tr("No articles match “")}{term}”</p>
           )}
         </div>
       )}
@@ -217,15 +218,16 @@ export default function Blog() {
   }, []);
 
   useSeo({
-    title: category ? `${categoryLabel(category)} – Maxim Journal` : "Maxim Journal – News, Events & Offers",
-    description: "Stories from Maxim Saigon: seasonal menus, live music nights, private events and current offers at our Asian-European restaurant on Đồng Khởi, District 1.",
+    bilingual: true,
+    title: category ? `${categoryLabel(category)} – Maxim Journal` : tr("Maxim Journal – News, Events & Offers"),
+    description: tr("Stories from Maxim Saigon: seasonal menus, live music nights, private events and current offers at our Asian-European restaurant on Đồng Khởi, District 1."),
     path: "/blog",
     type: "website",
     jsonLd: {
       "@context": "https://schema.org",
       "@graph": [
         { "@type": "Blog", name: "Maxim Journal", url: absoluteUrl("/blog"), publisher: { "@type": "Restaurant", name: "Maxim Saigon", url: absoluteUrl("/") } },
-        breadcrumbLd([{ name: "Home", path: "/" }, { name: "Maxim Journal", path: "/blog" }]),
+        breadcrumbLd([{ name: tr("Home"), path: "/" }, { name: "Maxim Journal", path: "/blog" }]),
       ],
     },
   });
@@ -268,11 +270,11 @@ export default function Blog() {
             <span className="sbk-avatar"><BookOpen size={24} /></span>
             <span>
               <small>Maxim Journal</small>
-              <h1>Stories from Maxim</h1>
+              <h1>{tr("Stories from Maxim")}</h1>
             </span>
           </div>
           <SearchBox inputRef={searchRef} query={query} setQuery={setQuery} />
-          <p className="sbk-sub">News, events, new dishes and behind-the-scenes from the restaurant – videos included.</p>
+          <p className="sbk-sub">{tr("News, events, new dishes and behind-the-scenes from the restaurant – videos included.")}</p>
         </header>
 
         <div className="sbl-cats" role="tablist">
@@ -288,7 +290,7 @@ export default function Blog() {
               }}
               className={cn("sbl-chip soft-btn", category === c ? "soft-primary" : "soft-raised-sm")}
             >
-              {c ? categoryLabel(c) : "All"}
+              {c ? categoryLabel(c) : tr("All")}
             </button>
           ))}
         </div>
@@ -296,9 +298,9 @@ export default function Blog() {
         {!filtering && current.length > 0 && (
           <section className="sbl-section">
             <div className="sbl-section-head">
-              <h2>Promotions &amp; Events</h2>
+              <h2>{tr("Promotions & Events")}</h2>
               <button type="button" onClick={() => { setCategory("Ưu đãi"); setSearch(""); }} className="sbl-link">
-                All promotions
+                {tr("All promotions")}
               </button>
             </div>
             <div className="sbl-rail">
@@ -308,13 +310,13 @@ export default function Blog() {
                   to={`/blog/${p.slug}`}
                   cover={p.cover?.url}
                   category={p.category}
-                  title={p.title}
-                  excerpt={p.offer ? "" : p.excerpt}
+                  title={pick(p, "title")}
+                  excerpt={p.offer ? "" : pick(p, "excerpt")}
                   hasVideo={p.hasVideo}
                   timing={p.timing}
                   start={p.startDate}
                   end={p.endDate}
-                  offer={p.offer}
+                  offer={pick(p, "offer")}
                 />
               ))}
             </div>
@@ -324,7 +326,7 @@ export default function Blog() {
         <section className="sbl-section">
           {!filtering && current.length > 0 && (
             <div className="sbl-section-head">
-              <h2>Latest stories</h2>
+              <h2>{tr("Latest stories")}</h2>
             </div>
           )}
           <div className="sbl-grid">
@@ -335,14 +337,14 @@ export default function Blog() {
                 to={`/blog/${p.slug}`}
                 cover={p.cover?.url}
                 category={p.category}
-                title={p.title}
-                excerpt={p.excerpt}
+                title={pick(p, "title")}
+                excerpt={pick(p, "excerpt")}
                 date={formatPostDate(p.publishedAt)}
                 hasVideo={p.hasVideo}
                 timing={p.timing}
                 start={p.startDate}
                 end={p.endDate}
-                offer={p.offer}
+                offer={pick(p, "offer")}
               />
             ))}
           </div>
@@ -355,13 +357,13 @@ export default function Blog() {
         )}
         {!state.loading && state.posts.length === 0 && (
           <div className="sbk-empty soft-raised mt-2">
-            <p className="sbk-empty-title">{filtering ? "No matching articles" : "No articles yet"}</p>
+            <p className="sbk-empty-title">{filtering ? tr("No matching articles") : tr("No articles yet")}</p>
           </div>
         )}
         {!state.loading && state.page < state.pages && (
           <div className="mt-5 flex justify-center">
             <button type="button" onClick={() => load(state.page + 1)} className="sbk-btn soft-raised-sm soft-btn !h-11 !px-6">
-              Load more
+              {tr("Load more")}
             </button>
           </div>
         )}

@@ -9,6 +9,7 @@ import { RequirePermission } from "./pages/admin/RequirePermission";
 import { Spinner } from "./component/admin/ui";
 import { ChatWidget } from "./component/ChatWidget";
 import { VerifyEmailToast } from "./component/VerifyEmailNotice";
+import { useLang } from "./lib/i18n";
 
 // Account, booking and admin pages are code-split so the landing page stays light.
 const AuthRedirect = lazy(() => import("./pages/auth/AuthRedirect"));
@@ -18,6 +19,7 @@ const VerifyEmail = lazy(() => import("./pages/auth/VerifyEmail"));
 const Booking = lazy(() => import("./pages/Booking"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
 const MyBookings = lazy(() => import("./pages/MyBookings"));
+const AboutUs = lazy(() => import("./pages/AboutUs"));
 const Settings = lazy(() => import("./pages/Settings"));
 
 const AdminLayout = lazy(() => import("./pages/admin/AdminLayout"));
@@ -27,6 +29,7 @@ const MediaManager = lazy(() => import("./pages/admin/MediaManager"));
 const TablesAdmin = lazy(() => import("./pages/admin/TablesAdmin"));
 const DishesAdmin = lazy(() => import("./pages/admin/DishesAdmin"));
 const ContentPage = lazy(() => import("./pages/admin/ContentPage"));
+const AboutAdmin = lazy(() => import("./pages/admin/AboutAdmin"));
 const UsersPage = lazy(() => import("./pages/admin/UsersPage"));
 const PermissionsPage = lazy(() => import("./pages/admin/PermissionsPage"));
 const AccountPage = lazy(() => import("./pages/admin/AccountPage"));
@@ -36,6 +39,7 @@ const PostEditor = lazy(() => import("./pages/admin/PostEditor"));
 const guard = (permission, element) => <RequirePermission permission={permission}>{element}</RequirePermission>;
 
 function App() {
+  useLang(); // switching language re-renders the whole tree
   return (
     <BrowserRouter>
       <AuthProvider>
@@ -43,7 +47,8 @@ function App() {
           <Routes>
             {/* Trang chính */}
             <Route path="/" element={<Home />} />
-            <Route path="/our-story" element={<Navigate to="/" replace />} />
+            <Route path="/about-us" element={<AboutUs />} />
+            <Route path="/our-story" element={<Navigate to="/about-us" replace />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
 
@@ -67,6 +72,7 @@ function App() {
               <Route path="tables" element={guard("media:manage", <TablesAdmin />)} />
               <Route path="dishes" element={guard("content:manage", <DishesAdmin />)} />
               <Route path="content" element={guard("content:manage", <ContentPage />)} />
+              <Route path="about" element={guard("content:manage", <AboutAdmin />)} />
               <Route path="posts" element={guard("blog:write", <PostsAdmin />)} />
               <Route path="posts/:id" element={guard("blog:write", <PostEditor />)} />
               <Route path="users" element={guard("users:manage", <UsersPage />)} />

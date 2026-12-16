@@ -17,9 +17,19 @@ import {
   useToast,
 } from "@/component/admin/ui";
 import { cn } from "@/lib/utils";
+import { Translation } from "@/component/admin/Translation";
+import { cleanTranslation, targetLang } from "@/lib/translation";
+
+const TRANSLATED_FIELDS = [
+  { key: "name", label: "Tên món", max: 120 },
+  { key: "category", label: "Nhóm / mô tả ngắn", max: 120 },
+  { key: "description", label: "Mô tả", type: "area", max: 1500 },
+  { key: "ingredients", label: "Nguyên liệu nổi bật", type: "list" },
+  { key: "time", label: "Thời gian chuẩn bị", max: 40 },
+];
 
 const formatPrice = (n) => new Intl.NumberFormat("vi-VN").format(n);
-const empty = { name: "", category: "", price: "", time: "", description: "", ingredients: [], active: true };
+const empty = { name: "", category: "", price: "", time: "", description: "", ingredients: [], active: true, i18n: {} };
 
 /* ---------- Ingredient chips input ---------- */
 
@@ -176,6 +186,7 @@ const DishModal = ({ open, dish, onClose, onSaved }) => {
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
   const image = preview || dish?.image;
+  const target = targetLang(`${form.name} ${form.category} ${form.description}`);
 
   const save = async () => {
     if (!form.name.trim()) return setError("Nhập tên món");
@@ -189,6 +200,7 @@ const DishModal = ({ open, dish, onClose, onSaved }) => {
       body.append("price", String(Math.round(Number(form.price))));
       body.append("ingredients", JSON.stringify(form.ingredients));
       body.append("active", String(form.active));
+      body.append("i18n", JSON.stringify(cleanTranslation(target, form.i18n?.[target])));
       if (file) body.append("image", file);
       const data = dish
         ? await api(`/dishes/${dish.id}`, { method: "PATCH", body })
@@ -274,6 +286,15 @@ const DishModal = ({ open, dish, onClose, onSaved }) => {
           placeholder="Wagyu, Truffle, Garlic butter…"
         />
       </Field>
+      <Translation
+        target={target}
+        value={form.i18n?.[target]}
+        onChange={(value) => setForm((f) => ({ ...f, i18n: { [target]: value } }))}
+        fields={TRANSLATED_FIELDS}
+        endpoint="/dishes/ai/translate"
+        request={(t) => ({ target: t, ...Object.fromEntries(TRANSLATED_FIELDS.map(({ key }) => [key, form[key]])) })}
+        ready={form.name.trim().length >= 2}
+      />
       <Toggle
         checked={form.active}
         onChange={(active) => setForm((f) => ({ ...f, active }))}

@@ -1,3 +1,4 @@
+import { pick, tr } from "@/lib/i18n";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronLeft, ChevronRight, Tag } from "lucide-react";
@@ -6,8 +7,8 @@ import { cardImage, categoryLabel, formatPeriod } from "@/lib/blog";
 import { useText } from "./hooks/useSiteData";
 import { Rich } from "./Rich";
 
-/** English label for the slide chip. */
-const chipLabel = (p) => (p.type === "event" ? "Event" : p.type === "promotion" ? "Promotion" : categoryLabel(p.category));
+/** Label of the slide chip. */
+const chipLabel = (p) => (p.type === "event" ? tr("Event") : p.type === "promotion" ? tr("Promotion") : categoryLabel(p.category));
 
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -56,7 +57,7 @@ export const PromoSlider = () => {
       </header>
     <div
       aria-roledescription="carousel"
-      aria-label="Promotions and events at Maxim Saigon"
+      aria-label={tr("Promotions and events at Maxim Saigon")}
       className="promo-slider group"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -83,23 +84,23 @@ export const PromoSlider = () => {
             >
               {/* The cover is often a poster with its own text, so it is shown whole, never under our text. */}
               <span className="promo-media">
-                <img src={cardImage(p.cover.url, 1200)} alt={p.title} loading={i ? "lazy" : "eager"} className="promo-media-img" />
+                <img src={cardImage(p.cover.url, 1200)} alt={pick(p, "title")} loading={i ? "lazy" : "eager"} className="promo-media-img" />
               </span>
               <span className="promo-info">
                 <span className="promo-chips">
                   <span className="promo-chip">{chipLabel(p)}</span>
                   {p.startDate && <span className="promo-date">{formatPeriod(p.startDate, p.endDate)}</span>}
                 </span>
-                <span className="promo-title font-serif">{p.title}</span>
+                <span className="promo-title font-serif">{pick(p, "title")}</span>
                 {p.offer ? (
                   <span className="promo-text">
-                    <Tag className="h-4 w-4 shrink-0 text-primary" /> {p.offer}
+                    <Tag className="h-4 w-4 shrink-0 text-primary" /> {pick(p, "offer")}
                   </span>
                 ) : (
-                  p.excerpt && <span className="promo-text">{p.excerpt}</span>
+                  p.excerpt && <span className="promo-text">{pick(p, "excerpt")}</span>
                 )}
                 <span className="promo-more">
-                  View details <ArrowRight className="h-4 w-4" />
+                  {tr("View details")} <ArrowRight className="h-4 w-4" />
                 </span>
               </span>
             </Link>
@@ -112,7 +113,7 @@ export const PromoSlider = () => {
           <button
             type="button"
             onClick={() => go(-1)}
-            aria-label="Previous offer"
+            aria-label={tr("Previous offer")}
             className="promo-nav is-prev"
           >
             <ChevronLeft className="h-4 w-4" />
@@ -120,7 +121,7 @@ export const PromoSlider = () => {
           <button
             type="button"
             onClick={() => go(1)}
-            aria-label="Next offer"
+            aria-label={tr("Next offer")}
             className="promo-nav is-next"
           >
             <ChevronRight className="h-4 w-4" />
@@ -131,7 +132,7 @@ export const PromoSlider = () => {
                 key={p.slug}
                 type="button"
                 onClick={() => setIndex(i)}
-                aria-label={`Offer ${i + 1}: ${p.title}`}
+                aria-label={`${i + 1}: ${pick(p, "title")}`}
                 aria-current={i === index}
                 className={i === index ? "is-active" : ""}
               />

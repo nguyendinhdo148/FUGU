@@ -156,6 +156,13 @@ Vào http://localhost:5173/register để tạo tài khoản admin đầu tiên.
 4. MongoDB Atlas → Network Access: cho phép IP của Render (hoặc `0.0.0.0/0`).
 5. Sau khi deploy, đăng ký tài khoản đầu tiên ngay để nhận quyền admin.
 
+### Cả hai trên Render (bản thử, nhánh `dev`)
+
+1. Render → **New → Blueprint** → chọn repo này, nhánh `dev`. `render.yaml` tạo sẵn `maximsaigon-dev-api` và `maximsaigon-dev-web`.
+2. Nhập các biến Render hỏi (lấy từ `be/.env`). `JWT_SECRET` được tạo tự động.
+3. MongoDB Atlas → Network Access: cho phép Render kết nối. Google Cloud → OAuth client: thêm domain của trang web vào **Authorized JavaScript origins**.
+4. Kiểm tra backend có đúng địa chỉ `https://maximsaigon-dev-api.onrender.com`. Nếu Render đặt tên khác thì sửa trong `render.yaml`.
+
 ### Frontend → Vercel
 
 1. Project Settings → **Root Directory: để trống (gốc repo)**. `vercel.json` ở gốc đã có sẵn lệnh cài và build cho `fe/`.

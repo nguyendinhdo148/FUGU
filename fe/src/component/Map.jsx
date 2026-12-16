@@ -1,3 +1,4 @@
+import { tr } from "@/lib/i18n";
 import { SectionHeading } from "./SectionHeading";
 import { useContact, useText } from "./hooks/useSiteData";
 import { Rich } from "./Rich";
@@ -17,7 +18,7 @@ export const Map = () => {
       className="w-full py-14 md:py-20 relative z-10 scroll-mt-24"
       itemScope
       itemType="https://schema.org/Place"
-      aria-label="Maxim Saigon Location Map"
+      aria-label={tr("Maxim Saigon Location Map")}
     >
       {/* SEO */}
       <meta itemProp="name" content="Maxim Saigon" />
@@ -38,7 +39,7 @@ export const Map = () => {
           <div className="lux-card p-2 md:p-3">
             <div className="overflow-hidden rounded-xl md:rounded-[14px]">
               <iframe
-                title="Maxim Saigon - Google Maps"
+                title={tr("Maxim Saigon - Google Maps")}
                 src={mapUrl}
                 className="w-full h-[360px] md:h-[500px] border-0 block grayscale-[25%] contrast-[1.05]"
                 allowFullScreen
