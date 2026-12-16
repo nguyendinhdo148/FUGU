@@ -7,6 +7,7 @@ import { Menu } from "@/component/Menu";
 import { Table } from "@/component/DefaultTables";
 import { Map } from "@/component/Map";
 import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import { Footer } from "@/component/Footter";
 import { useFullscreen } from "@/component/hooks/useFullscreen";
 import { Moments } from "@/component/Moments";
@@ -16,17 +17,30 @@ import { useSeo } from "@/lib/seo";
 export const Home = () => {
   const { isFullscreen, toggleFullscreen } = useFullscreen();
   useReveal();
+  const location = useLocation();
 
   useSeo({ path: "/", type: "restaurant", bilingual: true });
 
   useEffect(() => {
-    if (window.location.hash) {
-      const element = document.getElementById(window.location.hash.substring(1));
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth" });
-      }
-    }
-  }, []);
+    // "#menu" in the address, or a section chosen in the navbar of another page
+    const id = location.state?.scrollTo || location.hash.slice(1);
+    const section = id && document.getElementById(id);
+    if (!section) return undefined;
+    const go = () => section.scrollIntoView({ behavior: "smooth" });
+    go();
+    // Dishes, offers and photos arrive a moment later and push the section down: follow it, until the visitor scrolls.
+    const follow = new ResizeObserver(go);
+    follow.observe(document.body);
+    const stop = () => follow.disconnect();
+    const timer = setTimeout(stop, 4000);
+    const events = ["wheel", "touchstart", "keydown", "pointerdown"];
+    events.forEach((name) => window.addEventListener(name, stop, { passive: true, once: true }));
+    return () => {
+      stop();
+      clearTimeout(timer);
+      events.forEach((name) => window.removeEventListener(name, stop));
+    };
+  }, [location]);
 
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
@@ -46,7 +60,7 @@ export const Home = () => {
         <meta itemProp="name" content="Maxim Saigon - Restaurant & Lounge" />
         <meta
           itemProp="description"
-          content="Maxim Saigon - Nhà hàng Á Âu & Bar cao cấp tại Quận 1, Sài Gòn. Thực đơn Á Âu fusion, live music mỗi đêm, hơn 100 loại rượu vang & cocktail. Đặt bàn: 085 587 3979"
+          content="Maxim Saigon - Asian-European restaurant & lounge in District 1, Saigon, with live music, wines, cocktails and private VIP rooms."
         />
         <meta itemProp="inLanguage" content="en" />
 

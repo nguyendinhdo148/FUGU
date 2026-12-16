@@ -12,7 +12,7 @@ export const DEFAULT_IMAGE = "https://res.cloudinary.com/az6nexra/image/upload/m
 
 export const DEFAULT_SEO = {
   title: "Maxim Saigon | Restaurant & Lounge in Ho Chi Minh City",
-  description: "Premium Asian-European restaurant & bar at 13-15-17 Đồng Khởi, District 1, Ho Chi Minh City – refined cuisine, live music, cocktails and private VIP rooms.",
+  description: "Asian-European restaurant & lounge at 13-15-17 Đồng Khởi, District 1, Ho Chi Minh City: refined cuisine, live music, cocktails and VIP rooms.",
   path: "/",
   image: DEFAULT_IMAGE,
   type: "restaurant",
@@ -81,7 +81,7 @@ const clip = (text, max) => {
 const apply = ({ title, description, path, image, type, noindex, jsonLd, imageAlt, bilingual, lang }) => {
   const base = absoluteUrl(path);
   const url = bilingual && lang === "vi" ? `${base}?lang=vi` : base;
-  const desc = clip(description, 160);
+  const desc = clip(description, 155);
   document.title = title;
   setMeta("description", desc);
   setMeta("robots", noindex ? ROBOTS_NOINDEX : ROBOTS_INDEX);

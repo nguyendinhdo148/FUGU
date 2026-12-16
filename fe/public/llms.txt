@@ -1,0 +1,22 @@
+# Maxim Saigon
+
+> Asian-European restaurant & lounge at 13-15-17 Đồng Khởi, Saigon Ward (District 1), Ho Chi Minh City, Vietnam, with live music, wines, cocktails and private VIP rooms. The website is in English and Vietnamese (add `?lang=vi` to a page address for Vietnamese).
+
+- Phone and WhatsApp: +84 85 587 3979
+- Opening hours: Monday to Friday 11:00–24:00, Saturday and Sunday 15:30–24:00
+- Reservations: online at https://www.maximsaigon.vn/booking (free account needed) or by phone
+- Private rooms: VIP 1 (6–10 guests), VIP 2 (18–20 guests), VIP 3.1 to 3.3 (4–6 guests each), VIP Lounge on the second floor (20–30 guests)
+
+## Pages
+
+- [Home](https://www.maximsaigon.vn/): the restaurant, table map, photos and location
+- [Menu](https://www.maximsaigon.vn/menu): signature dishes with prices, food menu and drink menu
+- [Private events](https://www.maximsaigon.vn/private-events): private rooms and VIP lounge
+- [About us](https://www.maximsaigon.vn/about-us): from SEI Dining Lounge and FUGU Dining Lounge to Maxim Saigon
+- [Journal](https://www.maximsaigon.vn/blog): news, events and current offers
+
+## Optional
+
+- [Sitemap](https://www.maximsaigon.vn/sitemap.xml): every page and article
+- [Instagram](https://www.instagram.com/maximsaigon/)
+- [Facebook](https://www.facebook.com/profile.php?id=61596058165185)

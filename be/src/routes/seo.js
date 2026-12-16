@@ -48,6 +48,8 @@ router.get(
       const latest = posts.reduce((max, p) => Math.max(max, new Date(p.updatedAt || p.publishedAt || 0).getTime()), 0);
       const urls = [
         { loc: `${site}/`, changefreq: "weekly", priority: "1.0", image: DEFAULT_IMAGE, title: "Maxim Saigon", bilingual: true },
+        { loc: `${site}/menu`, changefreq: "weekly", priority: "0.9", bilingual: true },
+        { loc: `${site}/private-events`, changefreq: "monthly", priority: "0.8", bilingual: true },
         { loc: `${site}/about-us`, changefreq: "monthly", priority: "0.7", bilingual: true },
         { loc: `${site}/blog`, changefreq: "daily", priority: "0.8", lastmod: latest ? new Date(latest).toISOString() : undefined, bilingual: true },
         ...posts.map((p) => ({

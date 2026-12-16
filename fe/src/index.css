@@ -302,6 +302,8 @@
   to { opacity: 1; transform: none; filter: blur(0); }
 }
 
+.had-shell .hero-copy .animate-rise { animation: none; }
+
 @keyframes kenburns {
   from { transform: scale(1.12); }
   to { transform: scale(1); }

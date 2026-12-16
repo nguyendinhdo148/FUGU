@@ -82,6 +82,8 @@ export const Footer = () => {
           <p className="sfoot-copy">© {currentYear} Maxim Saigon</p>
           <nav aria-label={tr("Explore")} className="sfoot-links">
             {[
+              ["/menu", tr("Menu")],
+              ["/private-events", tr("Private events")],
               ["/about-us", tr("About us")],
               ["/blog", tr("Journal")],
               ["/booking", tr("Reservations")],

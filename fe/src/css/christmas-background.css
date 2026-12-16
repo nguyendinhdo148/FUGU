@@ -20,11 +20,10 @@
 }
 
 .christmas-background__day {
-  background-image: url("https://res.cloudinary.com/az6nexra/image/upload/f_auto,q_auto/maxim-saigon/static/christmas/christmas-festive-garden-day-v1-2x");
+  background-image: url("https://res.cloudinary.com/az6nexra/image/upload/f_auto,q_auto:eco,w_1280/maxim-saigon/static/christmas/christmas-festive-garden-day-v1-2x");
 }
 
 .christmas-background__night {
-  background-image: url("https://res.cloudinary.com/az6nexra/image/upload/f_auto,q_auto/maxim-saigon/static/christmas/christmas-festive-garden-night-v1-2x");
   opacity: 0;
 }
 
@@ -32,7 +31,9 @@
   opacity: 0;
 }
 
+/* set here so the night picture is only downloaded in the night theme */
 .dark .christmas-background__night {
+  background-image: url("https://res.cloudinary.com/az6nexra/image/upload/f_auto,q_auto:eco,w_1280/maxim-saigon/static/christmas/christmas-festive-garden-night-v1-2x");
   opacity: 0.4;
 }
 
@@ -44,7 +45,7 @@
   left: 0;
   width: 216px;
   height: 108px;
-  background-image: url("https://res.cloudinary.com/az6nexra/image/upload/f_auto,q_auto/maxim-saigon/static/christmas/santa-sleigh-loading");
+  background-image: url("https://res.cloudinary.com/az6nexra/image/upload/f_auto,q_auto:eco,w_1280/maxim-saigon/static/christmas/santa-sleigh-loading");
   background-size: 1080px 648px;
   animation:
     christmas-sleigh-frames 1.2s steps(5) infinite,

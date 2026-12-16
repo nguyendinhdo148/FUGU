@@ -1,14 +1,16 @@
 
 <!doctype html>
-<html lang="vi">
+<html lang="en">
   <head>
     <!-- ==================== GOOGLE TAG MANAGER ==================== -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NDLFR37C"></script>
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+      var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;
+      j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-NDLFR37C');
     </script>
+    <!-- Night theme before the first paint (ThemeToggle.jsx keeps the choice) -->
+    <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
 
     <meta charset="UTF-8" />
 
@@ -41,9 +43,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+    <!-- media="print" until loaded: the fonts never hold back the first paint -->
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap"
+      media="print"
+      onload="this.media='all'"
     />
 
     <!-- ==================== SEO ==================== -->
@@ -51,7 +56,7 @@
 
     <meta
       name="description"
-      content="Premium Asian-European restaurant & bar at 13-15-17 Đồng Khởi, District 1, Ho Chi Minh City – refined cuisine, live music, cocktails and private VIP rooms."
+      content="Asian-European restaurant & lounge at 13-15-17 Đồng Khởi, District 1, Ho Chi Minh City: refined cuisine, live music, cocktails and VIP rooms."
     />
 
     <meta
@@ -78,12 +83,12 @@
 
     <meta
       name="geo.position"
-      content="10.7769;106.7009"
+      content="10.773256;106.706019"
     />
 
     <meta
       name="ICBM"
-      content="10.7769, 106.7009"
+      content="10.773256, 106.706019"
     />
 
     <!-- ==================== OPEN GRAPH ==================== -->
@@ -94,7 +99,7 @@
 
     <meta
       property="og:description"
-      content="Premium Asian-European restaurant & bar at 13-15-17 Đồng Khởi, District 1, Ho Chi Minh City – refined cuisine, live music, cocktails and private VIP rooms."
+      content="Asian-European restaurant & lounge at 13-15-17 Đồng Khởi, District 1, Ho Chi Minh City: refined cuisine, live music, cocktails and VIP rooms."
     />
 
     <meta
@@ -129,7 +134,7 @@
 
     <meta
       property="og:locale"
-      content="vi_VN"
+      content="en_US"
     />
 
     <meta
@@ -168,7 +173,7 @@
         "name": "Maxim Saigon",
         "alternateName": "MaximSaiGon",
 
-        "description": "Premium Asian-European restaurant & bar at 13-15-17 Đồng Khởi, District 1, Ho Chi Minh City – refined cuisine, live music, cocktails and private VIP rooms.",
+        "description": "Asian-European restaurant & lounge at 13-15-17 Đồng Khởi, District 1, Ho Chi Minh City: refined cuisine, live music, cocktails and VIP rooms.",
 
         "url": "https://www.maximsaigon.vn/",
 
@@ -196,24 +201,22 @@
 
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": 10.7769,
-          "longitude": 106.7009
+          "latitude": 10.773256,
+          "longitude": 106.706019
         },
 
         "openingHoursSpecification": [
           {
             "@type": "OpeningHoursSpecification",
-            "dayOfWeek": [
-              "Monday",
-              "Tuesday",
-              "Wednesday",
-              "Thursday",
-              "Friday",
-              "Saturday",
-              "Sunday"
-            ],
-            "opens": "17:00",
-            "closes": "00:00"
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "11:00",
+            "closes": "23:59"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Saturday", "Sunday"],
+            "opens": "15:30",
+            "closes": "23:59"
           }
         ],
 
@@ -226,7 +229,7 @@
 
         "logo": "https://www.maximsaigon.vn/logotab2.jpg",
 
-        "hasMap": "https://www.google.com/maps/search/?api=1&query=Maxim+Saigon+13-15-17+%C4%90%E1%BB%93ng+Kh%E1%BB%9Fi",
+        "hasMap": "https://maps.app.goo.gl/3Var6ERf4p23butF8",
 
         "potentialAction": {
           "@type": "ReserveAction",
@@ -238,7 +241,7 @@
           "result": { "@type": "FoodEstablishmentReservation", "name": "Table reservation" }
         },
 
-        "menu": "https://www.maximsaigon.vn/#menu",
+        "menu": "https://www.maximsaigon.vn/menu",
 
         "amenityFeature": [
           {

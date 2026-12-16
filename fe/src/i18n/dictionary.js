@@ -61,6 +61,7 @@ export const VI = {
   // ---------- Home ----------
   "District 1 · Saigon": "Quận 1 · Sài Gòn",
   "Discover the Menu": "Khám phá thực đơn",
+  "Maxim Saigon, Asian-European restaurant & lounge in District 1, Saigon – photo {n}": "Maxim Saigon, nhà hàng Á Âu & lounge tại Quận 1, Sài Gòn – ảnh {n}",
   "Go to slide {n}": "Tới ảnh {n}",
   "Previous slide": "Ảnh trước",
   "Next slide": "Ảnh tiếp theo",
@@ -431,9 +432,42 @@ export const VI = {
   "Sorry, the page you are looking for does not exist.": "Rất tiếc, trang bạn tìm không tồn tại.",
   "Return Home": "Về trang chủ",
 
+  // ---------- Menu page ----------
+  "See the full menu page": "Xem trang thực đơn",
+  "Menu: food, wine & cocktails": "Thực đơn: món ăn, rượu vang & cocktail",
+  "Signature dishes with prices, the full food menu and the drink menu of Maxim Saigon, Asian-European restaurant & lounge on Đồng Khởi, District 1.":
+    "Món đặc trưng kèm giá, thực đơn món ăn và đồ uống của Maxim Saigon, nhà hàng Á Âu & lounge trên đường Đồng Khởi, Quận 1.",
+  "Asian-European dishes, wines and cocktails served on Đồng Khởi. Signature dishes are listed here; open the food and drink menus for the full choice.":
+    "Món Á Âu, rượu vang và cocktail ngay trên đường Đồng Khởi. Các món đặc trưng có ở đây; mở thực đơn món ăn và đồ uống để xem đầy đủ.",
+  "Signature dishes": "Món đặc trưng",
+  "More dishes": "Món khác",
+  "Found something you like?": "Đã chọn được món ưng ý?",
+  "Choose your table on the floor plan and tell us about allergies or special requests in the note.":
+    "Chọn bàn trên sơ đồ và ghi dị ứng hoặc yêu cầu riêng vào phần ghi chú.",
+
+  // ---------- Private events ----------
+  "Private events": "Tiệc riêng",
+  "VIP rooms for 4 to 30 guests": "Phòng VIP cho 4 đến 30 khách",
+  "4 to 30 guests": "Từ 4 đến 30 khách",
+  "Private events & VIP rooms": "Tiệc riêng & phòng VIP",
+  "Private rooms and a VIP lounge for 4 to 30 guests at Maxim Saigon, Đồng Khởi, District 1: birthdays, anniversaries, company dinners. Book online.":
+    "Phòng riêng và VIP Lounge cho 4 đến 30 khách tại Maxim Saigon, Đồng Khởi, Quận 1: sinh nhật, kỷ niệm, tiệc công ty. Đặt trực tuyến.",
+  "Birthdays, anniversaries, company dinners: choose a room of your own in the heart of District 1, with our kitchen, bar and team looking after your guests.":
+    "Sinh nhật, kỷ niệm, tiệc công ty: chọn một phòng riêng giữa lòng Quận 1, để bếp, quầy bar và đội ngũ của chúng tôi chăm sóc khách của bạn.",
+  "A private lounge on the second floor, for parties and company events that need a room of their own.":
+    "Lounge riêng ở lầu 2, dành cho những buổi tiệc và sự kiện công ty cần không gian của riêng mình.",
+  "Three VIP tables near the stage, for a small celebration with the live music.":
+    "Ba bàn VIP gần sân khấu, hợp cho buổi tiệc nhỏ cùng nhạc sống.",
+  "Reserve this room": "Đặt phòng này",
+  "Planning something special?": "Bạn đang lên kế hoạch cho dịp đặc biệt?",
+  "Tell us the date, the number of guests and what you are celebrating. You can also book the room online and write your wishes in the note; our team will contact you to confirm.":
+    "Cho chúng tôi biết ngày, số khách và dịp bạn muốn tổ chức. Bạn cũng có thể đặt phòng trực tuyến và ghi mong muốn vào phần ghi chú, nhân viên sẽ liên hệ để xác nhận.",
+  "Hello Maxim Saigon, I would like to plan a private event. Date: … Guests: …":
+    "Chào Maxim Saigon, tôi muốn đặt tiệc riêng. Ngày: … Số khách: …",
+
   // ---------- SEO ----------
   "Maxim Saigon | Restaurant & Lounge in Ho Chi Minh City": "Maxim Saigon | Nhà hàng Á Âu & Lounge tại Quận 1, TP.HCM",
-  "Premium Asian-European restaurant & bar at 13-15-17 Đồng Khởi, District 1, Ho Chi Minh City – refined cuisine, live music, cocktails and private VIP rooms.":
+  "Asian-European restaurant & lounge at 13-15-17 Đồng Khởi, District 1, Ho Chi Minh City: refined cuisine, live music, cocktails and VIP rooms.":
     "Nhà hàng Á Âu & bar cao cấp tại 13-15-17 Đồng Khởi, Quận 1, TP.HCM – ẩm thực tinh tế, nhạc sống, cocktail và phòng VIP riêng tư.",
   "Maxim Journal – News, Events & Offers": "Maxim Journal – Tin tức, Sự kiện & Ưu đãi",
   "Stories from Maxim Saigon: seasonal menus, live music nights, private events and current offers at our Asian-European restaurant on Đồng Khởi, District 1.":

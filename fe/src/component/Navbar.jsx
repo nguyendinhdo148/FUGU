@@ -1,6 +1,6 @@
 import { tr } from "@/lib/i18n";
 import React, { useState, useEffect, useRef } from "react";
-import { Menu, X, Maximize2, Minimize2, CalendarCheck, Phone, UserRound, LogOut, LayoutDashboard, ListChecks, House, UtensilsCrossed, LayoutGrid, ChevronRight, LogIn, UserPlus, BookOpen, History, Settings } from "lucide-react";
+import { Menu, X, Maximize2, Minimize2, CalendarCheck, Phone, UserRound, LogOut, LayoutDashboard, ListChecks, House, UtensilsCrossed, LayoutGrid, ChevronRight, LogIn, UserPlus, BookOpen, History, PartyPopper, Settings } from "lucide-react";
 import "@/css/admin-soft.css";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
@@ -15,6 +15,7 @@ const navItems = [
   { name: "Home", href: "#introduce", icon: House, hint: "Welcome, address & opening hours" },
   { name: "Menu", href: "#menu", icon: UtensilsCrossed, hint: "Signature dishes & set menus" },
   { name: "Table Map", href: "#table", icon: LayoutGrid, hint: "Floor plan & VIP lounge" },
+  { name: "Private events", href: "/private-events", icon: PartyPopper, hint: "VIP rooms for 4 to 30 guests" },
   { name: "About us", href: "/about-us", icon: History, hint: "Our story, from SEI to Maxim" },
 ];
 
@@ -82,7 +83,7 @@ export const Navbar = ({ toggleFullscreen, isFullscreen }) => {
     };
 
     const checkViewport = () => {
-      setIsMobileView(window.innerWidth < 1280);
+      setIsMobileView(window.innerWidth < 1340);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });

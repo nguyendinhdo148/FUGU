@@ -5,13 +5,13 @@ import { Link } from "react-router-dom";
 import { useMedia, useText } from "../hooks/useSiteData";
 import { Rich } from "../Rich";
 import { Pause, Play, Check, Info, ChevronLeft, ChevronRight, Phone, X } from "lucide-react";
-import { cdn } from "@/lib/cdn";
+import { cdn, resize } from "@/lib/cdn";
 
 const DEFAULT_VIP_IMAGES = [1, 2, 3, 4, 5].map((n) => ({ url: cdn(`table_viplounge/${n}.jpg`) }));
 
 export const VIPLounge = () => {
   const media = useMedia("vip-lounge", DEFAULT_VIP_IMAGES);
-  const images = useMemo(() => media.map((item) => item.url), [media]);
+  const images = useMemo(() => media.map((item) => resize(item.url, "f_auto,q_auto,c_limit,w_1400")), [media]);
   // Remount when the list changes so the slide index can never point past the end.
   return <VIPLoungeView key={images.join("|")} vipLoungeImages={images} />;
 };

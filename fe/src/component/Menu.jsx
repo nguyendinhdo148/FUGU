@@ -5,6 +5,8 @@ import { DishExplorer } from "./DishExplorer";
 import { PromoSlider } from "./PromoSlider";
 import { useText } from "./hooks/useSiteData";
 import { Rich } from "./Rich";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 
 export const Menu = () => {
   const text = useText();
@@ -19,7 +21,7 @@ export const Menu = () => {
       <meta itemProp="name" content="Maxim Saigon Menu" />
       <meta
         itemProp="description"
-        content="Thực đơn Maxim Saigon - Nhà hàng Á Âu & Bar tại Quận 1, Sài Gòn. Food menu, drink menu và các món signature. Đặt bàn: 085 587 3979"
+        content="Food menu, drink menu and signature dishes of Maxim Saigon, Asian-European restaurant & lounge in District 1, Saigon."
       />
       <meta itemProp="inLanguage" content="en" />
 
@@ -35,7 +37,14 @@ export const Menu = () => {
         <div className="space-y-16 md:space-y-24">
           {/* Signature dishes on the rotating table (admin → Món ăn) */}
           <DishExplorer />
-          <MenuDaily />
+          <div>
+            <MenuDaily />
+            <p className="mt-8 text-center">
+              <Link to="/menu" className="inline-flex items-center gap-2 py-2 text-sm font-semibold text-primary underline-offset-4 hover:underline">
+                {tr("See the full menu page")} <ArrowRight className="h-4 w-4" />
+              </Link>
+            </p>
+          </div>
         </div>
       </div>
     </section>

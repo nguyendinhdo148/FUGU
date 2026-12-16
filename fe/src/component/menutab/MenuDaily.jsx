@@ -5,6 +5,7 @@ import { ArrowUpRight, BookOpenText, ExternalLink, Loader2, Wine, X } from "luci
 import { SectionHeading } from "../SectionHeading";
 import { useText } from "../hooks/useSiteData";
 import { Rich } from "../Rich";
+import { track } from "@/lib/analytics";
 import "@/css/admin-soft.css";
 
 /*
@@ -30,7 +31,7 @@ const MENUS = [
 
 const previewUrl = (id) => `https://drive.google.com/file/d/${id}/preview`;
 const viewUrl = (id) => `https://drive.google.com/file/d/${id}/view`;
-const coverUrl = (id) => `https://drive.google.com/thumbnail?id=${id}&sz=w900`;
+const coverUrl = (id) => `https://drive.google.com/thumbnail?id=${id}&sz=w640-rw`;
 
 const MenuViewer = ({ menuKey, onSwitch, onClose }) => {
   const menu = MENUS.find((m) => m.key === menuKey);
@@ -114,7 +115,10 @@ export const MenuDaily = () => {
         {MENUS.map((m) => {
           const Icon = m.icon;
           return (
-            <button key={m.key} type="button" className="smenu-card soft-raised soft-btn" onClick={() => setOpen(m.key)} aria-haspopup="dialog">
+            <button key={m.key} type="button" className="smenu-card soft-raised soft-btn" onClick={() => {
+                setOpen(m.key);
+                track("menu_open", { menu: m.key });
+              }} aria-haspopup="dialog">
               <span className="smenu-cover">
                 <img src={coverUrl(m.fileId)} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={(e) => (e.currentTarget.style.display = "none")} />
                 <span className="smenu-cover-fallback">

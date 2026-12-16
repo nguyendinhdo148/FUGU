@@ -1,13 +1,11 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Home } from "./pages/Home";
-import Blog from "./pages/Blog";
 import { NotFound } from "./pages/NotFound";
 import { AuthProvider } from "./context/AuthContext";
 import { RequireLogin } from "./component/RequireLogin";
 import { RequirePermission } from "./pages/admin/RequirePermission";
 import { Spinner } from "./component/admin/ui";
-import { ChatWidget } from "./component/ChatWidget";
 import { VerifyEmailToast } from "./component/VerifyEmailNotice";
 import { useLang } from "./lib/i18n";
 
@@ -17,6 +15,10 @@ const ForgotPassword = lazy(() => import("./pages/auth/ForgotPassword"));
 const ResetPassword = lazy(() => import("./pages/auth/ResetPassword"));
 const VerifyEmail = lazy(() => import("./pages/auth/VerifyEmail"));
 const Booking = lazy(() => import("./pages/Booking"));
+const Blog = lazy(() => import("./pages/Blog"));
+const MenuPage = lazy(() => import("./pages/MenuPage"));
+const PrivateEvents = lazy(() => import("./pages/PrivateEvents"));
+const ChatWidget = lazy(() => import("./component/ChatWidget").then((m) => ({ default: m.ChatWidget })));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
 const MyBookings = lazy(() => import("./pages/MyBookings"));
 const AboutUs = lazy(() => import("./pages/AboutUs"));
@@ -49,6 +51,8 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/about-us" element={<AboutUs />} />
             <Route path="/our-story" element={<Navigate to="/about-us" replace />} />
+            <Route path="/menu" element={<MenuPage />} />
+            <Route path="/private-events" element={<PrivateEvents />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
 
@@ -85,7 +89,9 @@ function App() {
           </Routes>
         </Suspense>
         {/* AI concierge (Groq + read-only database tools), hidden in /admin */}
-        <ChatWidget />
+        <Suspense fallback={null}>
+          <ChatWidget />
+        </Suspense>
         <VerifyEmailToast />
       </AuthProvider>
     </BrowserRouter>

@@ -1,6 +1,6 @@
 
 import { tr } from "@/lib/i18n";
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useMedia, useText } from "@/component/hooks/useSiteData";
 import { Rich } from "@/component/Rich";
@@ -9,7 +9,7 @@ import {
   Wine, ChevronLeft, ChevronRight, Users, Calendar, Award, MessageCircle
 } from "lucide-react";
 import "@/css/admin-soft.css";
-import { cdn } from "@/lib/cdn";
+import { BANNER_PHONE, bannerSources, cdn } from "@/lib/cdn";
 
 // ==================== SEO CONFIG ====================
 const SEO_CONFIG = {
@@ -40,209 +40,117 @@ const SEO_CONFIG = {
   },
 };
 // ==================== HERO SLIDER ====================
-const DEFAULT_HERO = [1, 2, 3, 4, 5, 6].map((n) => ({
-  url: cdn(`banner/${n}.jpg`),
-  alt: `${SEO_CONFIG.brandName} - Premium Asian-European restaurant in District 1, Saigon - Image ${n}`,
-}));
+const DEFAULT_HERO = [1, 2, 3, 4, 5, 6].map((n) => ({ url: cdn(`banner/${n}.jpg`, false) }));
+const SLIDE_MS = 5000;
 
-/** Remounted (via `key`) whenever the image list changes, so slide state always matches it. */
+const heroAlt = (n) => tr("Maxim Saigon, Asian-European restaurant & lounge in District 1, Saigon – photo {n}", { n });
+
+const HeroImage = ({ slide, priority, ...img }) => {
+  const { phone, srcSet, src } = bannerSources(slide.url);
+  return (
+    <picture>
+      {phone && <source media={BANNER_PHONE} srcSet={phone} sizes="100vw" />}
+      <img
+        src={src}
+        srcSet={srcSet}
+        sizes={srcSet && "(min-width: 1600px) 1600px, 100vw"}
+        fetchPriority={priority ? "high" : "low"}
+        decoding="async"
+        width="1920"
+        height="1080"
+        {...img}
+      />
+    </picture>
+  );
+};
+
+/**
+ * The first photo is on screen straight away; each following one is fetched only when it is about to
+ * be shown. The list may change under it (photos set in the admin arrive after the defaults): the photo
+ * on screen stays until one of the new list is ready.
+ */
 const HeroSlider = ({ images }) => {
-  const [loadedImages, setLoadedImages] = useState(() => images.map(() => false));
-  const [failedImages, setFailedImages] = useState([]);
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [shown, setShown] = useState(images[0].url);
+  const [wanted, setWanted] = useState(null); // chosen with the buttons, still loading
+  const [status, setStatus] = useState({}); // url → "ok" | "failed"
+  const [settled, setSettled] = useState(false); // the page itself has finished loading
 
-  const bannerImages = useMemo(() => images.map((image) => image.url), [images]);
-
-
-  // ==================== PRELOAD + SLIDESHOW ====================
-  // Render the hero immediately. The first image is requested with high priority;
-  // remaining images are preloaded in the background after it becomes available.
-  useEffect(() => {
-    let cancelled = false;
-    const imageCache = [];
-
-    const loadImage = (src, index, priority = false) =>
-      new Promise((resolve) => {
-        const image = new Image();
-        imageCache[index] = image;
-
-        if (priority) {
-          image.fetchPriority = "high";
-        }
-
-        image.onload = () => {
-          if (!cancelled) {
-            setLoadedImages((previous) => {
-              const next = [...previous];
-              next[index] = true;
-              return next;
-            });
-          }
-          resolve(true);
-        };
-
-        image.onerror = () => {
-          if (!cancelled) {
-            setFailedImages((previous) =>
-              previous.includes(index) ? previous : [...previous, index]
-            );
-          }
-          resolve(false);
-        };
-
-        image.src = src;
-
-        // Covers images already present in the browser cache.
-        if (image.complete && image.naturalWidth > 0) {
-          if (!cancelled) {
-            setLoadedImages((previous) => {
-              const next = [...previous];
-              next[index] = true;
-              return next;
-            });
-          }
-          resolve(true);
-        }
-      });
-
-    const preloadImages = async () => {
-      const firstLoaded = await loadImage(bannerImages[0], 0, true);
-
-      if (cancelled) return;
-
-      // Load the remaining slides one by one in the background.
-      // This avoids sending all banner requests at the same time.
-      let fallbackIndex = -1;
-
-      for (let index = 1; index < bannerImages.length; index += 1) {
-        if (cancelled) return;
-
-        const loaded = await loadImage(bannerImages[index], index);
-
-        if (loaded && fallbackIndex === -1) {
-          fallbackIndex = index;
-        }
-      }
-
-      // If the first banner is unavailable, use the first successful fallback.
-      if (!firstLoaded && fallbackIndex !== -1 && !cancelled) {
-        setCurrentSlide(fallbackIndex);
-      }
-    };
-
-    preloadImages();
-
-    return () => {
-      cancelled = true;
-      imageCache.forEach((image) => {
-        if (image) {
-          image.onload = null;
-          image.onerror = null;
-        }
-      });
-    };
-  }, [bannerImages]);
-
-  // Start a fresh interval only after the current slide is ready.
-  useEffect(() => {
-    if (!isPlaying || !loadedImages[currentSlide]) return;
-
-    const timer = setTimeout(() => {
-      let next = (currentSlide + 1) % bannerImages.length;
-      let attempts = 0;
-
-      while (
-        attempts < bannerImages.length &&
-        (!loadedImages[next] || failedImages.includes(next))
-      ) {
-        next = (next + 1) % bannerImages.length;
-        attempts += 1;
-      }
-
-      if (attempts < bannerImages.length) {
-        setCurrentSlide(next);
-      }
-    }, 5000);
-
-    return () => clearTimeout(timer);
-  }, [currentSlide, isPlaying, loadedImages, failedImages, bannerImages.length]);
-
-  const findAvailableSlide = (direction) => {
-    for (let step = 1; step <= bannerImages.length; step += 1) {
-      const index =
-        (currentSlide + direction * step + bannerImages.length * 2) %
-        bannerImages.length;
-
-      if (loadedImages[index] && !failedImages.includes(index)) {
-        return index;
-      }
+  const index = images.findIndex((image) => image.url === shown);
+  const neighbour = (direction) => {
+    for (let step = 1; step <= images.length; step += 1) {
+      const image = images[(Math.max(index, direction > 0 ? -1 : 0) + direction * step + images.length * 2) % images.length];
+      if (status[image.url] !== "failed") return image.url;
     }
-    return currentSlide;
+    return shown;
+  };
+  const next = neighbour(1);
+
+  // Leave the connection to the page first; fetch the second photo afterwards.
+  useEffect(() => {
+    let timer;
+    const start = () => (timer = setTimeout(() => setSettled(true), 1500));
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("load", start);
+    };
+  }, []);
+
+  const nextReady = next !== shown && status[next] === "ok";
+  useEffect(() => {
+    if (!nextReady) return undefined;
+    const timer = setTimeout(() => setShown(next), index === -1 ? 0 : SLIDE_MS);
+    return () => clearTimeout(timer);
+  }, [index, next, nextReady, shown]);
+
+  const onReady = (url) => {
+    setStatus((all) => ({ ...all, [url]: "ok" }));
+    if (url === wanted || status[shown] === "failed") {
+      setShown(url);
+      setWanted(null);
+    }
+  };
+  const goTo = (url) => {
+    if (status[url] === "ok") {
+      setShown(url);
+      setWanted(null);
+    } else setWanted(url);
   };
 
-  const nextSlide = () => setCurrentSlide(findAvailableSlide(1));
-  const prevSlide = () => setCurrentSlide(findAvailableSlide(-1));
-
-  const goToSlide = (index) => {
-    if (!loadedImages[index] || failedImages.includes(index)) return;
-    setCurrentSlide(index);
-    setIsPlaying(false);
-    window.clearTimeout(window.__maximSlideResume);
-    // eslint-disable-next-line react-hooks/immutability
-    window.__maximSlideResume = window.setTimeout(() => setIsPlaying(true), 5000);
-  };
+  const firstDone = Boolean(status[shown]);
+  const slides = [
+    ...(index === -1 ? [{ url: shown }] : []),
+    ...images.filter(
+      ({ url }) => url === shown || status[url] === "ok" || url === wanted || ((settled || index === -1) && firstDone && url === next)
+    ),
+  ];
 
   return (
   <div className="px-3 md:px-6">
     <div className="relative mx-auto max-w-[1600px] h-[68vh] min-h-[460px] max-h-[760px] md:h-[78vh] md:min-h-[560px] md:max-h-[880px] overflow-hidden rounded-[22px] md:rounded-[32px] bg-onyx shadow-[0_40px_80px_-40px_rgba(20,14,6,0.65)] ring-1 ring-gold-300/20">
-      {/* Loading placeholder */}
-      <div
-        aria-hidden="true"
-        className={`absolute inset-0 z-[5] overflow-hidden bg-[#0f0d0a] transition-opacity duration-1000 ${
-          loadedImages[0] ? "opacity-0 pointer-events-none" : "opacity-100"
-        }`}
-      >
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_42%,rgba(207,164,79,0.22)_0%,rgba(40,34,26,0.35)_38%,rgba(8,7,6,0.98)_100%)]" />
-        <div className="absolute inset-y-0 -left-1/2 w-1/2 rotate-[18deg] bg-gradient-to-r from-transparent via-white/[0.06] to-transparent animate-[shimmer_2.8s_ease-in-out_infinite]" />
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-          <div className="relative flex h-20 w-20 items-center justify-center rounded-full">
-            <div className="absolute inset-0 rounded-full border border-gold-300/15" />
-            <div className="absolute inset-0 rounded-full border-t border-gold-200/80 animate-spin [animation-duration:1.6s]" />
-            <img
-              src={cdn("logotab2.jpg", "f_auto,q_auto,w_200")}
-              alt="Maxim Saigon"
-              className="relative z-10 h-11 w-11 rounded-full object-contain"
-              loading="eager"
-              decoding="async"
+      {slides.map((slide) => {
+        const active = slide.url === shown;
+        const position = images.findIndex((image) => image.url === slide.url);
+        return (
+          <div
+            key={slide.url}
+            className={`absolute inset-0 overflow-hidden transition-opacity duration-[1600ms] ease-in-out ${
+              active ? "opacity-100 z-10" : "opacity-0 z-0"
+            }`}
+            aria-hidden={!active}
+          >
+            <HeroImage
+              slide={slide}
+              priority={position <= 0}
+              alt={slide.alt || heroAlt(Math.max(position, 0) + 1)}
+              className={`absolute inset-0 w-full h-full object-cover ${active ? "animate-kenburns" : ""}`}
+              onLoad={() => onReady(slide.url)}
+              onError={() => setStatus((all) => ({ ...all, [slide.url]: "failed" }))}
             />
           </div>
-        </div>
-      </div>
-
-      {bannerImages.map((image, index) => loadedImages[index] && !failedImages.includes(index) && (
-        <div
-          key={index}
-          className={`absolute inset-0 overflow-hidden transition-opacity duration-[1600ms] ease-in-out ${
-            index === currentSlide ? "opacity-100 z-10" : "opacity-0 z-0"
-          }`}
-          aria-hidden={index !== currentSlide}
-        >
-          <img
-            key={index === currentSlide ? `active-${currentSlide}` : `idle-${index}`}
-            src={image}
-            alt={images[index]?.alt || `${SEO_CONFIG.brandName} - Premium Asian-European restaurant in District 1, Saigon - Image ${index + 1}`}
-            className={`absolute inset-0 w-full h-full object-cover ${
-              index === currentSlide ? "animate-kenburns" : ""
-            }`}
-            loading="eager"
-            fetchPriority={index === 0 ? "high" : "low"}
-            width="1920"
-            height="1080"
-            decoding="async"
-          />
-        </div>
-      ))}
+        );
+      })}
 
       {/* Cinematic grading */}
       <div className="pointer-events-none absolute inset-0 z-[15] bg-gradient-to-t from-black/85 via-black/25 to-black/30" />
@@ -253,7 +161,7 @@ const HeroSlider = ({ images }) => {
 
       {/* Overlay Content */}
       <div className="absolute inset-0 z-20 flex flex-col items-center justify-end px-5 pb-20 md:pb-24">
-        <div className="max-w-4xl text-center">
+        <div className="hero-copy max-w-4xl text-center">
           <p
             className="mb-5 md:mb-6 flex items-center justify-center gap-3 text-[10px] md:text-xs font-semibold uppercase tracking-[0.45em] text-gold-200 animate-rise"
             style={{ animationDelay: "150ms" }}
@@ -305,38 +213,38 @@ const HeroSlider = ({ images }) => {
       <div className="absolute bottom-5 md:bottom-8 inset-x-0 z-30 flex items-center justify-between px-6 md:px-10">
         <span className="font-serif text-white/80 text-sm md:text-base tabular-nums tracking-widest">
           <span className="text-gold-200 text-lg md:text-xl">
-            {String((loadedImages[currentSlide] ? currentSlide : 0) + 1).padStart(2, "0")}
+            {String(Math.max(index, 0) + 1).padStart(2, "0")}
           </span>
           <span className="mx-2 text-white/40">/</span>
-          {String(bannerImages.length).padStart(2, "0")}
+          {String(images.length).padStart(2, "0")}
         </span>
 
         <div className="flex items-center gap-1.5">
-          {bannerImages.map((_, index) => (
+          {images.map((image, i) => (
             <button
-              key={index}
-              onClick={() => goToSlide(index)}
-              disabled={!loadedImages[index] || failedImages.includes(index)}
+              key={image.url}
+              onClick={() => goTo(image.url)}
+              disabled={status[image.url] === "failed"}
               className={`h-[2px] rounded-full transition-all duration-700 disabled:opacity-25 disabled:cursor-not-allowed ${
-                index === currentSlide
+                i === Math.max(index, 0)
                   ? "bg-gold-200 w-8 md:w-12"
                   : "bg-white/40 hover:bg-white/70 w-3 md:w-5"
               }`}
-              aria-label={tr("Go to slide {n}", { n: index + 1 })}
+              aria-label={tr("Go to slide {n}", { n: i + 1 })}
             />
           ))}
         </div>
 
         <div className="flex items-center gap-2">
           <button
-            onClick={prevSlide}
+            onClick={() => goTo(neighbour(-1))}
             className="w-9 h-9 md:w-11 md:h-11 rounded-full border border-white/30 text-white flex items-center justify-center backdrop-blur-sm transition-all duration-300 hover:bg-white hover:text-onyx"
             aria-label={tr("Previous slide")}
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
           <button
-            onClick={nextSlide}
+            onClick={() => goTo(next)}
             className="w-9 h-9 md:w-11 md:h-11 rounded-full border border-white/30 text-white flex items-center justify-center backdrop-blur-sm transition-all duration-300 hover:bg-white hover:text-onyx"
             aria-label={tr("Next slide")}
           >
@@ -351,10 +259,6 @@ const HeroSlider = ({ images }) => {
 
 export const Introduce = () => {
   const heroMedia = useMedia("hero", DEFAULT_HERO);
-  const heroImages = useMemo(
-    () => heroMedia.map((item) => ({ url: item.url, alt: item.alt })),
-    [heroMedia]
-  );
   const c = useText();
 
   const stats = [
@@ -376,16 +280,7 @@ export const Introduce = () => {
       <meta itemProp="servesCuisine" content="Asian, European, Fusion" />
       <meta itemProp="priceRange" content={SEO_CONFIG.priceRange} />
 
-      <style>{`
-        @keyframes shimmer {
-          0% { transform: translateX(-30%) rotate(18deg); opacity: 0; }
-          25% { opacity: 1; }
-          70% { opacity: 1; }
-          100% { transform: translateX(330%) rotate(18deg); opacity: 0; }
-        }
-      `}</style>
-
-      <HeroSlider key={heroImages.map((image) => image.url).join("|")} images={heroImages} />
+      <HeroSlider images={heroMedia} />
 
       {/* ==================== CONTENT SECTION (Soft UI) ==================== */}
       <div className="admin-soft sintro container mx-auto px-4 md:px-6 lg:px-8 relative z-30">

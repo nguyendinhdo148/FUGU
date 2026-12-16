@@ -17,6 +17,7 @@ import { cn } from "@/lib/utils";
 import { useContact } from "@/component/hooks/useSiteData";
 import { BOOKABLE_TABLES, TABLE_TYPE_LABEL, VIP_LOUNGE_TABLE, tableName } from "@/lib/tables";
 import { useSeo } from "@/lib/seo";
+import { track } from "@/lib/analytics";
 
 /* ---------- Table preview (photo + select) ---------- */
 
@@ -101,7 +102,11 @@ export default function Booking() {
   const [fieldErrors, setFieldErrors] = useState({});
   const [busy, setBusy] = useState(false);
   const [created, setCreated] = useState(null);
-  const [selected, setSelected] = useState(() => new Set());
+  const [selected, setSelected] = useState(() => {
+    // /booking?table=VIP1 (private events page) opens with that room chosen
+    const asked = new URLSearchParams(window.location.search).get("table");
+    return new Set(tableData.some((t) => t.id === asked) || asked === "VIP_LOUNGE" ? [asked] : []);
+  });
   const [booked, setBooked] = useState(() => new Set());
   const [loadingAvailability, setLoadingAvailability] = useState(false);
   const [preview, setPreview] = useState(null);
@@ -176,6 +181,7 @@ export default function Booking() {
         body: { ...form, name: form.name.trim(), phone: form.phone.trim(), time, guests: Number(form.guests), tables: [...selected] },
       });
       setCreated(data.booking);
+      track("booking_submitted", { guests: data.booking.guests, tables: data.booking.tables.length });
       window.scrollTo({ top: 0, behavior: "smooth" });
       setSelected(new Set());
       setPreview(null);

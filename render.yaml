@@ -62,8 +62,15 @@ services:
         source: /about-us
         destination: /about-us.html
       - type: rewrite
+        source: /menu
+        destination: /menu.html
+      - type: rewrite
+        source: /private-events
+        destination: /private-events.html
+      # index.html holds the home page's first screen; every other address starts from the empty app.html.
+      - type: rewrite
         source: /*
-        destination: /index.html
+        destination: /app.html
     headers:
       - path: /assets/*
         name: Cache-Control

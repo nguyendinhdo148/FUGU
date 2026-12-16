@@ -1311,8 +1311,8 @@ textarea.sbf-input { resize: vertical; }
 
 .sfoot-bottom { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 16px; padding: 12px 64px 0 4px; border-top: 1px solid color-mix(in srgb, var(--soft-ink) 9%, transparent); }
 .sfoot-copy { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--soft-muted); }
-.sfoot-links { display: flex; gap: 20px; }
-.sfoot-links a { font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--soft-muted); transition: color 0.2s; }
+.sfoot-links { display: flex; flex-wrap: wrap; gap: 10px 20px; }
+.sfoot-links a { white-space: nowrap; font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--soft-muted); transition: color 0.2s; }
 .sfoot-links a:hover { color: var(--soft-accent); }
 .sfoot-socials { display: flex; gap: 8px; }
 .sfoot-social { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; color: var(--soft-accent); }
@@ -1462,3 +1462,19 @@ textarea.sbf-input { resize: vertical; }
   .sab-steps { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .sab-cover img { animation: none; } }
+
+/* Menu page and private events page (share the About us layout) */
+.smp-section { padding: clamp(18px, 3vw, 36px); border-radius: 30px; }
+.smp-section h2 { font-size: clamp(30px, 3.8vw, 46px); }
+.smp-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 14px; margin: 20px 0 0; padding: 0; list-style: none; }
+.smp-dish { display: flex; align-items: center; gap: 18px; padding: 14px 18px 14px 14px; border-radius: 22px; }
+.smp-dish img { width: 112px; height: 112px; flex: none; object-fit: contain; border-radius: 16px; }
+.smp-dish > div { display: grid; gap: 5px; min-width: 0; }
+.smp-dish h3 { font-size: 17px; font-weight: 700; line-height: 1.3; }
+.smp-dish p { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 3; -webkit-box-orient: vertical; font-size: 14px; line-height: 1.55; color: var(--soft-muted); }
+.smp-dish small { font-size: 12.5px; line-height: 1.5; color: var(--soft-muted); }
+.smp-dish b { margin-top: 2px; font-size: 16px; font-variant-numeric: tabular-nums; color: var(--soft-accent); }
+.sev-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.sab-cta.is-plain { color: var(--soft-ink); }
+.sab-copy .sab-cta { margin-top: 24px; }
+@media (max-width: 480px) { .smp-dish { gap: 14px; } .smp-dish img { width: 84px; height: 84px; } }

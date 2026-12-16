@@ -50,8 +50,16 @@
       "destination": "/about-us.html"
     },
     {
+      "source": "/menu",
+      "destination": "/menu.html"
+    },
+    {
+      "source": "/private-events",
+      "destination": "/private-events.html"
+    },
+    {
       "source": "/(.*)",
-      "destination": "/index.html"
+      "destination": "/app.html"
     }
   ],
   "headers": [

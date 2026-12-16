@@ -1,0 +1,54 @@
+<!--
+  First screen of the home page, written into dist/index.html at build time (vite.config.js).
+  It shows before the JavaScript has loaded and gives crawlers that don't run JavaScript the page's
+  heading, text and links; React then replaces it. Keep the hero identical to HeroSlider in
+  src/component/Introduce.jsx (same classes, same banner addresses as bannerSources() in src/lib/cdn.js).
+  data-vi holds the Vietnamese text.
+-->
+<div class="min-h-screen bg-background text-foreground overflow-x-hidden">
+  <main class="relative z-10 flex flex-col w-full pt-[5.25rem] md:pt-28 gap-4 md:gap-8">
+    <div class="px-3 md:px-6">
+      <div class="relative mx-auto max-w-[1600px] h-[68vh] min-h-[460px] max-h-[760px] md:h-[78vh] md:min-h-[560px] md:max-h-[880px] overflow-hidden rounded-[22px] md:rounded-[32px] bg-onyx shadow-[0_40px_80px_-40px_rgba(20,14,6,0.65)] ring-1 ring-gold-300/20 w-full">
+        <picture>
+          <source media="(max-width: 767px)" sizes="100vw" srcset="__IMG__/f_auto,q_auto,c_fill,ar_3:4,w_480/maxim-saigon/static/banner/1.jpg 480w, __IMG__/f_auto,q_auto,c_fill,ar_3:4,w_800/maxim-saigon/static/banner/1.jpg 800w" />
+          <img src="__IMG__/f_auto,q_auto,c_limit,w_1600/maxim-saigon/static/banner/1.jpg" srcset="__IMG__/f_auto,q_auto,c_limit,w_1024/maxim-saigon/static/banner/1.jpg 1024w, __IMG__/f_auto,q_auto,c_limit,w_1600/maxim-saigon/static/banner/1.jpg 1600w, __IMG__/f_auto,q_auto,c_limit,w_1920/maxim-saigon/static/banner/1.jpg 1920w" sizes="(min-width: 1600px) 1600px, 100vw" fetchpriority="high" width="1920" height="1080" alt="Maxim Saigon, Asian-European restaurant &amp; lounge in District 1, Saigon" class="absolute inset-0 w-full h-full object-cover scale-[1.12]" />
+        </picture>
+        <div class="pointer-events-none absolute inset-0 z-[15] bg-gradient-to-t from-black/85 via-black/25 to-black/30"></div>
+        <div class="pointer-events-none absolute inset-0 z-[15] bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(0,0,0,0.45)_100%)]"></div>
+        <div class="pointer-events-none absolute inset-3 md:inset-5 z-[16] rounded-[16px] md:rounded-[24px] border border-gold-200/20"></div>
+        <div class="absolute inset-0 z-20 flex flex-col items-center justify-end px-5 pb-20 md:pb-24">
+          <div class="max-w-4xl text-center">
+            <p class="mb-5 md:mb-6 flex items-center justify-center gap-3 text-[10px] md:text-xs font-semibold uppercase tracking-[0.45em] text-gold-200">
+              <span class="h-px w-8 md:w-12 bg-gold-200/60"></span>
+              <span data-vi="Quận 1 · Sài Gòn">District 1 · Saigon</span>
+              <span class="h-px w-8 md:w-12 bg-gold-200/60"></span>
+            </p>
+            <h1 class="font-serif text-white font-medium leading-[0.92] tracking-tight text-[3.4rem] sm:text-7xl md:text-8xl lg:text-[8.5rem] drop-shadow-[0_6px_30px_rgba(0,0,0,0.45)]">
+              Maxim <span class="italic font-normal text-gold">Saigon</span>
+              <span class="mt-4 md:mt-5 block font-sans text-[11px] sm:text-sm md:text-base font-medium uppercase tracking-[0.55em] text-white/85">Restaurant &amp; Lounge</span>
+            </h1>
+            <div class="mt-8 md:mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <a href="/booking" class="btn-lux min-w-[210px]" data-vi="Đặt bàn">Reserve a Table</a>
+              <a href="/menu" class="btn-ghost-lux min-w-[210px] text-white" data-vi="Khám phá thực đơn">Discover the Menu</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container mx-auto px-4 md:px-6 lg:px-8 py-10 grid gap-5 max-w-4xl">
+      <h2 class="font-serif text-4xl" data-vi="Một buổi tối tại Maxim Saigon">An evening at Maxim Saigon</h2>
+      <p data-vi="Maxim Saigon – Restaurant &amp; Lounge mang đến trải nghiệm ẩm thực Á Âu đương đại trong không gian được thiết kế tinh tế. Với đội ngũ bếp giàu kinh nghiệm quốc tế và không khí sống động, chúng tôi tạo nên những khoảnh khắc đáng nhớ giữa lòng Sài Gòn.">Maxim Saigon – Restaurant &amp; Lounge offers a contemporary fusion dining experience in a sophisticatedly designed space. With internationally experienced chefs and vibrant atmosphere, we create memorable moments in the heart of Saigon.</p>
+      <h2 class="font-serif text-3xl"><a href="/menu" data-vi="Thực đơn">Menu</a></h2>
+      <p data-vi="Các món đặc trưng có giá, thực đơn món ăn và thực đơn đồ uống đầy đủ.">Signature dishes with prices, the full food menu and the drink menu.</p>
+      <h2 class="font-serif text-3xl"><a href="/private-events" data-vi="Tiệc riêng &amp; phòng VIP">Private events &amp; VIP rooms</a></h2>
+      <p data-vi="Phòng riêng và VIP Lounge cho 4 đến 30 khách.">Private rooms and a VIP lounge for 4 to 30 guests.</p>
+      <h2 class="font-serif text-3xl" data-vi="Ghé thăm chúng tôi">Visit us</h2>
+      <p>13-15-17 Đồng Khởi, Ho Chi Minh City · <a href="tel:+84855873979">085 587 3979</a></p>
+      <p>
+        <a href="/about-us" data-vi="Về chúng tôi">About us</a> ·
+        <a href="/blog" data-vi="Tạp chí">Journal</a> ·
+        <a href="/booking" data-vi="Đặt bàn">Reservations</a>
+      </p>
+    </div>
+  </main>
+</div>
